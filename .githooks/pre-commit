@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if git diff --cached --name-only | grep -E '^(private-notes|\.secrets)/' >/dev/null; then
+  echo "pre-commit: private-notes/ or .secrets/ is staged; refusing" >&2
+  exit 1
+fi
+if command -v gitleaks >/dev/null; then
+  gitleaks protect --staged --config .gitleaks.toml --no-banner
+fi

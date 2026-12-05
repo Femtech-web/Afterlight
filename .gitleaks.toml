@@ -1,0 +1,20 @@
+title = "bedrock"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "lms-private-seed"
+description = "LMS private key material (seed or full private key blob)"
+regex = '''(?i)(lms|recovery)[_-]?(seed|secret|private)[^\n]{0,8}[:=]\s*"?(0x)?[0-9a-f]{64,}'''
+
+[[rules]]
+id = "raw-evm-private-key"
+description = "Hex EVM private key assigned to a variable"
+regex = '''(?i)(private[_-]?key|pk)\s*[:=]\s*"?0x[0-9a-f]{64}"?'''
+
+[allowlist]
+# Challenge keys are published by design; key hashes are public on chain.
+paths = ['''fixtures/''', '''contracts/evm/lib/''', '''challenge/keys\.json''', '''docs/results/run-\d+[a-z-]*/challenge-keys\.json''']
+regexTarget = "match"
+regexes = ['''(?i)keyHash"\s*:\s*"0x[0-9a-f]{64}"''']

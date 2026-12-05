@@ -1,0 +1,47 @@
+{
+ "source": "https://blast.io/claims/contract-{1,2}/ (manifest.json, shards/<3 hex>.json, redeemers/<2 hex>.json, trees/<tree>/<chunk>.bin)",
+ "retrieved_by": "scripts/mirror (curl, 6 parallel, User-Agent Mozilla/5.0)",
+ "contract-1": {
+  "shards": {
+   "files": 4096,
+   "bytes": 173836703,
+   "retrieved_from": "2026-12-05T23:40:21Z",
+   "retrieved_to": "2026-12-05T23:40:23Z"
+  },
+  "redeemers": {
+   "files": 256,
+   "bytes": 6035585,
+   "retrieved_from": "2026-12-05T23:40:23Z",
+   "retrieved_to": "2026-12-05T23:40:23Z"
+  },
+  "trees": {
+   "files": 4096,
+   "bytes": 156936704,
+   "retrieved_from": "2026-12-05T23:40:33Z",
+   "retrieved_to": "2026-12-05T23:53:40Z"
+  }
+ },
+ "contract-2": {
+  "shards": {
+   "files": 4002,
+   "bytes": 1333701,
+   "retrieved_from": "2026-12-05T23:40:23Z",
+   "retrieved_to": "2026-12-05T23:40:25Z"
+  },
+  "redeemers": "none published (all 256 paths return 404)",
+  "trees": {
+   "files": 64,
+   "bytes": 1280256,
+   "retrieved_from": "2026-12-05T23:53:41Z",
+   "retrieved_to": "2026-12-05T23:53:47Z"
+  },
+  "empty_shards_404": 94
+ },
+ "note": "shards and redeemers were downloaded 2026-12-05 between about 22:35 and 23:20 UTC into a scratch directory and copied here at 23:40 UTC, so their file times show the copy; tree chunk times are the real download times. 30 transient failures were re-fetched until every path returned 200 or 404.",
+ "verification": {
+  "roots_rebuilt_typescript": "65/65 (scripts/verify/rebuild-raw.ts)",
+  "roots_rebuilt_openzeppelin": "65/65 (scripts/verify/oz-crosscheck.ts)",
+  "blastio_tree_nodes_vs_rebuild": "4,944,280 nodes in 4,160 chunk files, 0 mismatches (scripts/verify/chunks-crosscheck.ts)",
+  "ethereum": "docs/results/blast-l1-state.json (block 26,567,406: 65/65 roots accepted)"
+ }
+}

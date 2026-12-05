@@ -1,0 +1,22 @@
+# Internal notes and key material never leave this machine.
+private-notes/
+.secrets/
+.env
+.env.*
+!.env.example
+
+# Raw and compact archives live outside git (provenance and checksums are committed in docs/results/).
+archive/
+
+# Build output
+node_modules/
+dist/
+.bin/
+contracts/evm/out/
+contracts/evm/cache/
+contracts/evm/broadcast/*/31337/
+contracts/evm/broadcast/**/dry-run/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/worktrees/

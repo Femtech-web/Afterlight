@@ -1,0 +1,28 @@
+{
+ "chainId": 1,
+ "blockNumber": 26567406,
+ "blockHash": "0xe9e09adf146ee1dba799d986f2c42f3d853083765be4aad50a3a0dad7647d4e7",
+ "timestamp": "2026-12-05T23:56:23.000Z",
+ "contracts": {
+  "contract-1": {
+   "address": "0x9D31771458B421C7EA8A06CB8D12663E91617869",
+   "implementation": "0xc0ed1264c60540591d3d9fe224c7b957d24f69df",
+   "authority": "0x000000000000000000000000000000000000dEaD",
+   "paused": false,
+   "rootsAccepted": 64,
+   "roots": 64,
+   "ethBalance": "8620.913536892719858828",
+   "daiBalance": "7305727.213143303769810283"
+  },
+  "contract-2": {
+   "address": "0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513",
+   "implementation": "0xbd905d3d62f5d72ab18c4c2d3edcfe549cbea46d",
+   "authority": "0x000000000000000000000000000000000000dEaD",
+   "paused": false,
+   "rootsAccepted": 1,
+   "roots": 1,
+   "ethBalance": "640.6235792696732354",
+   "daiBalance": "1542732.730741592879090637"
+  }
+ }
+}
