@@ -2,7 +2,8 @@
 // stored node positions, then check the root and that every derived position equals blast.io's.
 import { join } from "node:path";
 import { bytesToHex, buildStandardTree, nodeIndexOf } from "@afterlight/core";
-import { blastLeaf, ingestContract } from "@afterlight/blast";
+import { blastLeaf } from "@afterlight/blast";
+import { ingestContract } from "@afterlight/blast/ingest";
 
 const raw = process.argv[2] ?? "archive/raw/blast-2026-12-05";
 let roots = 0, total = 0, leaves = 0, positionMismatch = 0;

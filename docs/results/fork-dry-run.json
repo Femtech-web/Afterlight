@@ -1,0 +1,13 @@
+{
+ "files": 3,
+ "totalBytes": 335539,
+ "txs": 16,
+ "gasUsed": "75865157",
+ "feeOKBat0_02gwei": 0.0015173031399999999,
+ "publishSeconds": 32.346,
+ "rerunTxs": 0,
+ "rerunSkipped": 3,
+ "readBackBytes": 335539,
+ "readBackSeconds": 0.041,
+ "segmentsRootsOk": "0/0"
+}

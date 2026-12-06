@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { gzipSync, gunzipSync, brotliCompressSync, constants as Z, zstdCompressSync } from "node:zlib";
 import { decompress as fzstd } from "fzstd";
 import { Writer, Reader, compare, equal } from "@afterlight/core";
-import { ingestContract, type BlastRecord } from "@afterlight/blast";
+import type { BlastRecord } from "@afterlight/blast";
+import { ingestContract } from "@afterlight/blast/ingest";
 
 type Rec = BlastRecord & { node: number };
 const raw = process.argv[2] ?? "archive/raw/blast-2026-12-05";

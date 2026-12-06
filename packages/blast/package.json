@@ -2,6 +2,11 @@
   "name": "@afterlight/blast",
   "version": "0.1.0",
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@afterlight/core": "0.1.0" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./ingest": "./src/ingest.ts"
+  },
+  "dependencies": {
+    "@afterlight/core": "0.1.0"
+  }
 }

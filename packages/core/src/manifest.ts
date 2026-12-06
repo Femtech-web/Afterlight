@@ -39,6 +39,7 @@ export interface PackageManifest {
   name: string;
   description: string;
   source: { url: string; retrieved: string; rawChecksumsSha256: `0x${string}`; note: string };
+  home?: { chainId: number; name: string; container: `0x${string}`; processor: `0x${string}`; circuitId: string };
   claimSets: ClaimSet[];
   files: FileEntry[];
 }

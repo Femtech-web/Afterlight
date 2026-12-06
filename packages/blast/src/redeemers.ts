@@ -1,4 +1,4 @@
-import { type Bytes, Reader, Writer, compare } from "@afterlight/core";
+import { type Bytes, Reader, Writer, bytesToHex, compare } from "@afterlight/core";
 
 // Redeemer index (.afi): which accounts a wallet is approved to claim for, split by the redeemer's first hex digit.
 //   "AFI1" | count u32 BE | gzip body: per redeemer (sorted, prefix-delta): address, uvarint n, n accounts.
@@ -36,7 +36,7 @@ export function decodeRedeemerBody(body: Bytes, count: number): Map<string, Byte
     } else r = rd.bytes(20).slice();
     prev = r;
     const n = Number(rd.uvarint());
-    out.set(Buffer.from(r).toString("hex"), Array.from({ length: n }, () => rd.bytes(20).slice()));
+    out.set(bytesToHex(r).slice(2), Array.from({ length: n }, () => rd.bytes(20).slice()));
   }
   if (rd.remaining) throw new Error("trailing bytes in redeemer index");
   return out;

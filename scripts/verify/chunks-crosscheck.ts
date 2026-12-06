@@ -3,7 +3,8 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { buildStandardTree, equal } from "@afterlight/core";
-import { blastLeaf, ingestContract } from "@afterlight/blast";
+import { blastLeaf } from "@afterlight/blast";
+import { ingestContract } from "@afterlight/blast/ingest";
 
 const raw = process.argv[2] ?? "archive/raw/blast-2026-12-05";
 let files = 0, nodesChecked = 0, mismatched = 0, missing = 0;
