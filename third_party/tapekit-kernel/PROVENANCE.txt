@@ -1,0 +1,1 @@
+Vendored from https://github.com/TapeOutProtocol/TapeKit (kernel/), commit ebf861bced437b99f20b71deb1445340ea018206 (2026-11-23T21:54:48+04:00). MIT. Unmodified.

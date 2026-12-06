@@ -20,3 +20,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .claude/worktrees/
+
+# Built packages (published to X Layer, not to git)
+build/

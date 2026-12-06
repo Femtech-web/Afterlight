@@ -16,3 +16,7 @@ export function redeemersHash(redeemers: Bytes[]): Bytes {
 export function blastLeaf(r: BlastRecord): Bytes {
   return keccak256(keccak256(concat(addressWord(r.user), uint256(r.eth), uint256(r.usd), redeemersHash(r.redeemers))));
 }
+
+export function blastLeafOf(r: { account: Bytes; a: bigint; b: bigint; list: Bytes[] }): Bytes {
+  return blastLeaf({ user: r.account, eth: r.a, usd: r.b, redeemers: r.list });
+}
