@@ -2,6 +2,13 @@
   "name": "@afterlight/cli",
   "version": "0.1.0",
   "type": "module",
-  "bin": { "afterlight": "./src/main.ts" },
-  "dependencies": { "@afterlight/core": "0.1.0", "@afterlight/blast": "0.1.0", "viem": "2.58.3" }
+  "bin": {
+    "afterlight": "./src/main.ts"
+  },
+  "dependencies": {
+    "@afterlight/core": "0.1.0",
+    "@afterlight/blast": "0.1.0",
+    "viem": "2.58.3",
+    "@afterlight/polygon-zkevm": "0.1.0"
+  }
 }

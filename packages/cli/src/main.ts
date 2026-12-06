@@ -10,6 +10,21 @@ import {
 } from "@afterlight/core";
 import { BLAST_EXIT_ABI, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
 import { folderSource, loadManifest, rpcCall, xlayerSource, type PackageSource } from "./package-source.ts";
+import { ZKEVM, ZKEVM_ABI, buildClaim, preserve, type PreservedClaim } from "@afterlight/polygon-zkevm";
+
+// Every host this process contacts is recorded; hosts in AFTERLIGHT_BLOCK are refused (the Walkaway Test for the CLI).
+const contacted = new Map<string, number>();
+const blocked = (process.env.AFTERLIGHT_BLOCK ?? "").split(",").filter(Boolean);
+const realFetch = globalThis.fetch;
+globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  const host = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url).host;
+  if (blocked.some((b) => host === b || host.endsWith(`.${b}`))) throw new Error(`blocked host ${host}`);
+  contacted.set(host, (contacted.get(host) ?? 0) + 1);
+  return realFetch(input, init);
+}) as typeof fetch;
+process.on("exit", () => {
+  if (process.argv.includes("--show-hosts")) console.error(`hosts contacted: ${JSON.stringify(Object.fromEntries(contacted))}${blocked.length ? `; refused: ${blocked.join(", ")}` : ""}`);
+});
 
 const ETH_RPCS = (process.env.ETH_RPC ?? "https://ethereum-rpc.publicnode.com,https://eth.drpc.org,https://1rpc.io/eth").split(",");
 const XLAYER_RPCS = (process.env.XLAYER_RPC ?? "https://rpc.xlayer.tech,https://xlayerrpc.okx.com,https://xlayer.drpc.org").split(",");
@@ -160,13 +175,43 @@ async function fetchPackage() {
   console.log(`saved ${all.length + 1} verified files to ${out} (manifest ${sha256})`);
 }
 
+async function zkevmPreserve() {
+  const address = (process.argv[3] ?? "").toLowerCase() as Hex;
+  const out = arg("out") ?? `zkevm-claims-${address}.json`;
+  const claims = await preserve(address, (to, data) => ethCall(to, data));
+  writeFileSync(out, JSON.stringify(claims, null, 1));
+  console.log(`preserved ${claims.length} exit(s) for ${address} in ${out}; every leaf reaches the local exit root on Ethereum`);
+}
+
+async function zkevmClaim() {
+  const claims = JSON.parse((await import("node:fs")).readFileSync(process.argv[3]!, "utf8")) as PreservedClaim[];
+  for (const p of claims) {
+    const b = await buildClaim(p, (to, data) => ethCall(to, data));
+    let simulation = "skipped: already claimed";
+    if (!b.claimed) {
+      try {
+        await ethCall(b.to, b.data, p.destinationAddress);
+        simulation = `ok: Ethereum would pay ${p.amount} (origin token ${p.originToken} on network ${p.originNetwork}) to ${p.destinationAddress}`;
+      } catch (e) {
+        const d = (e as { data?: Hex }).data;
+        simulation = `reverted: ${d ? decodeErrorResult({ abi: ZKEVM_ABI, data: d }).errorName : (e as Error).message}`;
+      }
+    }
+    console.log(JSON.stringify({ depositCount: p.depositCount, destination: p.destinationAddress, amount: p.amount, claimed: b.claimed,
+      localExitRootOnEthereum: b.localExitRootOnEthereum, rollupExitRootRebuiltFromEthereum: b.rollupExitRoot, globalExitRootKnown: b.gerKnown, simulation,
+      unsignedTransaction: { chainId: 1, to: b.to, value: "0", data: b.data } }, null, 1));
+  }
+}
+
 const cmd = process.argv[2];
-const run = { verify, lookup, fetch: fetchPackage }[cmd as "verify" | "lookup" | "fetch"];
+const run = { verify, lookup, fetch: fetchPackage, "zkevm-preserve": zkevmPreserve, "zkevm-claim": zkevmClaim }[cmd as "verify"];
 if (!run) {
   console.log(`afterlight verify [--dir D | --container 0x… [--block 0x…]] [--pinned 0x…] [--offline]
 afterlight lookup <0xaddress> [--dir D | --container 0x…] [--from 0xSENDER]
 afterlight fetch --container 0x… --out DIR
-Env: ETH_RPC, XLAYER_RPC (comma-separated)`);
+afterlight zkevm-preserve <0xaddress> [--out FILE]   (asks Polygon's claimer API once, checks against Ethereum)
+afterlight zkevm-claim <FILE>                          (Ethereum only; never contacts Polygon)
+Add --show-hosts to print every host contacted. Env: ETH_RPC, XLAYER_RPC (comma-separated)`);
   process.exit(cmd ? 1 : 0);
 }
 run().catch((e) => {
