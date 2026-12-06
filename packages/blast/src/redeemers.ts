@@ -33,10 +33,14 @@ export function decodeRedeemerBody(body: Bytes, count: number): Map<string, Byte
       r = new Uint8Array(20);
       r.set(prev.subarray(0, k));
       r.set(rd.bytes(20 - k), k);
+      if (compare(prev, r) >= 0 || r[k] === prev[k]) throw new Error("redeemer index not strictly ascending");
     } else r = rd.bytes(20).slice();
     prev = r;
     const n = Number(rd.uvarint());
-    out.set(bytesToHex(r).slice(2), Array.from({ length: n }, () => rd.bytes(20).slice()));
+    if (n < 1 || n > rd.remaining / 20) throw new Error("bad account count in redeemer index");
+    const accounts = Array.from({ length: n }, () => rd.bytes(20).slice());
+    for (let j = 1; j < n; j++) if (compare(accounts[j - 1]!, accounts[j]!) >= 0) throw new Error("redeemer accounts not ascending");
+    out.set(bytesToHex(r).slice(2), accounts);
   }
   if (rd.remaining) throw new Error("trailing bytes in redeemer index");
   return out;

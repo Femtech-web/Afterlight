@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodeFunctionResult, encodeFunctionData } from "viem";
-import { concat, hexToBytes, sha256Hex, type PackageManifest } from "@afterlight/core";
+import { canonicalJson, concat, hexToBytes, sha256Hex, type PackageManifest } from "@afterlight/core";
 
 export interface PackageSource {
   label: string;
@@ -57,5 +57,7 @@ export function xlayerSource(container: `0x${string}`, rpcs: string[], block?: s
 
 export async function loadManifest(src: PackageSource): Promise<{ manifest: PackageManifest; sha256: `0x${string}` }> {
   const b = await src.read("afterlight.json");
-  return { manifest: JSON.parse(new TextDecoder().decode(b)), sha256: sha256Hex(b) };
+  const manifest = JSON.parse(new TextDecoder().decode(b)) as PackageManifest;
+  if (canonicalJson(manifest) !== new TextDecoder().decode(b)) throw new Error("manifest is not in canonical form");
+  return { manifest, sha256: sha256Hex(b) };
 }

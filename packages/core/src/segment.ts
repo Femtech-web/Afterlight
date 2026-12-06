@@ -52,7 +52,9 @@ export function encodeBody(records: LeafRecord[]): Bytes {
   return w.finish();
 }
 
-export function decodeBody(body: Bytes, leafCount: number): LeafRecord[] {
+export function decodeBody(body: Bytes, leafCount: number, rawLength?: number): LeafRecord[] {
+  if (leafCount < 1) throw new Error("segment has no leaves");
+  if (rawLength !== undefined && body.length !== rawLength) throw new Error("decompressed length differs from rawLength");
   const rd = new Reader(body);
   const accounts: Bytes[] = [];
   let prev: Bytes | null = null;
@@ -65,6 +67,7 @@ export function decodeBody(body: Bytes, leafCount: number): LeafRecord[] {
       acc.set(prev.subarray(0, k));
       acc.set(rd.bytes(20 - k), k);
       if (compare(prev, acc) >= 0) throw new Error("accounts not strictly ascending");
+      if (acc[k] === prev[k]) throw new Error("prefix length is not the longest shared prefix");
     } else acc = rd.bytes(20).slice();
     accounts.push(acc);
     prev = acc;

@@ -59,7 +59,7 @@ async function readVerified(src: PackageSource, m: PackageManifest, path: string
 
 function segmentRecords(file: Uint8Array) {
   const h = decodeHeader(file);
-  return { h, records: decodeBody(new Uint8Array(gunzipSync(file.subarray(HEADER_BYTES))), h.leafCount) };
+  return { h, records: decodeBody(new Uint8Array(gunzipSync(file.subarray(HEADER_BYTES))), h.leafCount, h.rawLength) };
 }
 
 async function verify() {
@@ -80,6 +80,7 @@ async function verify() {
       files++;
       segs++;
       const { h, records } = segmentRecords(file);
+      if (records.some((r) => treeIndexOf(r.account, set.partition.bits) !== s.tree)) throw new Error(`${s.path}: an account is in the wrong tree`);
       const root = bytesToHex(buildStandardTree(records.map(blastLeafOf)).root);
       if (root === s.root.toLowerCase() && h.root === root && records.length === s.leaves) roots++;
       if (!process.argv.includes("--offline") && (await rootAccepted(set.contract, root as Hex))) accepted++;

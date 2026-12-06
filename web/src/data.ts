@@ -1,5 +1,5 @@
 import {
-  type ClaimSet, type LeafRecord, type PackageManifest, buildStandardTree, bytesToHex, decodeBody, decodeHeader,
+  type ClaimSet, type LeafRecord, type PackageManifest, buildStandardTree, bytesToHex, canonicalJson, decodeBody, decodeHeader,
   findRecord, hexToBytes, HEADER_BYTES, nodeIndexOf, proofFor, rootFromProof, sha256Hex,
 } from "@afterlight/core";
 import { assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
@@ -55,6 +55,7 @@ export function getFile(l: Loaded, path: string, sha: `0x${string}`): Promise<Ui
 export async function loadManifest(source: Source): Promise<Loaded> {
   const b = await fetchBytes(source, "afterlight.json");
   const manifest = JSON.parse(new TextDecoder().decode(b)) as PackageManifest;
+  if (canonicalJson(manifest) !== new TextDecoder().decode(b)) throw new Error("manifest is not in canonical form");
   if (manifest.format !== "afterlight-package/1") throw new Error("unknown package format");
   manifest.claimSets.forEach((s) => assertKnownBlastExit(s.contract));
   return { manifest, manifestSha256: sha256Hex(b), source };
@@ -71,7 +72,8 @@ async function loadTree(l: Loaded, set: ClaimSet, index: number) {
       const file = await getFile(l, seg.path, seg.sha256);
       const h = decodeHeader(file);
       if (h.root !== seg.root.toLowerCase() || h.leafCount !== seg.leaves) throw new Error(`${seg.path}: header disagrees with manifest`);
-      const records = decodeBody(await gunzip(file.subarray(HEADER_BYTES)), h.leafCount);
+      const records = decodeBody(await gunzip(file.subarray(HEADER_BYTES)), h.leafCount, h.rawLength);
+      if (records.some((r) => treeIndexOf(r.account, set.partition.bits) !== index)) throw new Error(`${seg.path}: an account is in the wrong tree`);
       const tree = buildStandardTree(records.map(blastLeafOf));
       const root = bytesToHex(tree.root);
       if (root !== h.root) throw new Error(`${seg.path}: rebuilt root ${root} is not the root it claims`);

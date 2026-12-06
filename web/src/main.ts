@@ -143,7 +143,10 @@ async function renderClaim(c: Claim, owner: Hex): Promise<HTMLElement> {
   }
   status.replaceChildren(h("small", {}, "Status"), h("strong", { class: "open" }, "Unclaimed"), h("span", {}, `Remaining: ${eth(c.record.a)} ETH + ${dai(c.record.b)} DAI`));
   const sim = await simulateClaim(c.set.contract, owner, data);
-  simLi.replaceWith(check(sim.ok ? `Ethereum would pay ${eth(c.record.a)} ETH + ${dai(c.record.b)} DAI` : `Simulation reverted: ${sim.error}`, sim.ok ? "ok" : "bad", `eth_call from ${short(owner)}, nothing sent`));
+  const why = sim.ok ? "" : sim.error === "ETHTransferFailed"
+    ? " — this wallet cannot accept ETH, so it cannot claim; send the claim from the account or another listed redeemer"
+    : sim.error === "InvalidRedeemer" ? " — this wallet is not allowed to claim for this account" : "";
+  simLi.replaceWith(check(sim.ok ? `Ethereum would pay ${eth(c.record.a)} ETH + ${dai(c.record.b)} DAI` : `Simulation reverted: ${sim.error}${why}`, sim.ok ? "ok" : "bad", `eth_call from ${short(owner)}, nothing sent`));
   claimBtn.removeAttribute("disabled");
   claimBtn.onclick = async () => {
     try {
@@ -214,7 +217,7 @@ async function verifyAll(btn: HTMLButtonElement) {
     bytes += file.length;
     const head = decodeHeader(file);
     const body = await new Response(new Blob([file.slice(HEADER_BYTES)]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-    const root = bytesToHex(buildStandardTree(decodeBody(new Uint8Array(body), head.leafCount).map(blastLeafOf)).root);
+    const root = bytesToHex(buildStandardTree(decodeBody(new Uint8Array(body), head.leafCount, head.rawLength).map(blastLeafOf)).root);
     const accepted = root === g.root && (await isRootAccepted(s.contract, root as Hex));
     ok += accepted ? 1 : 0;
     log.textContent = `${i + 1}/${segs.length} trees · ${ok} roots rebuilt and accepted by Ethereum · ${(bytes / 1e6).toFixed(1)} MB · ${((performance.now() - t0) / 1000).toFixed(0)} s`;

@@ -91,3 +91,17 @@ test("hex helpers reject malformed input", () => {
   assert.throws(() => hexToBytes("0xzz"));
   assert.equal(bytesToHex(hexToBytes("0x00ff")), "0x00ff");
 });
+
+test("strict decoding: non-minimal uvarints, non-longest prefixes and wrong lengths are rejected", async () => {
+  const { Reader } = await import("@afterlight/core");
+  assert.throws(() => new Reader(Uint8Array.of(0x81, 0x00)).uvarint());
+  assert.equal(new Reader(Uint8Array.of(0x00)).uvarint(), 0n);
+  assert.throws(() => new Reader(new Uint8Array(38).fill(0x80)).uvarint());
+  const sorted = [...records].sort((x, y) => Buffer.compare(x.account, y.account)).slice(0, 2);
+  const body = encodeBody(sorted);
+  const k = body[20]!;
+  const shorter = new Uint8Array([...body.subarray(0, 20), k - 1, sorted[1]!.account[k - 1]!, ...body.subarray(21)]);
+  if (k > 0) assert.throws(() => decodeBody(shorter, 2));
+  assert.throws(() => decodeBody(body, 2, body.length + 1));
+  assert.throws(() => decodeBody(body, 0));
+});

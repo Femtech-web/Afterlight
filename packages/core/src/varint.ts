@@ -57,15 +57,20 @@ export class Reader {
     return out;
   }
 
+  // Minimal LEB128 only, at most 37 bytes and below 2^256 (FORMAT.md conventions).
   uvarint(): bigint {
     let v = 0n;
     let shift = 0n;
-    for (;;) {
+    for (let i = 0; ; i++) {
+      if (i >= 37) throw new Error("uvarint too long");
       const b = this.u8();
       v |= BigInt(b & 0x7f) << shift;
-      if (!(b & 0x80)) return v;
+      if (!(b & 0x80)) {
+        if (b === 0 && i > 0) throw new Error("non-minimal uvarint");
+        if (v >= 1n << 256n) throw new Error("uvarint out of range");
+        return v;
+      }
       shift += 7n;
-      if (shift > 256n) throw new Error("uvarint too long");
     }
   }
 }
