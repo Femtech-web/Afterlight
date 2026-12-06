@@ -116,8 +116,8 @@ async function renderClaim(c: Claim, owner: Hex): Promise<HTMLElement> {
       h("div", {}, h("small", {}, "Entitlement"), h("strong", {}, `${eth(c.record.a)} ${ethA.symbol}`), h("strong", {}, `${dai(c.record.b)} DAI`)),
       status),
     h("p", { class: "who" }, redeemers.length
-      ? `Can be claimed by this account or by ${redeemers.map(short).join(", ")} (its approved redeemers).`
-      : "Can be claimed only by this account itself."),
+      ? `Can be claimed by this account or by ${redeemers.map(short).join(", ")} (its approved redeemers). ETH and DAI go to whichever of them sends the claim.`
+      : "Can be claimed only by this account itself; ETH and DAI go to it."),
     checks);
   const actions = h("div", { class: "actions" });
   const tx = txPanel(c, data);

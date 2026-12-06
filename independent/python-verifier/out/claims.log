@@ -1,0 +1,25 @@
+pinned block 26567635
+contract blast-balances 0x9D31771458B421C7EA8A06CB8D12663E91617869: impl 0xc0ed1264c60540591d3d9fe224c7b957d24f69df (manifest 0xc0ed1264c60540591d3d9fe224c7b957d24f69df) paused=false roots(0x11..11)=false
+contract blast-withdrawals 0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513: impl 0xbd905d3d62f5d72ab18c4c2d3edcfe549cbea46d (manifest 0xbd905d3d62f5d72ab18c4c2d3edcfe549cbea46d) paused=false roots(0x11..11)=false
+[cs1-first-tree] blast-balances t00 0x026fb0fc08d8ecef8c2267f533e15c7f4134ec8d a=9939965095 b=0 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs1-last-tree] blast-balances t63 0xff1153e023de63d3985fe4ad9f3a95f2c57ae044 a=255873806260943 b=0 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs1-redeemers] blast-balances t17 0x47f4dc1e081c31d5e5f5a356e4b73c404bfc1bfc a=0 b=7038970751669071 list=1 claimed=false leafFor=True localProof=True sim(account)=success  sim(redeemer 0xaac5d4240af87249b3f71bc8e4a2cae074a3e419)=revert ETHTransferFailed()
+[cs1-dai] blast-balances t30 0x79337b8f51e8bf5df8ff5d4c116cce3b8df7967e a=88457170869 b=1634842605774873 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs1-dai+redeemers] blast-balances t44 0xb2846f05b58c8e29aa971297a04aa947cf89cc46 a=17462105715383732 b=747948128961649791 list=3 claimed=false leafFor=True localProof=True sim(account)=success  sim(redeemer 0xf8b3b2ae2c97799249874a32f033b931e59fc349)=success 
+[cs1-mid-a] blast-balances t21 0x571ae158b7f1ecc0ab4f17c9474a628882624919 a=8887232037726806 b=0 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs1-mid-b] blast-balances t50 0xc93ee4e5fe58990649a86590c83b65acc9e1e215 a=6327592518 b=0 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs2-dai] blast-withdrawals t00 0xe31ea6882b38b50b2614f86a4de06455e3163acd a=0 b=10981018587680977304 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs2-eth-only] blast-withdrawals t00 0xcc9d7d8b8f10e8782d6692248495dcc2f2a6e015 a=1000000000000000 b=0 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs2-any-1] blast-withdrawals t00 0x4d7a48ab91960df0c056ee04a01fe1bd0af7a51f a=0 b=28929352769662292550 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs2-any-2] blast-withdrawals t00 0x7ae8e89c3222c6844e29c747e878c2fa0b6deb4d a=7000000000000000 b=0 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+[cs2-large-eth] blast-withdrawals t00 0x3720e7903054b49372e8c56a5d8b6d9c83741650 a=1565435129139340110 b=0 list=0 claimed=false leafFor=True localProof=True sim(account)=success 
+NEG [amount a + 1 wei] -> revert InvalidProof() (expected InvalidProof()) PASS
+NEG [amount b - 1 wei] -> revert InvalidProof() (expected InvalidProof()) PASS
+NEG [bit 0 of proof[3] flipped] -> revert InvalidProof() (expected InvalidProof()) PASS
+NEG [stranger sender (redeemers mapping=false)] -> revert InvalidRedeemer() (expected InvalidRedeemer()) PASS
+NEG [stranger sender on account with list] -> revert InvalidRedeemer() (expected InvalidRedeemer()) PASS
+NEG [unknown root] -> revert InvalidRoot() (expected InvalidRoot()) PASS
+NEG [redeemer list dropped (sender=redeemer)] -> revert InvalidRedeemer() (expected InvalidRedeemer()) PASS
+NEG [redeemer list dropped (sender=account)] -> revert InvalidProof() (expected InvalidProof()) PASS
+done in 56.5s
+python3 -I claims.py /Users/mac/work/web3/X-Layer/afterlight/build/package    10.46s user 8.35s system 33% cpu 56.585 total

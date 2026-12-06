@@ -1,0 +1,21 @@
+data/blast/contract-2/t00.afs: independent re-encoder reproduces the body byte-for-byte -> yes
+data/blast/contract-2/t00.afs: unmodified                         -> ACCEPTED
+data/blast/contract-1/t17.afs: independent re-encoder reproduces the body byte-for-byte -> yes
+data/blast/contract-1/t17.afs: unmodified                         -> ACCEPTED
+manifest sha256 changed                                           -> rejected: data/blast/contract-2/t00.afs: sha256 0xd1727384b9423f7748dfd52ca9411e8169eb1f193f1697c9d6d1eb90383983e0 != manifest 0x0000000000000000000000000000000000000000000000000000000000000000
+one amount +1 wei (re-encoded, header root kept)                  -> root mismatch
+trailing byte appended to body                                    -> rejected: 1 trailing bytes
+body truncated by 1 byte                                          -> rejected: truncated uvarint at 487854
+leafCount + 1                                                     -> rejected: address 16004 not strictly ascending
+header root bit flipped                                           -> root mismatch
+two records swapped (order broken)                                -> rejected: address 6 not strictly ascending
+duplicate account                                                 -> rejected: address 7 not strictly ascending
+record removed                                                    -> root mismatch
+last deflate byte corrupted                                       -> rejected: decompressed body exceeds 487855 bytes
+gzip CRC32 trailer bit flipped                                    -> rejected: gzip error Error -3 while decompressing data: incorrect data check
+gzip stream truncated                                             -> rejected: truncated gzip stream
+second gzip member appended                                       -> rejected: 21 bytes after the gzip member
+codec = 2                                                         -> rejected: unsupported codec/layout/schema/reserved (2, 1, 1, 0)
+prefix k = 20                                                     -> rejected: prefix length 20 > 19 at record 1
+non-minimal uvarint (value unchanged)                             -> ACCEPTED
+index: count larger than body                                     -> rejected: idx: truncated at 21 (need 1)

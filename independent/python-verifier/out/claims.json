@@ -1,0 +1,367 @@
+{
+ "block": 26567635,
+ "contracts": [
+  {
+   "id": "blast-balances",
+   "contract": "0x9D31771458B421C7EA8A06CB8D12663E91617869",
+   "implementationOnChain": "0xc0ed1264c60540591d3d9fe224c7b957d24f69df",
+   "implementationManifest": "0xc0ed1264c60540591d3d9fe224c7b957d24f69df",
+   "paused": "false",
+   "rootsOfRandomValue": "false"
+  },
+  {
+   "id": "blast-withdrawals",
+   "contract": "0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513",
+   "implementationOnChain": "0xbd905d3d62f5d72ab18c4c2d3edcfe549cbea46d",
+   "implementationManifest": "0xbd905d3d62f5d72ab18c4c2d3edcfe549cbea46d",
+   "paused": "false",
+   "rootsOfRandomValue": "false"
+  }
+ ],
+ "picks": [
+  {
+   "label": "cs1-first-tree",
+   "claimSet": "blast-balances",
+   "tree": 0,
+   "segment": "data/blast/contract-1/t00.afs",
+   "account": "0x026fb0fc08d8ecef8c2267f533e15c7f4134ec8d",
+   "a": "9939965095",
+   "b": "0",
+   "list": [],
+   "leaf": "0x6f274d1a09ff5e046af6b016b6ca2289b2faa71718dfc86f4007eed24e40c029",
+   "leafForOnChainMatches": true,
+   "proofLen": 15,
+   "root": "0xfd54b8b1fb031b073538015b2f34432395cd2ec4051d1e6daf3862aab57caa7c",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs1-last-tree",
+   "claimSet": "blast-balances",
+   "tree": 63,
+   "segment": "data/blast/contract-1/t63.afs",
+   "account": "0xff1153e023de63d3985fe4ad9f3a95f2c57ae044",
+   "a": "255873806260943",
+   "b": "0",
+   "list": [],
+   "leaf": "0x2917da2fd73e2575325f5884f2dc5ccb3b3b44a64c773f42c433d606f57c7379",
+   "leafForOnChainMatches": true,
+   "proofLen": 15,
+   "root": "0x7887380646ba268183648f2b0c2dd6a948f5f55c9cbcf7f415986d43f73705e3",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs1-redeemers",
+   "claimSet": "blast-balances",
+   "tree": 17,
+   "segment": "data/blast/contract-1/t17.afs",
+   "account": "0x47f4dc1e081c31d5e5f5a356e4b73c404bfc1bfc",
+   "a": "0",
+   "b": "7038970751669071",
+   "list": [
+    "0xaac5d4240af87249b3f71bc8e4a2cae074a3e419"
+   ],
+   "leaf": "0xe27d832e1fab4b756b5ac2609e020f989978dc3b81e6c7e462e2b1b84034bb56",
+   "leafForOnChainMatches": true,
+   "proofLen": 15,
+   "root": "0x4115f1e83194191c2bf7a5371047595270070c8bef2d58207c92ce5638992646",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   },
+   "redeemerUsed": "0xaac5d4240af87249b3f71bc8e4a2cae074a3e419",
+   "simFromRedeemer": {
+    "result": "revert",
+    "error": "ETHTransferFailed()",
+    "data": "0xb12d13eb"
+   }
+  },
+  {
+   "label": "cs1-dai",
+   "claimSet": "blast-balances",
+   "tree": 30,
+   "segment": "data/blast/contract-1/t30.afs",
+   "account": "0x79337b8f51e8bf5df8ff5d4c116cce3b8df7967e",
+   "a": "88457170869",
+   "b": "1634842605774873",
+   "list": [],
+   "leaf": "0x70c434e4e2728b565e4ed1a971c01de9a2214513d6ecc4906ebd5b2a015bec3d",
+   "leafForOnChainMatches": true,
+   "proofLen": 15,
+   "root": "0xe6462e979e0a87506f65e0ff47aca6350d0f6012a9e7abc538ab2bc56980ef9a",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs1-dai+redeemers",
+   "claimSet": "blast-balances",
+   "tree": 44,
+   "segment": "data/blast/contract-1/t44.afs",
+   "account": "0xb2846f05b58c8e29aa971297a04aa947cf89cc46",
+   "a": "17462105715383732",
+   "b": "747948128961649791",
+   "list": [
+    "0x34eb88ead486a09cacd8dabe013682dc5f1dc41d",
+    "0x8f02b4a44eacd9b8ee7739aa0ba58833dd45d002",
+    "0xf8b3b2ae2c97799249874a32f033b931e59fc349"
+   ],
+   "leaf": "0x8ac03a678a33a165346d9f7d02af4631341669f79495b231b60a7551bc31f9a4",
+   "leafForOnChainMatches": true,
+   "proofLen": 15,
+   "root": "0x4ebb615759ef67dc4ff5bead0c068062dd873574ca0e068cc2bd8763ca177701",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   },
+   "redeemerUsed": "0xf8b3b2ae2c97799249874a32f033b931e59fc349",
+   "simFromRedeemer": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs1-mid-a",
+   "claimSet": "blast-balances",
+   "tree": 21,
+   "segment": "data/blast/contract-1/t21.afs",
+   "account": "0x571ae158b7f1ecc0ab4f17c9474a628882624919",
+   "a": "8887232037726806",
+   "b": "0",
+   "list": [],
+   "leaf": "0x4374d9189f64664470dbd2509bdbffd2382139f9c8341c5ac5c0efe9a3fa082e",
+   "leafForOnChainMatches": true,
+   "proofLen": 15,
+   "root": "0xdebc3b6a21083165532c5e82f776a069d80aceec389aaa0160fd18c53a8ae62a",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs1-mid-b",
+   "claimSet": "blast-balances",
+   "tree": 50,
+   "segment": "data/blast/contract-1/t50.afs",
+   "account": "0xc93ee4e5fe58990649a86590c83b65acc9e1e215",
+   "a": "6327592518",
+   "b": "0",
+   "list": [],
+   "leaf": "0x05be3d6eccb32ee7d52fbf307b8acb556945a110153b1639fc86f057c124650b",
+   "leafForOnChainMatches": true,
+   "proofLen": 16,
+   "root": "0x56455945ebd53f3bd636fdc71b5928484bf424068a55e36385f3331914fbd453",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs2-dai",
+   "claimSet": "blast-withdrawals",
+   "tree": 0,
+   "segment": "data/blast/contract-2/t00.afs",
+   "account": "0xe31ea6882b38b50b2614f86a4de06455e3163acd",
+   "a": "0",
+   "b": "10981018587680977304",
+   "list": [],
+   "leaf": "0x4f14eeefd312a1642266a29b14ef38028ea836e1b6eb823e713fb4862c8261ef",
+   "leafForOnChainMatches": true,
+   "proofLen": 14,
+   "root": "0x5c456d40654bb7070977deeb6083f32f28473391a1ae0acf928015332df177c9",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs2-eth-only",
+   "claimSet": "blast-withdrawals",
+   "tree": 0,
+   "segment": "data/blast/contract-2/t00.afs",
+   "account": "0xcc9d7d8b8f10e8782d6692248495dcc2f2a6e015",
+   "a": "1000000000000000",
+   "b": "0",
+   "list": [],
+   "leaf": "0x305e6eb74a554f20f12455390f5516c446fd131b9fadea8535451cd7d2c9bc27",
+   "leafForOnChainMatches": true,
+   "proofLen": 14,
+   "root": "0x5c456d40654bb7070977deeb6083f32f28473391a1ae0acf928015332df177c9",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs2-any-1",
+   "claimSet": "blast-withdrawals",
+   "tree": 0,
+   "segment": "data/blast/contract-2/t00.afs",
+   "account": "0x4d7a48ab91960df0c056ee04a01fe1bd0af7a51f",
+   "a": "0",
+   "b": "28929352769662292550",
+   "list": [],
+   "leaf": "0xfa6f9b1b1be9db931126388f0bacfb3c5c4fa40d5582042b03d6cfb0c8687eef",
+   "leafForOnChainMatches": true,
+   "proofLen": 13,
+   "root": "0x5c456d40654bb7070977deeb6083f32f28473391a1ae0acf928015332df177c9",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs2-any-2",
+   "claimSet": "blast-withdrawals",
+   "tree": 0,
+   "segment": "data/blast/contract-2/t00.afs",
+   "account": "0x7ae8e89c3222c6844e29c747e878c2fa0b6deb4d",
+   "a": "7000000000000000",
+   "b": "0",
+   "list": [],
+   "leaf": "0xb96240f7591722239f8ad790325aaaa44680f2f14c7ce36e26626231dd1fbb8a",
+   "leafForOnChainMatches": true,
+   "proofLen": 14,
+   "root": "0x5c456d40654bb7070977deeb6083f32f28473391a1ae0acf928015332df177c9",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  },
+  {
+   "label": "cs2-large-eth",
+   "claimSet": "blast-withdrawals",
+   "tree": 0,
+   "segment": "data/blast/contract-2/t00.afs",
+   "account": "0x3720e7903054b49372e8c56a5d8b6d9c83741650",
+   "a": "1565435129139340110",
+   "b": "0",
+   "list": [],
+   "leaf": "0x205a66c4d4b38ff835fe925ec49cb6047e84a7091d8ad847b4f3413bd405732a",
+   "leafForOnChainMatches": true,
+   "proofLen": 14,
+   "root": "0x5c456d40654bb7070977deeb6083f32f28473391a1ae0acf928015332df177c9",
+   "localProofOk": true,
+   "claimed": "false",
+   "unclaimedSearchTried": 1,
+   "simFromAccount": {
+    "result": "success",
+    "returned": "0x"
+   }
+  }
+ ],
+ "negatives": [
+  {
+   "result": "revert",
+   "error": "InvalidProof()",
+   "data": "0x09bde339",
+   "label": "amount a + 1 wei",
+   "sender": "0x79337b8f51e8bf5df8ff5d4c116cce3b8df7967e",
+   "expected": "InvalidProof()",
+   "pass": true
+  },
+  {
+   "result": "revert",
+   "error": "InvalidProof()",
+   "data": "0x09bde339",
+   "label": "amount b - 1 wei",
+   "sender": "0x79337b8f51e8bf5df8ff5d4c116cce3b8df7967e",
+   "expected": "InvalidProof()",
+   "pass": true
+  },
+  {
+   "result": "revert",
+   "error": "InvalidProof()",
+   "data": "0x09bde339",
+   "label": "bit 0 of proof[3] flipped",
+   "sender": "0x79337b8f51e8bf5df8ff5d4c116cce3b8df7967e",
+   "expected": "InvalidProof()",
+   "pass": true
+  },
+  {
+   "result": "revert",
+   "error": "InvalidRedeemer()",
+   "data": "0xd8546cf1",
+   "label": "stranger sender (redeemers mapping=false)",
+   "sender": "0x000000000000000000000000000000000000beef",
+   "expected": "InvalidRedeemer()",
+   "pass": true
+  },
+  {
+   "result": "revert",
+   "error": "InvalidRedeemer()",
+   "data": "0xd8546cf1",
+   "label": "stranger sender on account with list",
+   "sender": "0x000000000000000000000000000000000000beef",
+   "expected": "InvalidRedeemer()",
+   "pass": true
+  },
+  {
+   "result": "revert",
+   "error": "InvalidRoot()",
+   "data": "0x504570e3",
+   "label": "unknown root",
+   "sender": "0x79337b8f51e8bf5df8ff5d4c116cce3b8df7967e",
+   "expected": "InvalidRoot()",
+   "pass": true
+  },
+  {
+   "result": "revert",
+   "error": "InvalidRedeemer()",
+   "data": "0xd8546cf1",
+   "label": "redeemer list dropped (sender=redeemer)",
+   "sender": "0xaac5d4240af87249b3f71bc8e4a2cae074a3e419",
+   "expected": "InvalidRedeemer()",
+   "pass": true
+  },
+  {
+   "result": "revert",
+   "error": "InvalidProof()",
+   "data": "0x09bde339",
+   "label": "redeemer list dropped (sender=account)",
+   "sender": "0x47f4dc1e081c31d5e5f5a356e4b73c404bfc1bfc",
+   "expected": "InvalidProof()",
+   "pass": true
+  }
+ ],
+ "seconds": 56.5
+}
