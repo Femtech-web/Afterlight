@@ -1,0 +1,27 @@
+{
+ "mintTx": "0x0dcb7eaa1c41fd8d424536ec69937c23d9a4134b284c5225aaef3ccbb2121a7c",
+ "processor": "0x57F319CF056F72F48cF1dbb670F2A3DB007Aa355",
+ "circuitId": "40",
+ "tapeoutTx": "0x2c6207807a6214f8c11032b7ec71819089b80dbab6c45d2761062a74d178966e",
+ "openTx": "0xb93be5edd1c3e2070e3877e4a89d1aa71bcd1b6be1b9bfbe2fb83b3bced69600",
+ "container": "0x645170E43BC041C88e51a040F45C6D8e337463a9",
+ "processorNumber": 272,
+ "name": "40.2.272.tape",
+ "bindTx": "0xcefdc348b20fa1d34cbc01025173940530666313fe03d731f443e4de573b974e",
+ "paidUntil": 2104964963,
+ "publish": {
+  "files": 23,
+  "skipped": 0,
+  "resumed": 0,
+  "txs": 189,
+  "gasUsed": "938267673",
+  "feeWei": "324595244123983",
+  "seconds": 211.86,
+  "replans": 0,
+  "manifestSha256": "0x777cc2e2b41e6a53caf5fc0f3320e26816ad934fb8bdbd789d9432a5152f7f47",
+  "at": "2026-12-06T00:33:19.154Z"
+ },
+ "seal": "0x322370e83c34328057446f81fd33810f0868a7f7",
+ "sealDeployTx": "0x49888a8444a3bd9c9e8b6462856e1fc9064f4bd8a3ef9199885b3448dee095e9",
+ "sealTransferTx": "0xedc89a38ecd9bd2d2c4e5ae5f9f76487fc322b6c0526be88e408007f9e1c5bef"
+}
