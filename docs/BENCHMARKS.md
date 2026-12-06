@@ -59,8 +59,10 @@ from X Layer, about 2 s per transaction. Mainnet wall-clock time is measured at 
 | | Value |
 |---|---|
 | Browser lookup (rebuild + 4 checks) | 1.0–2.2 s |
+| Browser "Verify all 65 roots" (57.4 MB from a local server, 65 Ethereum checks) | 54 s |
 | CLI `verify`, whole package from a folder | 85 files, 65/65 rebuilt, 65/65 accepted on Ethereum, 83 s |
 | CLI `verify` straight from an X Layer container (rehearsal package) | 22 files, 2/2 roots, 3.1 s |
+| Independent clean-room Python verifier (from FORMAT.md only), whole package offline | 4.7 s on 10 cores |
 | TypeScript rebuild of all 65 trees from raw blast.io files | 43 s |
 | OpenZeppelin cross-check of all 65 trees | 6 min |
 | blast.io tree-file cross-check (4,944,280 nodes) | 51 s |

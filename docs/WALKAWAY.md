@@ -41,5 +41,6 @@ Output: `docs/results/walkaway/<label>-<time>/report.json`, screenshots, the req
 | Run | Where | Result |
 |---|---|---|
 | fork rehearsal | app read directly from a sealed container on an X Layer mainnet fork; Ethereum mainnet | **pass**: recovery 2.2 s; 5/5 forged rejected; hosts: page, X Layer node, one Ethereum RPC; all blocks proven |
+| full package, local server | clean browser; blast.io, GitHub, Polygon blocked (proven); control host reachable | **pass**: Safe account recovered in 2.1 s; 5/5 forged rejected; all 65 trees verified in the browser (57.4 MB, 54 s); hosts: page server, one Ethereum RPC |
 | Polygon zkEVM, CLI | preserved exit; Polygon site/API, zkEVM RPCs, Sequence refused | **pass**: claim rebuilt from Ethereum alone and simulated successfully; hosts contacted: Ethereum RPC only ([evidence](results/zkevm/)) |
 | mainnet | after publication | — |
