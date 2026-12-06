@@ -33,16 +33,15 @@ const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 let loaded: Loaded;
 
-async function pickSource(): Promise<Source> {
-  const forced = new URLSearchParams(location.search).get("source");
-  if (forced !== "xlayer") {
+// Package files next to the page (a TapeKit shell or a local copy) first; otherwise straight from X Layer.
+async function load(): Promise<Loaded> {
+  if (new URLSearchParams(location.search).get("source") !== "xlayer") {
     try {
-      const r = await fetch("afterlight.json", { method: "HEAD", cache: "no-store" });
-      if (r.ok) return { kind: "origin" };
+      return await loadManifest({ kind: "origin" });
     } catch {}
   }
   if (!HOME) throw new Error("This copy has no package files next to it and no X Layer address to read them from.");
-  return { kind: "xlayer", rpcs: HOME.rpcs, container: HOME.container, registry: HOME.registry };
+  return loadManifest({ kind: "xlayer", rpcs: HOME.rpcs, container: HOME.container, registry: HOME.registry });
 }
 
 function sourceLabel(s: Source): string {
@@ -243,7 +242,7 @@ function showNetwork() {
 
 async function main() {
   try {
-    loaded = await loadManifest(await pickSource());
+    loaded = await load();
   } catch (e) {
     $("#results").replaceChildren(h("p", { class: "bad" }, `Could not load the recovery package: ${(e as Error).message}`));
     return;
