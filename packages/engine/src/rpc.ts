@@ -1,7 +1,8 @@
-// A small JSON-RPC pool: per-request failover across endpoints, timeouts, and batched eth_call.
+// A small JSON-RPC pool: per-request failover across endpoints, timeouts, and batched requests.
 export interface RpcPool {
   call<T = unknown>(method: string, params: unknown[]): Promise<T>;
   batch(calls: { to: string; data: string; block?: string }[]): Promise<string[]>;
+  batchMethod(method: string, params: unknown[][]): Promise<string[]>;
   readonly urls: string[];
   stats: Record<string, { ok: number; fail: number }>;
 }
@@ -52,12 +53,15 @@ export function createRpcPool(urls: string[], opts: { timeoutMs?: number; maxBat
         return res.result as T;
       });
     },
-    async batch(calls) {
-      const out: string[] = new Array(calls.length);
-      for (let i = 0; i < calls.length; i += maxBatch) {
-        const slice = calls.slice(i, i + maxBatch);
+    batch(calls) {
+      return this.batchMethod("eth_call", calls.map((c) => [{ to: c.to, data: c.data }, c.block ?? "latest"]));
+    },
+    async batchMethod(method, params) {
+      const out: string[] = new Array(params.length);
+      for (let i = 0; i < params.length; i += maxBatch) {
+        const slice = params.slice(i, i + maxBatch);
         const results = await withFailover(async (url) => {
-          const body = slice.map((c, j) => ({ jsonrpc: "2.0", id: j, method: "eth_call", params: [{ to: c.to, data: c.data }, c.block ?? "latest"] }));
+          const body = slice.map((p, j) => ({ jsonrpc: "2.0", id: j, method, params: p }));
           const res = (await post(url, body)) as { id: number; result?: string; error?: { message: string } }[];
           if (!Array.isArray(res) || res.length !== slice.length) throw new Error("bad batch response");
           const byId = new Map(res.map((r) => [r.id, r]));

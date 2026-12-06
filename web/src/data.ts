@@ -3,9 +3,13 @@ import {
   findRecord, hexToBytes, HEADER_BYTES, nodeIndexOf, proofFor, rootFromProof, sha256Hex,
 } from "@afterlight/core";
 import { assertCompleteBlastPackage, assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
+import { recoverFile, type LifeboatEntry } from "@afterlight/engine/lifeboat";
+import type { RpcPool } from "@afterlight/engine/rpc";
 import { readSiteFile, type XLayerSource } from "./xlayer.ts";
 
-export type Source = { kind: "origin" } | ({ kind: "xlayer" } & XLayerSource);
+// The Lifeboat reads the seal's pinned index of immutable chunk contracts with eth_getCode; the site store is not used.
+export interface LifeboatSource { kind: "lifeboat"; seal: string; rpc: RpcPool; entries: Map<string, LifeboatEntry>; manifestSha256: string; why?: string }
+export type Source = { kind: "origin" } | ({ kind: "xlayer" } & XLayerSource) | LifeboatSource;
 
 export interface Loaded {
   manifest: PackageManifest;
@@ -45,6 +49,11 @@ export async function gunzip(b: Uint8Array): Promise<Uint8Array> {
 
 async function fetchBytes(source: Source, path: string): Promise<Uint8Array> {
   if (source.kind === "xlayer") return readSiteFile(source, path);
+  if (source.kind === "lifeboat") {
+    const e = source.entries.get(path);
+    if (!e) throw new Error(`${path} is not in the Lifeboat index`);
+    return recoverFile(source.rpc, e);
+  }
   const r = await fetch(path, { cache: "no-store" });
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return new Uint8Array(await r.arrayBuffer());
@@ -73,6 +82,11 @@ export async function loadManifest(source: Source): Promise<Loaded> {
   if (manifest.format !== "afterlight-package/1") throw new Error("unknown package format");
   manifest.claimSets.forEach((s) => assertKnownBlastExit(s.contract));
   assertCompleteBlastPackage(manifest.claimSets);
+  if (source.kind === "lifeboat") {
+    if (sha256Hex(b) !== source.manifestSha256.toLowerCase()) throw new Error("Lifeboat manifest differs from the seal's pin");
+    const listed = [...manifest.files.map((f) => f.path), ...manifest.claimSets.flatMap((c) => [...c.segments, ...(c.redeemerIndex ?? [])].map((f) => f.path)), "afterlight.json"];
+    if (listed.length !== source.entries.size || listed.some((p) => !source.entries.has(p))) throw new Error("Lifeboat index and manifest list different files");
+  }
   return { manifest, manifestSha256: sha256Hex(b), source };
 }
 

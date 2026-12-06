@@ -1,8 +1,12 @@
-// Where package files come from: a local folder, or X Layer directly (SiteRegistry readRange, any RPC).
+// Where package files come from: a local folder, X Layer through SiteRegistry (readRange), or the Lifeboat (the
+// immutable chunk contracts listed by the seal's pinned index, read with eth_getCode; SiteRegistry is never used).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodeFunctionResult, encodeFunctionData } from "viem";
 import { canonicalJson, concat, hexToBytes, sha256Hex, type PackageManifest } from "@afterlight/core";
+import { openLifeboat, recoverFile } from "@afterlight/engine/lifeboat";
+import { createRpcPool } from "@afterlight/engine/rpc";
+import type { SealPins } from "./seal.ts";
 
 export interface PackageSource {
   label: string;
@@ -68,4 +72,28 @@ export async function loadManifest(src: PackageSource): Promise<{ manifest: Pack
   const manifest = JSON.parse(new TextDecoder().decode(b)) as PackageManifest;
   if (canonicalJson(manifest) !== new TextDecoder().decode(b)) throw new Error("manifest is not in canonical form");
   return { manifest, sha256: sha256Hex(b) };
+}
+
+export async function lifeboatSource(pins: SealPins, rpcs: string[]): Promise<PackageSource & { paths: string[] }> {
+  const rpc = createRpcPool(rpcs, { maxBatch: 8 });
+  const entries = await openLifeboat(rpc, pins.lifeboat, pins.lifeboatSha256);
+  const byPath = new Map(entries.map((e) => [e.path, e]));
+  return {
+    label: `Lifeboat of seal ${pins.seal}: ${entries.length} files from immutable chunk contracts via eth_getCode (SiteRegistry not used)`,
+    paths: entries.map((e) => e.path),
+    async read(path) {
+      const e = byPath.get(path);
+      if (!e) throw new Error(`${path} is not in the Lifeboat index`);
+      const b = await recoverFile(rpc, e);
+      if (path === "afterlight.json" && sha256Hex(b) !== pins.manifestSha256.toLowerCase()) throw new Error("Lifeboat manifest differs from the seal's pinned manifest");
+      return b;
+    },
+  };
+}
+
+// The Lifeboat must list exactly the manifest's files plus the manifest, with the same hashes.
+export function crossCheckLifeboat(paths: string[], m: PackageManifest): void {
+  const listed = [...m.files.map((f) => f.path), ...m.claimSets.flatMap((s) => [...s.segments, ...(s.redeemerIndex ?? [])].map((f) => f.path)), "afterlight.json"].sort();
+  const got = [...paths].sort();
+  if (listed.length !== got.length || listed.some((p, i) => p !== got[i])) throw new Error("Lifeboat index and manifest list different files");
 }

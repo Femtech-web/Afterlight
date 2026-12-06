@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// afterlight: verify a recovery package, look up a claim, build the unsigned transaction, fetch the package from X Layer.
+// afterlight: verify a recovery package, look up a claim, build the unsigned transaction, fetch the package from X Layer
+// (through SiteRegistry, or through the seal's Lifeboat when SiteRegistry, the container, names or gateways fail).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -9,8 +10,8 @@ import {
   rootFromProof, sha256Hex, type ClaimSet, type PackageManifest,
 } from "@afterlight/core";
 import { BLAST_EXIT_ABI, assertCompleteBlastPackage, assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
-import { checkSeal } from "./seal.ts";
-import { folderSource, loadManifest, rpcCall, xlayerSource, type PackageSource } from "./package-source.ts";
+import { checkSeal, holderOf, readSeal } from "./seal.ts";
+import { crossCheckLifeboat, folderSource, lifeboatSource, loadManifest, rpcCall, xlayerSource, type PackageSource } from "./package-source.ts";
 import { ZKEVM, ZKEVM_ABI, buildClaim, preserve, type PreservedClaim } from "@afterlight/polygon-zkevm";
 
 // Every host this process contacts is recorded; hosts in AFTERLIGHT_BLOCK are refused (the Walkaway Test for the CLI).
@@ -35,9 +36,20 @@ function arg(name: string): string | undefined {
   return i > 0 ? process.argv[i + 1] : undefined;
 }
 
-function source(): PackageSource {
+async function source(): Promise<PackageSource> {
   const container = arg("container") as `0x${string}` | undefined;
   if (container) return xlayerSource(container, XLAYER_RPCS, arg("block"));
+  const processor = arg("processor");
+  const seal = arg("seal") ?? (processor ? await holderOf(XLAYER_RPCS, processor, BigInt(arg("circuit") ?? "1")) : undefined);
+  if (seal) {
+    const pins = await readSeal(XLAYER_RPCS, seal);
+    if (!pins) throw new Error(`${seal} is not an AfterlightSeal (runtime code differs); refusing its Lifeboat`);
+    if (processor && pins.processor !== processor.toLowerCase()) throw new Error("the seal does not belong to this processor");
+    if ((await holderOf(XLAYER_RPCS, pins.processor, pins.circuitId)) !== pins.seal) throw new Error(`${seal} has AfterlightSeal's code but does not hold circuit #${pins.circuitId}; refusing its Lifeboat`);
+    const src = await lifeboatSource(pins, XLAYER_RPCS);
+    crossCheckLifeboat(src.paths, (await loadManifest(src)).manifest);
+    return src;
+  }
   return folderSource(arg("dir") ?? ".");
 }
 
@@ -65,7 +77,7 @@ function segmentRecords(file: Uint8Array) {
 }
 
 async function verify() {
-  const src = source();
+  const src = await source();
   const t0 = Date.now();
   const { manifest: m, sha256 } = await loadManifest(src);
   assertCompleteBlastPackage(m.claimSets);
@@ -137,7 +149,7 @@ async function find(src: PackageSource, m: PackageManifest, account: Hex): Promi
 async function lookup() {
   const account = (process.argv[3] ?? "").toLowerCase() as Hex;
   if (!/^0x[0-9a-f]{40}$/.test(account)) throw new Error("usage: afterlight lookup <0xaddress> [--dir D | --container C] [--from SENDER]");
-  const src = source();
+  const src = await source();
   const { manifest: m } = await loadManifest(src);
   assertCompleteBlastPackage(m.claimSets);
   const from = (arg("from") ?? account) as Hex;
@@ -167,7 +179,7 @@ async function lookup() {
 
 async function fetchPackage() {
   const out = arg("out") ?? "afterlight-package";
-  const src = source();
+  const src = await source();
   const { manifest: m, sha256 } = await loadManifest(src);
   assertCompleteBlastPackage(m.claimSets);
   const all = [...m.files.map((f) => f.path), ...m.claimSets.flatMap((s) => [...s.segments.map((g) => g.path), ...(s.redeemerIndex ?? []).map((r) => r.path)])];
@@ -218,6 +230,7 @@ if (!run) {
   console.log(`afterlight verify [--dir D | --container 0x… [--block 0x…]] [--pinned 0x…] [--offline]
 afterlight lookup <0xaddress> [--dir D | --container 0x…] [--from 0xSENDER]
 afterlight fetch --container 0x… --out DIR
+Lifeboat (no SiteRegistry, container, name or gateway): use --seal 0x… or --processor 0x… [--circuit 1] instead of --container
 afterlight zkevm-preserve <0xaddress> [--out FILE]   (asks Polygon's claimer API once, checks against Ethereum)
 afterlight zkevm-claim <FILE>                          (Ethereum only; never contacts Polygon)
 Add --show-hosts to print every host contacted. Env: ETH_RPC, XLAYER_RPC (comma-separated)`);

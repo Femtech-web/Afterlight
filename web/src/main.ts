@@ -3,6 +3,8 @@ import { bytesToHex, hexToBytes, keccak256, type ClaimSet } from "@afterlight/co
 import { accountsRedeemableBy, findClaims, getFile, loadManifest, type Claim, type Loaded, type Source } from "./data.ts";
 import { claimCalldata, connectWallet, contractHoldings, isClaimed, isRootAccepted, sendWithWallet, simulateClaim, waitForReceipt } from "./eth.ts";
 import { ethCall } from "./xlayer.ts";
+import { openLifeboat } from "@afterlight/engine/lifeboat";
+import { createRpcPool } from "@afterlight/engine/rpc";
 import { HEADER_BYTES, decodeBody, decodeHeader, buildStandardTree } from "@afterlight/core";
 import { blastLeafOf } from "@afterlight/blast";
 
@@ -34,35 +36,67 @@ const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 let loaded: Loaded;
 
-// Package files next to the page (a TapeKit shell or a local copy) first; otherwise straight from X Layer.
+// Package files next to the page (a TapeKit shell or a local copy) first; then X Layer's site store; then the Lifeboat,
+// which needs only the circuit's seal and eth_getCode, so it still works if the site store, container logic, names or
+// gateways change or disappear.
 async function load(): Promise<Loaded> {
-  if (new URLSearchParams(location.search).get("source") !== "xlayer") {
+  const want = new URLSearchParams(location.search).get("source");
+  if (!want) {
     try {
       return await loadManifest({ kind: "origin" });
     } catch {}
   }
   if (!HOME) throw new Error("This copy has no package files next to it and no X Layer address to read them from.");
-  return loadManifest({ kind: "xlayer", rpcs: HOME.rpcs, container: HOME.container, registry: HOME.registry });
+  let why = "requested";
+  if (want !== "lifeboat") {
+    try {
+      return await loadManifest({ kind: "xlayer", rpcs: HOME.rpcs, container: HOME.container, registry: HOME.registry });
+    } catch (e) {
+      why = (e as Error).message;
+    }
+  }
+  const pins = await sealPins();
+  if (!pins) throw new Error(`X Layer's site store could not be used (${why}) and the circuit is not held by a genuine seal, so there is no Lifeboat to fall back on.`);
+  const rpc = createRpcPool(HOME.rpcs, { maxBatch: 8 });
+  const entries = await openLifeboat(rpc, pins.lifeboat, pins.lifeboatSha256);
+  return loadManifest({ kind: "lifeboat", seal: pins.seal, rpc, entries: new Map(entries.map((e) => [e.path, e])), manifestSha256: pins.manifest, why });
 }
 
 function sourceLabel(s: Source): string {
   if (s.kind === "xlayer") return "read directly from X Layer";
+  if (s.kind === "lifeboat") return `recovered from X Layer through the seal's Lifeboat (immutable chunk contracts; the site store was not used${s.why === "requested" ? "" : ` because: ${s.why}`})`;
   return location.hostname.endsWith("tapekit.org") || location.protocol.startsWith("tape") ? "served from X Layer by TapeKit" : `served by ${location.host || "a local file"}`;
 }
 
-// The holder counts as the seal only if its code is AfterlightSeal's (immutables masked) and it points at this container.
+// The circuit's holder (the processor's logic is behind a renounced beacon) counts as the seal only if its code is
+// AfterlightSeal's (immutables masked) and it points at this container; its pins are then fixed forever.
+interface Pins { seal: string; manifest: string; lifeboat: string; lifeboatSha256: `0x${string}` }
+
+async function holderOf(): Promise<string> {
+  const word = (n: bigint) => n.toString(16).padStart(64, "0");
+  return `0x${(await ethCall(HOME!.rpcs, HOME!.processor, `0x6352211e${word(BigInt(HOME!.circuitId))}` as Hex)).slice(26)}`;
+}
+
+let pinsRead: Promise<Pins | null> | null = null;
+function sealPins(): Promise<Pins | null> {
+  return (pinsRead ??= (async () => {
+    if (!HOME) return null;
+    const seal = await holderOf();
+    const r = await fetch(HOME.rpcs[0]!, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getCode", params: [seal, "latest"] }) });
+    const code = hexToBytes(((await r.json()) as { result: string }).result);
+    for (const [start, len] of __SEAL_CODE__.refs) code.fill(0, start, start + len);
+    if (bytesToHex(keccak256(code)) !== __SEAL_CODE__.hash) return null;
+    const [container, processor, circuit, manifest, lifeboat, lifeboatSha256] = await Promise.all(
+      ["0x90e534a7", "0xce1b1d43", "0x030c9d5c", "0xd408b96c", "0xc3cd0005", "0x8770abb5"].map((s) => ethCall(HOME.rpcs, seal, s as Hex)));
+    const same = `0x${container!.slice(26)}`.toLowerCase() === HOME.container.toLowerCase() && `0x${processor!.slice(26)}`.toLowerCase() === HOME.processor.toLowerCase() && BigInt(circuit!) === BigInt(HOME.circuitId);
+    return same ? { seal, manifest: manifest!, lifeboat: `0x${lifeboat!.slice(26)}`, lifeboatSha256: lifeboatSha256! } : null;
+  })());
+}
+
 async function sealStatus(): Promise<{ sealed: boolean; holder?: string; pinned?: string }> {
   if (!HOME) return { sealed: false };
-  const word = (n: bigint) => n.toString(16).padStart(64, "0");
-  const owner = await ethCall(HOME.rpcs, HOME.processor, `0x6352211e${word(BigInt(HOME.circuitId))}` as Hex);
-  const holder = `0x${owner.slice(26)}`;
-  const r = await fetch(HOME.rpcs[0]!, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getCode", params: [holder, "latest"] }) });
-  const code = hexToBytes(((await r.json()) as { result: string }).result);
-  for (const [start, len] of __SEAL_CODE__.refs) code.fill(0, start, start + len);
-  if (bytesToHex(keccak256(code)) !== __SEAL_CODE__.hash) return { sealed: false, holder };
-  const [container, processor, circuit, pin] = await Promise.all(["0x90e534a7", "0xce1b1d43", "0x030c9d5c", "0xd408b96c"].map((s) => ethCall(HOME.rpcs, holder, s as Hex)));
-  const same = `0x${container!.slice(26)}`.toLowerCase() === HOME.container.toLowerCase() && `0x${processor!.slice(26)}`.toLowerCase() === HOME.processor.toLowerCase() && BigInt(circuit!) === BigInt(HOME.circuitId);
-  return same ? { sealed: true, holder, pinned: pin } : { sealed: false, holder };
+  const p = await sealPins();
+  return p ? { sealed: true, holder: p.seal, pinned: p.manifest } : { sealed: false, holder: await holderOf() };
 }
 
 async function showTrust() {
@@ -70,7 +104,7 @@ async function showTrust() {
   box.replaceChildren(h("li", {}, `Package manifest SHA-256 ${short(loaded.manifestSha256)} · files ${sourceLabel(loaded.source)}`));
   try {
     const s = await sealStatus();
-    if (s.sealed && s.pinned?.toLowerCase() === loaded.manifestSha256) box.append(h("li", { class: "ok" }, `Sealed: seal ${short(s.holder!)} pins this exact manifest, so the publisher can no longer change these files. TapeOut's admin keys still could; \`afterlight verify --pinned\` checks independently.`));
+    if (s.sealed && s.pinned?.toLowerCase() === loaded.manifestSha256) box.append(h("li", { class: "ok" }, `Sealed: seal ${short(s.holder!)} pins this exact manifest and a Lifeboat index, so the publisher can no longer change these files. If TapeOut's site store or container logic were ever changed, the original bytes would still be recoverable from their immutable chunk contracts (open with ?source=lifeboat, or \`afterlight verify --seal\`).`));
     else if (s.sealed) box.append(h("li", { class: "bad" }, `The seal pins a different manifest (${short(s.pinned!)}). Do not trust these files.`));
     else if (!HOME) box.append(h("li", { class: "warn" }, "This copy is not published on X Layer yet. Every proof is still checked against Ethereum."));
     else box.append(h("li", { class: "warn" }, `Not sealed yet: the publisher ${short(s.holder ?? "")} can still change files. Every proof is still checked against Ethereum.`));

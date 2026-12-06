@@ -1,9 +1,9 @@
 {
  "chainId": 196,
- "name": "40.2.272.tape",
- "container": "0x645170E43BC041C88e51a040F45C6D8e337463a9",
- "processor": "0x57F319CF056F72F48cF1dbb670F2A3DB007Aa355",
- "circuitId": "40",
+ "name": "1.2.491.tape",
+ "container": "0x7b4911d808e2Beb2D480e1DDF586B5bDf2f9CD91",
+ "processor": "0x4FEF0Bf92732Fb3b8EcD87b6BeB786a8E9BD3155",
+ "circuitId": "1",
  "registry": "0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6",
  "rpcs": [
   "http://127.0.0.1:8548"
