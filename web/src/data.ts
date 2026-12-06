@@ -2,7 +2,7 @@ import {
   type ClaimSet, type LeafRecord, type PackageManifest, buildStandardTree, bytesToHex, decodeBody, decodeHeader,
   findRecord, hexToBytes, HEADER_BYTES, nodeIndexOf, proofFor, rootFromProof, sha256Hex,
 } from "@afterlight/core";
-import { blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
+import { assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
 import { readSiteFile, type XLayerSource } from "./xlayer.ts";
 
 export type Source = { kind: "origin" } | ({ kind: "xlayer" } & XLayerSource);
@@ -56,6 +56,7 @@ export async function loadManifest(source: Source): Promise<Loaded> {
   const b = await fetchBytes(source, "afterlight.json");
   const manifest = JSON.parse(new TextDecoder().decode(b)) as PackageManifest;
   if (manifest.format !== "afterlight-package/1") throw new Error("unknown package format");
+  manifest.claimSets.forEach((s) => assertKnownBlastExit(s.contract));
   return { manifest, manifestSha256: sha256Hex(b), source };
 }
 

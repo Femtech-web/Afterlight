@@ -1,0 +1,165 @@
+manifest afterlight.json sha256 = 0x7d6189787d4620554943c87265e037c9aad862236ac4c31a31025ce8233c5db7  (19936 bytes)
+manifest canonical form: yes
+file OK   index.html  0x55625facb7e8e33b39712eab618e9fd68d8c33706574bd2abc84042d68fbd913
+file OK   afterlight.mjs  0x82c3bb3a0d8000c9cd7a1219130fed2dc2d6d48e301b1cbd031bd5019f6a1c70
+file OK   RECOVER.md  0xa5ed492eea19323ad6c1a12d3d24636366e2f05638309e87504912adea1f72aa
+file OK   LICENSE  0x5d2665cc6044bf36e0ce5ccd9ccf4c5afa3744f4219a2b8a16fcd2a97b54670d
+seg OK   data/blast/contract-1/t00.afs tree=0 leaves=35853 root=0xfd54b8b1fb031b073538015b2f34432395cd2ec4051d1e6daf3862aab57caa7c hdr=True man=True
+seg OK   data/blast/contract-1/t01.afs tree=1 leaves=34506 root=0xc17154b5dd9aeb91cbb569d83659cd936b8ae45199f94ea98b1fbd8bbe614ecc hdr=True man=True
+seg OK   data/blast/contract-1/t02.afs tree=2 leaves=34224 root=0x9bb07ef93844cba3c4a844dcd41680f944d26599208a47b0d62e55d234b805b4 hdr=True man=True
+seg OK   data/blast/contract-1/t03.afs tree=3 leaves=34464 root=0xbdcb56448875f5b82e50f5a2031403bb39d391652b80218264d138f7e779af02 hdr=True man=True
+seg OK   data/blast/contract-1/t04.afs tree=4 leaves=34335 root=0x13d5682dce6b5815a569e575462fe12dd037726e2846fd190c33d20251260781 hdr=True man=True
+seg OK   data/blast/contract-1/t05.afs tree=5 leaves=34397 root=0x2dc1cf04ad5b2ca34bc9719a05c6549c33c4d1709f7d5d85a08286368df49085 hdr=True man=True
+seg OK   data/blast/contract-1/t06.afs tree=6 leaves=34532 root=0x37c4d026a059489986391e8828b136b81f2e8e7a3c7883daf07a9b7aa6dc2c3f hdr=True man=True
+seg OK   data/blast/contract-1/t07.afs tree=7 leaves=34007 root=0xf6639169411ec1647afa682c3aee41f0028dd44fc1ba2c226aaae5aa57c011a9 hdr=True man=True
+seg OK   data/blast/contract-1/t08.afs tree=8 leaves=34366 root=0xc1893a049328f4239a23506fbf55bee62f44f592dd2639f3c5a5366b299fa329 hdr=True man=True
+seg OK   data/blast/contract-1/t09.afs tree=9 leaves=34138 root=0x7cd008e02ad39e7a4276d2d0c796bd237b3b7b87197a586f37fda9bb52992c2b hdr=True man=True
+seg OK   data/blast/contract-1/t10.afs tree=10 leaves=34108 root=0xb81b3bcf0a5279e371498f26ac12c12ab37d3a4c6d25c8c22e2a2277c8b4b951 hdr=True man=True
+seg OK   data/blast/contract-1/t11.afs tree=11 leaves=34352 root=0xf3a129a9a17d9c71fbfdfed09ee4d3a43502824c041322fb1e2e26da0f25dc4f hdr=True man=True
+seg OK   data/blast/contract-1/t12.afs tree=12 leaves=34492 root=0xc0a39098b96e5c6b4e7d64788b517cf8b938f9914c3ca7740ed74fda67f94fce hdr=True man=True
+seg OK   data/blast/contract-1/t13.afs tree=13 leaves=34143 root=0x7e2e27750096d29e69d86cf25879ee89838fb1bdd41cbee3079b1de2d80e0f07 hdr=True man=True
+seg OK   data/blast/contract-1/t14.afs tree=14 leaves=34209 root=0xc8d2a93acad6ae2d492c927bcbbeef4ee1c6ff3a98d4b69358358d895a051924 hdr=True man=True
+seg OK   data/blast/contract-1/t15.afs tree=15 leaves=33977 root=0x85224818e18a7006c54d979831db019566c6632c2c08338206309599305ce6a6 hdr=True man=True
+seg OK   data/blast/contract-1/t16.afs tree=16 leaves=34303 root=0x8aea1c62a2db1179d28fe8c4410ed5b51745b07de4113550ad4977c139199895 hdr=True man=True
+seg OK   data/blast/contract-1/t17.afs tree=17 leaves=34438 root=0x4115f1e83194191c2bf7a5371047595270070c8bef2d58207c92ce5638992646 hdr=True man=True
+seg OK   data/blast/contract-1/t18.afs tree=18 leaves=34091 root=0x6f365802c60e67cf617635df57d2d80fdd1935abef1ea5a7ac9fce124bb4b265 hdr=True man=True
+seg OK   data/blast/contract-1/t19.afs tree=19 leaves=34322 root=0x064ffc9121e0314177ac2fd70da171adcffec223a3fa6942c09efa8077405fc4 hdr=True man=True
+seg OK   data/blast/contract-1/t20.afs tree=20 leaves=34550 root=0x674b39dc29fb41802d4fb9ba6ba72851769215de677d519be4bd1f03987fcaf3 hdr=True man=True
+seg OK   data/blast/contract-1/t21.afs tree=21 leaves=34024 root=0xdebc3b6a21083165532c5e82f776a069d80aceec389aaa0160fd18c53a8ae62a hdr=True man=True
+seg OK   data/blast/contract-1/t22.afs tree=22 leaves=34548 root=0xb4ebe506ddbe022848fd3eef4fc82557f1f62123980d96130f3be0b37dee578e hdr=True man=True
+seg OK   data/blast/contract-1/t23.afs tree=23 leaves=34132 root=0xb960bd06cf2bcce217932e527049948efc7da9a8caaab34c576cb8ffbaa2b272 hdr=True man=True
+seg OK   data/blast/contract-1/t24.afs tree=24 leaves=34255 root=0x557251c76b6b41eaed3d3e9080aea6af393b9fb132560380df9f7da890321413 hdr=True man=True
+seg OK   data/blast/contract-1/t25.afs tree=25 leaves=34457 root=0xc21f18de43d62fff7bd720374cd3bc1e96b17387012f7b72fd4a54ea2f1a7da9 hdr=True man=True
+seg OK   data/blast/contract-1/t26.afs tree=26 leaves=33960 root=0x9b73b70ceb4ce24905acd9c0f2f1935436bb54cdfe3cf2fd864cd94e05d64e35 hdr=True man=True
+seg OK   data/blast/contract-1/t27.afs tree=27 leaves=34330 root=0x5a233859bbb8617a27389325cc857ac68f43d7e1a26ef8c0146c6eef47799a68 hdr=True man=True
+seg OK   data/blast/contract-1/t28.afs tree=28 leaves=34005 root=0x2e062f81498bc0be39381b506ebfcc86e3071ea512e6e8cc9382540649252b93 hdr=True man=True
+seg OK   data/blast/contract-1/t29.afs tree=29 leaves=34357 root=0x1f316450969ad0aedd56b14121357db541a17afd7fc876b2be5cfe1724c700f3 hdr=True man=True
+seg OK   data/blast/contract-1/t30.afs tree=30 leaves=34369 root=0xe6462e979e0a87506f65e0ff47aca6350d0f6012a9e7abc538ab2bc56980ef9a hdr=True man=True
+seg OK   data/blast/contract-1/t31.afs tree=31 leaves=34318 root=0x21689adba4796584ccd26ee7a11390f54ce7b74b5e32c22810ae13c6934454c8 hdr=True man=True
+seg OK   data/blast/contract-1/t32.afs tree=32 leaves=34320 root=0x15c316787bc806997bb3acfedf387f43e3a4abf9af7bb1cc0b1e1eceffd1d7c1 hdr=True man=True
+seg OK   data/blast/contract-1/t33.afs tree=33 leaves=34241 root=0x8e5a51d25a66739f30721015d622a9425147d0053c353051ee922bb3e88c1888 hdr=True man=True
+seg OK   data/blast/contract-1/t34.afs tree=34 leaves=34394 root=0x4edfc6ab5e0dc602d1cb257ca36a91ec64e788a66ba3aa81e74d1d665d1be665 hdr=True man=True
+seg OK   data/blast/contract-1/t35.afs tree=35 leaves=34146 root=0x5fa6b876c410697d24b91a78b7b158c763f524ce319fe705493333ac3549ee27 hdr=True man=True
+seg OK   data/blast/contract-1/t36.afs tree=36 leaves=34263 root=0x0cf4d815018e1b9ea5c15fb25fb93097255741e66287bc7fbf916b3338444d7e hdr=True man=True
+seg OK   data/blast/contract-1/t37.afs tree=37 leaves=34550 root=0x26c3032c38e6ff0dffcb08c8aac3e72af7681c139bbd5f9bddf3f385623a0c35 hdr=True man=True
+seg OK   data/blast/contract-1/t38.afs tree=38 leaves=34680 root=0x82773b92f1d46005ce8caf479b0768aa88719a8fd3a508454a2621ebe06950ba hdr=True man=True
+seg OK   data/blast/contract-1/t39.afs tree=39 leaves=34640 root=0xbde1cffc1a36c3ecf9ed9e8f851c11341a2e34cc091f39e223fca3d7fd9fdc1e hdr=True man=True
+seg OK   data/blast/contract-1/t40.afs tree=40 leaves=34236 root=0xa396be910497549fe0f8870c68e86822b4adf6e9046b04dfb84046906ff8de0d hdr=True man=True
+seg OK   data/blast/contract-1/t41.afs tree=41 leaves=34389 root=0x56208a016626d965be0c873aeced7ead32739246cd2a13d39710533221d84635 hdr=True man=True
+seg OK   data/blast/contract-1/t42.afs tree=42 leaves=34513 root=0x0680a4a1844c1c861cf2620b29210f7ee4eeb1174e2f43af95a23458354157c2 hdr=True man=True
+seg OK   data/blast/contract-1/t43.afs tree=43 leaves=34498 root=0x07f994ac5735d7e55469d4507dd9e3bc12d87268d7c56a4f8b51112f6113faf4 hdr=True man=True
+seg OK   data/blast/contract-1/t44.afs tree=44 leaves=34224 root=0x4ebb615759ef67dc4ff5bead0c068062dd873574ca0e068cc2bd8763ca177701 hdr=True man=True
+seg OK   data/blast/contract-1/t45.afs tree=45 leaves=34557 root=0xe074734e0b858d04516d1869f1ac4fc28d4caf023ebacc54afc2c6e9674ee8a4 hdr=True man=True
+seg OK   data/blast/contract-1/t46.afs tree=46 leaves=34452 root=0xa74e06238a94b7dccff042114e22724f733837b2bd0dac7acf4fa7ccac83630e hdr=True man=True
+seg OK   data/blast/contract-1/t47.afs tree=47 leaves=34252 root=0x5d270c5a0e352a39d0310a90f216a1c8271f6cff54b219c9d4cbecbeeeb7f74b hdr=True man=True
+seg OK   data/blast/contract-1/t48.afs tree=48 leaves=34211 root=0x13a82d539c27a9aa55e542d541d10ffc74ed1932232e0330cdfe73790c28f17f hdr=True man=True
+seg OK   data/blast/contract-1/t49.afs tree=49 leaves=34357 root=0x897500b23a44518a9de346a5a39e085bc45cb3b6e9ad938438c8ddf137e60a97 hdr=True man=True
+seg OK   data/blast/contract-1/t50.afs tree=50 leaves=34557 root=0x56455945ebd53f3bd636fdc71b5928484bf424068a55e36385f3331914fbd453 hdr=True man=True
+seg OK   data/blast/contract-1/t51.afs tree=51 leaves=34016 root=0x27ffa390bb5d61e12ab9e52ff7df7d5149ed44deee6714bbf83bdb771222d73b hdr=True man=True
+seg OK   data/blast/contract-1/t52.afs tree=52 leaves=34292 root=0xb24a4e886288cf972a63fb3147505eab51cedb9c69f707a33a29e69b9e38c7a6 hdr=True man=True
+seg OK   data/blast/contract-1/t53.afs tree=53 leaves=34099 root=0x0368c4f0022b4b808e0ba981d199af098c77b38edfa5f5e0ad1511c945c21c27 hdr=True man=True
+seg OK   data/blast/contract-1/t54.afs tree=54 leaves=34007 root=0xc68e32ba56ad36e9e115d0f2849aa0f221abd2b837748312e2f318d834ffaf8a hdr=True man=True
+seg OK   data/blast/contract-1/t55.afs tree=55 leaves=34260 root=0x1f4317a94371623161ed9758a57c64efd35378fa5058863dfd9ea9294fd2195c hdr=True man=True
+seg OK   data/blast/contract-1/t56.afs tree=56 leaves=33933 root=0x7d17a44b63802423c5b112c3da98334bf55d97c1a38fbf8fc027fd046d314feb hdr=True man=True
+seg OK   data/blast/contract-1/t57.afs tree=57 leaves=34290 root=0xbac47eaae8859a040acbcd1fe07f060086da1e773930fdcc32cda6d30a8c78ac hdr=True man=True
+seg OK   data/blast/contract-1/t58.afs tree=58 leaves=34129 root=0x2b37b39f39dd104a2ad1d6199b3e00b3d5584adfba8e2f1c64d4cf0b718163d3 hdr=True man=True
+seg OK   data/blast/contract-1/t59.afs tree=59 leaves=34113 root=0x3d8c031594f1dfce32a6818e50d66ec406d882074d00b8f5e6260bc7bd0bb3bd hdr=True man=True
+seg OK   data/blast/contract-1/t60.afs tree=60 leaves=34098 root=0x837c277113b5dfde25a02107d5b9b8c44281f2bba2ce0d45f426b0530ddb43e2 hdr=True man=True
+seg OK   data/blast/contract-1/t61.afs tree=61 leaves=33971 root=0x7dd6367791b4b04c3fd866275adb8b5facb9f6d1a4fca2d1c41339656240471d hdr=True man=True
+seg OK   data/blast/contract-1/t62.afs tree=62 leaves=34409 root=0x27abc3e149ecda69793db57d081002b4d4315c714befcbd953195cd906617d0c hdr=True man=True
+seg OK   data/blast/contract-1/t63.afs tree=63 leaves=34477 root=0x7887380646ba268183648f2b0c2dd6a948f5f55c9cbcf7f415986d43f73705e3 hdr=True man=True
+claimSet blast-balances: record stats {'b_pos': 193563, 'a_pos': 2165972, 'with_list': 96410, 'max_list': 13, 'list_unsorted': 0, 'list_has_self': 0, 'list_dups': 0, 'zero_record': 0}; non-minimal uvarints: 0
+index OK   data/blast/contract-1/redeemers-0.afi entries=2231 pairs=4645 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-1.afi entries=2196 pairs=2640 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-2.afi entries=2199 pairs=2725 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-3.afi entries=2206 pairs=2962 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-4.afi entries=2239 pairs=3241 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-5.afi entries=2271 pairs=2783 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-6.afi entries=2215 pairs=2920 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-7.afi entries=2253 pairs=4412 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-8.afi entries=2248 pairs=3717 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-9.afi entries=2246 pairs=2757 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-a.afi entries=2326 pairs=14649 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-b.afi entries=2249 pairs=4598 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-c.afi entries=2168 pairs=2691 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-d.afi entries=2240 pairs=2929 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-e.afi entries=2182 pairs=36452 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+index OK   data/blast/contract-1/redeemers-f.afi entries=2248 pairs=2693 stats={'noncanonical_k': 0, 'zero_n': 0, 'unsorted_accounts': 0, 'dup_accounts': 0, 'nonminimal_uvarint': 0}
+claimSet blast-balances: index pairs 96814 (raw 96814), segment list pairs 96814; index-pairs not backed by a segment list: 0; segment pairs missing from index: 0
+seg OK   data/blast/contract-2/t00.afs tree=0 leaves=16004 root=0x5c456d40654bb7070977deeb6083f32f28473391a1ae0acf928015332df177c9 hdr=True man=True
+claimSet blast-withdrawals: record stats {'b_pos': 6029, 'a_pos': 10516, 'with_list': 0, 'max_list': 0, 'list_unsorted': 0, 'list_has_self': 0, 'list_dups': 0, 'zero_record': 0}; non-minimal uvarints: 0
+claimSet blast-withdrawals: no redeemer index; segment list pairs 0
+roots rebuilt and matching header+manifest: 65/65; total leaves 2212140
+chain OK   roots(0xfd54b8b1fb031b073538015b2f34432395cd2ec4051d1e6daf3862aab57caa7c) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t00.afs]
+chain OK   roots(0xc17154b5dd9aeb91cbb569d83659cd936b8ae45199f94ea98b1fbd8bbe614ecc) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t01.afs]
+chain OK   roots(0x9bb07ef93844cba3c4a844dcd41680f944d26599208a47b0d62e55d234b805b4) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t02.afs]
+chain OK   roots(0xbdcb56448875f5b82e50f5a2031403bb39d391652b80218264d138f7e779af02) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t03.afs]
+chain OK   roots(0x13d5682dce6b5815a569e575462fe12dd037726e2846fd190c33d20251260781) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t04.afs]
+chain OK   roots(0x2dc1cf04ad5b2ca34bc9719a05c6549c33c4d1709f7d5d85a08286368df49085) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t05.afs]
+chain OK   roots(0x37c4d026a059489986391e8828b136b81f2e8e7a3c7883daf07a9b7aa6dc2c3f) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t06.afs]
+chain OK   roots(0xf6639169411ec1647afa682c3aee41f0028dd44fc1ba2c226aaae5aa57c011a9) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t07.afs]
+chain OK   roots(0xc1893a049328f4239a23506fbf55bee62f44f592dd2639f3c5a5366b299fa329) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t08.afs]
+chain OK   roots(0x7cd008e02ad39e7a4276d2d0c796bd237b3b7b87197a586f37fda9bb52992c2b) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t09.afs]
+chain OK   roots(0xb81b3bcf0a5279e371498f26ac12c12ab37d3a4c6d25c8c22e2a2277c8b4b951) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t10.afs]
+chain OK   roots(0xf3a129a9a17d9c71fbfdfed09ee4d3a43502824c041322fb1e2e26da0f25dc4f) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t11.afs]
+chain OK   roots(0xc0a39098b96e5c6b4e7d64788b517cf8b938f9914c3ca7740ed74fda67f94fce) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t12.afs]
+chain OK   roots(0x7e2e27750096d29e69d86cf25879ee89838fb1bdd41cbee3079b1de2d80e0f07) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t13.afs]
+chain OK   roots(0xc8d2a93acad6ae2d492c927bcbbeef4ee1c6ff3a98d4b69358358d895a051924) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t14.afs]
+chain OK   roots(0x85224818e18a7006c54d979831db019566c6632c2c08338206309599305ce6a6) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t15.afs]
+chain OK   roots(0x8aea1c62a2db1179d28fe8c4410ed5b51745b07de4113550ad4977c139199895) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t16.afs]
+chain OK   roots(0x4115f1e83194191c2bf7a5371047595270070c8bef2d58207c92ce5638992646) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t17.afs]
+chain OK   roots(0x6f365802c60e67cf617635df57d2d80fdd1935abef1ea5a7ac9fce124bb4b265) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t18.afs]
+chain OK   roots(0x064ffc9121e0314177ac2fd70da171adcffec223a3fa6942c09efa8077405fc4) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t19.afs]
+chain OK   roots(0x674b39dc29fb41802d4fb9ba6ba72851769215de677d519be4bd1f03987fcaf3) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t20.afs]
+chain OK   roots(0xdebc3b6a21083165532c5e82f776a069d80aceec389aaa0160fd18c53a8ae62a) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t21.afs]
+chain OK   roots(0xb4ebe506ddbe022848fd3eef4fc82557f1f62123980d96130f3be0b37dee578e) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t22.afs]
+chain OK   roots(0xb960bd06cf2bcce217932e527049948efc7da9a8caaab34c576cb8ffbaa2b272) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t23.afs]
+chain OK   roots(0x557251c76b6b41eaed3d3e9080aea6af393b9fb132560380df9f7da890321413) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t24.afs]
+chain OK   roots(0xc21f18de43d62fff7bd720374cd3bc1e96b17387012f7b72fd4a54ea2f1a7da9) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t25.afs]
+chain OK   roots(0x9b73b70ceb4ce24905acd9c0f2f1935436bb54cdfe3cf2fd864cd94e05d64e35) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t26.afs]
+chain OK   roots(0x5a233859bbb8617a27389325cc857ac68f43d7e1a26ef8c0146c6eef47799a68) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t27.afs]
+chain OK   roots(0x2e062f81498bc0be39381b506ebfcc86e3071ea512e6e8cc9382540649252b93) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t28.afs]
+chain OK   roots(0x1f316450969ad0aedd56b14121357db541a17afd7fc876b2be5cfe1724c700f3) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t29.afs]
+chain OK   roots(0xe6462e979e0a87506f65e0ff47aca6350d0f6012a9e7abc538ab2bc56980ef9a) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t30.afs]
+chain OK   roots(0x21689adba4796584ccd26ee7a11390f54ce7b74b5e32c22810ae13c6934454c8) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t31.afs]
+chain OK   roots(0x15c316787bc806997bb3acfedf387f43e3a4abf9af7bb1cc0b1e1eceffd1d7c1) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t32.afs]
+chain OK   roots(0x8e5a51d25a66739f30721015d622a9425147d0053c353051ee922bb3e88c1888) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t33.afs]
+chain OK   roots(0x4edfc6ab5e0dc602d1cb257ca36a91ec64e788a66ba3aa81e74d1d665d1be665) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t34.afs]
+chain OK   roots(0x5fa6b876c410697d24b91a78b7b158c763f524ce319fe705493333ac3549ee27) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t35.afs]
+chain OK   roots(0x0cf4d815018e1b9ea5c15fb25fb93097255741e66287bc7fbf916b3338444d7e) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t36.afs]
+chain OK   roots(0x26c3032c38e6ff0dffcb08c8aac3e72af7681c139bbd5f9bddf3f385623a0c35) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t37.afs]
+chain OK   roots(0x82773b92f1d46005ce8caf479b0768aa88719a8fd3a508454a2621ebe06950ba) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t38.afs]
+chain OK   roots(0xbde1cffc1a36c3ecf9ed9e8f851c11341a2e34cc091f39e223fca3d7fd9fdc1e) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t39.afs]
+chain OK   roots(0xa396be910497549fe0f8870c68e86822b4adf6e9046b04dfb84046906ff8de0d) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t40.afs]
+chain OK   roots(0x56208a016626d965be0c873aeced7ead32739246cd2a13d39710533221d84635) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t41.afs]
+chain OK   roots(0x0680a4a1844c1c861cf2620b29210f7ee4eeb1174e2f43af95a23458354157c2) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t42.afs]
+chain OK   roots(0x07f994ac5735d7e55469d4507dd9e3bc12d87268d7c56a4f8b51112f6113faf4) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t43.afs]
+chain OK   roots(0x4ebb615759ef67dc4ff5bead0c068062dd873574ca0e068cc2bd8763ca177701) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t44.afs]
+chain OK   roots(0xe074734e0b858d04516d1869f1ac4fc28d4caf023ebacc54afc2c6e9674ee8a4) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t45.afs]
+chain OK   roots(0xa74e06238a94b7dccff042114e22724f733837b2bd0dac7acf4fa7ccac83630e) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t46.afs]
+chain OK   roots(0x5d270c5a0e352a39d0310a90f216a1c8271f6cff54b219c9d4cbecbeeeb7f74b) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t47.afs]
+chain OK   roots(0x13a82d539c27a9aa55e542d541d10ffc74ed1932232e0330cdfe73790c28f17f) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t48.afs]
+chain OK   roots(0x897500b23a44518a9de346a5a39e085bc45cb3b6e9ad938438c8ddf137e60a97) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t49.afs]
+chain OK   roots(0x56455945ebd53f3bd636fdc71b5928484bf424068a55e36385f3331914fbd453) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t50.afs]
+chain OK   roots(0x27ffa390bb5d61e12ab9e52ff7df7d5149ed44deee6714bbf83bdb771222d73b) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t51.afs]
+chain OK   roots(0xb24a4e886288cf972a63fb3147505eab51cedb9c69f707a33a29e69b9e38c7a6) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t52.afs]
+chain OK   roots(0x0368c4f0022b4b808e0ba981d199af098c77b38edfa5f5e0ad1511c945c21c27) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t53.afs]
+chain OK   roots(0xc68e32ba56ad36e9e115d0f2849aa0f221abd2b837748312e2f318d834ffaf8a) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t54.afs]
+chain OK   roots(0x1f4317a94371623161ed9758a57c64efd35378fa5058863dfd9ea9294fd2195c) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t55.afs]
+chain OK   roots(0x7d17a44b63802423c5b112c3da98334bf55d97c1a38fbf8fc027fd046d314feb) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t56.afs]
+chain OK   roots(0xbac47eaae8859a040acbcd1fe07f060086da1e773930fdcc32cda6d30a8c78ac) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t57.afs]
+chain OK   roots(0x2b37b39f39dd104a2ad1d6199b3e00b3d5584adfba8e2f1c64d4cf0b718163d3) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t58.afs]
+chain OK   roots(0x3d8c031594f1dfce32a6818e50d66ec406d882074d00b8f5e6260bc7bd0bb3bd) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t59.afs]
+chain OK   roots(0x837c277113b5dfde25a02107d5b9b8c44281f2bba2ce0d45f426b0530ddb43e2) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t60.afs]
+chain OK   roots(0x7dd6367791b4b04c3fd866275adb8b5facb9f6d1a4fca2d1c41339656240471d) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t61.afs]
+chain OK   roots(0x27abc3e149ecda69793db57d081002b4d4315c714befcbd953195cd906617d0c) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t62.afs]
+chain OK   roots(0x7887380646ba268183648f2b0c2dd6a948f5f55c9cbcf7f415986d43f73705e3) on 0x9D31771458B421C7EA8A06CB8D12663E91617869 = true  [data/blast/contract-1/t63.afs]
+chain OK   roots(0x5c456d40654bb7070977deeb6083f32f28473391a1ae0acf928015332df177c9) on 0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513 = true  [data/blast/contract-2/t00.afs]
+roots accepted on chain 1 at block 26567629: 65/65 (rpc https://ethereum-rpc.publicnode.com)
+
+warnings (2):
+  - hex strings not lowercase (spec section 0): ['0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513', '0x6B175474E89094C44Da98b954EedeAC495271d0F', '0x9D31771458B421C7EA8A06CB8D12663E91617869']
+  - files present but not covered by the manifest: ['claimsets.json']
+failures (0):
+RESULT: PASS  in 23.5s
+python3 -I verify.py /Users/mac/work/web3/X-Layer/afterlight/build/package    42.86s user 9.22s system 220% cpu 23.589 total

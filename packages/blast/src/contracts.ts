@@ -57,3 +57,10 @@ export function treeIndexOf(user: Uint8Array, prefixBits: number): number {
   if (prefixBits === 0) return 0;
   return user[0]! >> (8 - prefixBits);
 }
+
+const KNOWN = new Set(Object.values(BLAST_EXIT).map((c) => c.address.toLowerCase()));
+
+// Claims are only ever built for Blast's own BlastExit contracts, whatever a manifest says.
+export function assertKnownBlastExit(address: string): void {
+  if (!KNOWN.has(address.toLowerCase())) throw new Error(`refusing claim set for unknown contract ${address}`);
+}

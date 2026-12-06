@@ -1,0 +1,18 @@
+{
+ "manifestSha256": "0x7d6189787d4620554943c87265e037c9aad862236ac4c31a31025ce8233c5db7",
+ "rootsRebuilt": 65,
+ "segments": 65,
+ "chain": {
+  "block": 26567629,
+  "rpc": "https://ethereum-rpc.publicnode.com",
+  "chainId": 1,
+  "accepted": 65,
+  "total": 65
+ },
+ "warnings": [
+  "hex strings not lowercase (spec section 0): ['0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513', '0x6B175474E89094C44Da98b954EedeAC495271d0F', '0x9D31771458B421C7EA8A06CB8D12663E91617869']",
+  "files present but not covered by the manifest: ['claimsets.json']"
+ ],
+ "failures": [],
+ "seconds": 23.5
+}

@@ -8,7 +8,7 @@ import {
   HEADER_BYTES, buildStandardTree, bytesToHex, decodeBody, decodeHeader, findRecord, hexToBytes, nodeIndexOf, proofFor,
   rootFromProof, sha256Hex, type ClaimSet, type PackageManifest,
 } from "@afterlight/core";
-import { BLAST_EXIT_ABI, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
+import { BLAST_EXIT_ABI, assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
 import { folderSource, loadManifest, rpcCall, xlayerSource, type PackageSource } from "./package-source.ts";
 import { ZKEVM, ZKEVM_ABI, buildClaim, preserve, type PreservedClaim } from "@afterlight/polygon-zkevm";
 
@@ -114,6 +114,7 @@ interface Found {
 async function find(src: PackageSource, m: PackageManifest, account: Hex): Promise<Found[]> {
   const out: Found[] = [];
   for (const set of m.claimSets) {
+    assertKnownBlastExit(set.contract);
     const t = treeIndexOf(hexToBytes(account), set.partition.bits);
     const seg = set.segments.find((s) => s.tree === t)!;
     const { records } = segmentRecords(await readVerified(src, m, seg.path));
