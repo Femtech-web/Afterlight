@@ -69,7 +69,7 @@ Why TapeOut rather than conventional hosting, IPFS or Arweave: see [docs/COMPARI
 | Archive size | 60.3 MB package (65.6 MB baseline → 57.4 MB of segments after sorted, prefix-delta columns; [benchmarks](docs/BENCHMARKS.md)) |
 | Lookup in a browser | ~1–2 s: one ~0.9 MB file, rebuilt locally |
 | Full independent verification | 85 files, 65/65 roots rebuilt and accepted on Ethereum in 83 s (CLI) |
-| Publishing | ≈ 225 gas per byte on X Layer (fork-measured); ≈ 2,550 transactions; ≈ 0.27 OKB |
+| Publishing | 2,553 transactions, 13.46 B gas (224 gas/byte) for all 60.1 MB of data on an X Layer mainnet fork: ≈ 0.27 OKB; re-running sends nothing |
 
 ## Limits (stated plainly)
 

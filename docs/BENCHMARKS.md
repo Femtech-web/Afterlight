@@ -38,8 +38,9 @@ Silicon laptop, Node 22. X Layer reads are against mainnet nodes; X Layer writes
 | `appendChunk`, 24,000 B | 5,246,461–5,365,600 gas | fork |
 | Real 961,894 B segment | 41 txs, 215,394,279 gas (224 gas/byte) | fork |
 | Rehearsal package, 4,169,187 B | 189 txs, 938,267,673 gas (225 gas/byte), 0 re-plans | fork |
-| Full package | ≈ 2,560 txs, ≈ 13.6 B gas, ≈ 0.27 OKB at 0.020 gwei | extrapolated from the two rows above |
-| Re-running a finished publish | 0 transactions (idempotent) | fork |
+| **All data files (81 files, 60,105,220 B)** | **2,553 txs, 13,461,429,894 gas (224 gas/byte), 0 re-plans; ≈ 0.269 OKB at 0.020 gwei** | fork, full run |
+| Read back all 60.1 MB from chain, rebuild 65 roots | 65/65 | fork, full run |
+| Re-running a finished publish | 0 transactions; all 81 files recognised as complete in 6 s | fork, full run |
 | Pacing | 6 transactions in flight (≈ 32 M gas) | keeps blocks under the OP Stack gas target so the base fee stays at its 0.020 gwei floor |
 
 Fork timings are not representative: each chunk deploys a new storage contract and the fork fetches that address

@@ -1,13 +1,13 @@
 {
- "files": 3,
- "totalBytes": 335539,
- "txs": 16,
- "gasUsed": "75865157",
- "feeOKBat0_02gwei": 0.0015173031399999999,
- "publishSeconds": 32.346,
+ "files": 81,
+ "totalBytes": 60105220,
+ "txs": 2553,
+ "gasUsed": "13461429894",
+ "feeOKBat0_02gwei": 0.26922859788,
+ "publishSeconds": 2463.725,
  "rerunTxs": 0,
- "rerunSkipped": 3,
- "readBackBytes": 335539,
- "readBackSeconds": 0.041,
- "segmentsRootsOk": "0/0"
+ "rerunSkipped": 81,
+ "readBackBytes": 60105220,
+ "readBackSeconds": 59.426,
+ "segmentsRootsOk": "65/65"
 }

@@ -22,3 +22,9 @@ confirmed 2000 (1980 s)
 confirmed 2100 (2070 s)
 confirmed 2200 (2158 s)
 confirmed 2300 (2242 s)
+confirmed 2400 (2334 s)
+confirmed 2500 (2423 s)
+publish {"files":81,"skipped":0,"resumed":0,"txs":2553,"gasUsed":"13461429894","feeWei":"107691439152","seconds":2463.725,"replans":0}
+re-run (must send nothing) {"files":81,"skipped":81,"resumed":0,"txs":0,"gasUsed":"0","feeWei":"0","seconds":6.108,"replans":0}
+{"files":81,"totalBytes":60105220,"txs":2553,"gasUsed":"13461429894","feeOKBat0_02gwei":0.26922859788,"publishSeconds":2463.725,"rerunTxs":0,"rerunSkipped":81,"readBackBytes":60105220,"readBackSeconds":59.426,"segmentsRootsOk":"65/65"}
+node --import tsx scripts/publish/dry-run-fork.ts build/package   102.88s user 7.68s system 4% cpu 42:10.60 total
