@@ -51,8 +51,9 @@ async function plan(files: PublishFile[], o: PublishOptions, report: PublishRepo
     const info = await fileInfo(o.reader, o.container, f.path);
     let from = 0;
     if (info.chunkCount > 0 && info.sha256 === sha && info.contentType === f.contentType && info.chunkCount <= n && info.size === Math.min(f.bytes.length, info.chunkCount * CHUNK_BYTES)) {
-      const stored = await readFile(o.reader, o.container, f.path, info.size, sha256Hex(f.bytes.subarray(0, info.size)));
-      if (equal(stored, f.bytes.subarray(0, info.size))) from = info.chunkCount;
+      // A stored prefix that does not read back identical is rewritten from its first chunk (putFile replaces it).
+      const stored = await readFile(o.reader, o.container, f.path, info.size, sha256Hex(f.bytes.subarray(0, info.size))).catch(() => null);
+      if (stored && equal(stored, f.bytes.subarray(0, info.size))) from = info.chunkCount;
     }
     if (from === n) {
       report.skipped++;
@@ -110,5 +111,6 @@ export async function publish(files: PublishFile[], o: PublishOptions): Promise<
     if (!failed) break;
   }
   report.seconds = (Date.now() - t0) / 1000;
+  if ((await plan(files, o, { ...report })).length) throw new Error("publish incomplete after 5 attempts; rerun to resume");
   return report;
 }

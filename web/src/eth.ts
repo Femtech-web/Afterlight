@@ -39,8 +39,13 @@ export function claimCalldata(c: Claim): Hex {
   return encodeFunctionData({ abi: BLAST_EXIT_ABI, functionName: "claim", args: claimArgs(c) });
 }
 
+// Status reads ask two independent providers; if both answer and disagree, nothing is shown as fact.
 async function view(to: string, data: Hex): Promise<Hex> {
-  return rpc<Hex>("eth_call", [{ to, data }, "latest"]);
+  const answers = await Promise.allSettled(ETH_RPCS.slice(0, 2).map((u) => rpc<Hex>("eth_call", [{ to, data }, "latest"], [u])));
+  const ok = answers.filter((a): a is PromiseFulfilledResult<Hex> => a.status === "fulfilled").map((a) => a.value);
+  if (ok.length === 2 && ok[0] !== ok[1]) throw new Error("Ethereum providers disagree; try again later");
+  if (ok.length) return ok[0]!;
+  return rpc<Hex>("eth_call", [{ to, data }, "latest"], ETH_RPCS.slice(2));
 }
 
 export async function isClaimed(contract: string, account: Hex): Promise<boolean> {
@@ -90,15 +95,32 @@ export function wallet(): Eip1193 | null {
   return (globalThis as { ethereum?: Eip1193 }).ethereum ?? null;
 }
 
-export async function sendWithWallet(contract: string, data: Hex): Promise<{ from: Hex; hash: Hex }> {
+export async function connectWallet(): Promise<Hex> {
   const w = wallet();
   if (!w) throw new Error("No browser wallet found.");
   const [from] = (await w.request({ method: "eth_requestAccounts" })) as Hex[];
   if (!from) throw new Error("The wallet returned no account.");
-  const chainId = (await w.request({ method: "eth_chainId" })) as string;
-  if (chainId !== "0x1") await w.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] });
-  const hash = (await w.request({ method: "eth_sendTransaction", params: [{ from, to: contract, data, value: "0x0" }] })) as Hex;
-  return { from, hash };
+  return from.toLowerCase() as Hex;
+}
+
+// Sends only on Ethereum mainnet, only the given calldata to the given contract, with no value.
+export async function sendWithWallet(from: Hex, contract: string, data: Hex): Promise<Hex> {
+  const w = wallet()!;
+  if ((await w.request({ method: "eth_chainId" })) !== "0x1") {
+    await w.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] });
+    if ((await w.request({ method: "eth_chainId" })) !== "0x1") throw new Error("The wallet is not on Ethereum mainnet; nothing was sent.");
+  }
+  return (await w.request({ method: "eth_sendTransaction", params: [{ from, to: contract, data, value: "0x0" }] })) as Hex;
+}
+
+export async function waitForReceipt(hash: Hex, timeoutMs = 600_000): Promise<{ status: "success" | "reverted"; block: number }> {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeoutMs) {
+    const r = await rpc<{ status: Hex; blockNumber: Hex } | null>("eth_getTransactionReceipt", [hash]).catch(() => null);
+    if (r) return { status: r.status === "0x1" ? "success" : "reverted", block: Number(r.blockNumber) };
+    await new Promise((res) => setTimeout(res, 4000));
+  }
+  throw new Error("No receipt yet; check the transaction in your wallet or a block explorer.");
 }
 
 export async function walletAccount(): Promise<Hex | null> {

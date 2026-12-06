@@ -30,7 +30,31 @@ export async function ethCall(rpcs: string[], to: string, data: `0x${string}`): 
   throw new Error(`X Layer RPC failed: ${String(last)}`);
 }
 
+// The site store implementation TapeKit accepts (TAP-10 Deployments); reads refuse any other.
+const ACCEPTED_STORE_IMPL = "a85c4143d1d4a77f54b8e4ecc9e6d1418afea45f";
+const IMPL_SLOT = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc";
+let storeChecked: Promise<void> | null = null;
+
+async function checkStore(s: XLayerSource): Promise<void> {
+  storeChecked ??= (async () => {
+    for (const url of s.rpcs) {
+      try {
+        const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getStorageAt", params: [s.registry, IMPL_SLOT, "latest"] }) });
+        const j = await r.json();
+        if (typeof j.result !== "string") continue;
+        if (!j.result.toLowerCase().endsWith(ACCEPTED_STORE_IMPL)) throw new Error("TapeOut's site store has been upgraded to code this app does not recognise; refusing to read");
+        return;
+      } catch (e) {
+        if (String(e).includes("refusing")) throw e;
+      }
+    }
+    throw new Error("could not read the site store implementation");
+  })();
+  return storeChecked;
+}
+
 export async function readSiteFile(s: XLayerSource, path: string): Promise<Uint8Array> {
+  await checkStore(s);
   const info = decodeFunctionResult({ abi: ABI, functionName: "fileInfo", data: await ethCall(s.rpcs, s.registry, encodeFunctionData({ abi: ABI, functionName: "fileInfo", args: [s.container, path] })) });
   const size = info[0];
   if (!info[4]) throw new Error(`${path}: not on X Layer`);

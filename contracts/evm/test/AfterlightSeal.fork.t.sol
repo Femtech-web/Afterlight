@@ -23,6 +23,7 @@ interface IERC721 {
 
 interface IERC6551Account {
     function execute(address to, uint256 value, bytes calldata data, uint8 operation) external payable returns (bytes memory);
+    function executeBatch(address[] calldata to, uint256[] calldata value, bytes[] calldata data) external payable;
 }
 
 interface IBinding is IDomainBinding {
@@ -39,6 +40,7 @@ contract AfterlightSealForkTest is Test {
     bytes32 constant MANIFEST = keccak256("afterlight manifest fixture");
     address constant OPERATOR = address(0x0FE0);
     address constant STRANGER = address(0xBEEF);
+    bytes4 constant NOT_OWNER = 0x30cd7471;
 
     AfterlightSeal seal;
     address holder;
@@ -65,15 +67,15 @@ contract AfterlightSealForkTest is Test {
 
     function _tryAllWrites(address who) internal {
         vm.startPrank(who);
-        vm.expectRevert();
+        vm.expectRevert(NOT_OWNER);
         SR.putFile(CONTAINER, "index.html", "text/plain", bytes32(uint256(1)), hex"01");
-        vm.expectRevert();
+        vm.expectRevert(NOT_OWNER);
         SR.appendChunk(CONTAINER, "index.html", chunksBefore, hex"01");
-        vm.expectRevert();
+        vm.expectRevert(NOT_OWNER);
         SR.removeFile(CONTAINER, "index.html");
-        vm.expectRevert();
+        vm.expectRevert(NOT_OWNER);
         SR.setFallback(CONTAINER, "index.html");
-        vm.expectRevert();
+        vm.expectRevert(NOT_OWNER);
         SR.setOperator(CONTAINER, who, 30 days);
         vm.stopPrank();
     }
@@ -114,6 +116,27 @@ contract AfterlightSealForkTest is Test {
             vm.prank(i == 0 ? holder : STRANGER);
             vm.expectRevert();
             IERC6551Account(CONTAINER).execute(address(SR), 0, call, 0);
+        }
+        _assertUntouched();
+    }
+
+    function test_nobodyCanBatchOrDelegateThroughTheContainer() public {
+        _seal();
+        address[] memory to = new address[](1);
+        uint256[] memory value = new uint256[](1);
+        bytes[] memory data = new bytes[](1);
+        to[0] = address(SR);
+        data[0] = abi.encodeCall(ISiteRegistry.removeFile, (CONTAINER, "index.html"));
+        for (uint256 i; i < 2; i++) {
+            address who = i == 0 ? holder : STRANGER;
+            vm.prank(who);
+            vm.expectRevert();
+            IERC6551Account(CONTAINER).executeBatch(to, value, data);
+            for (uint8 op = 1; op < 4; op++) {
+                vm.prank(who);
+                vm.expectRevert();
+                IERC6551Account(CONTAINER).execute(address(SR), 0, data[0], op);
+            }
         }
         _assertUntouched();
     }

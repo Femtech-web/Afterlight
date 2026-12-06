@@ -8,7 +8,8 @@ import {
   HEADER_BYTES, buildStandardTree, bytesToHex, decodeBody, decodeHeader, findRecord, hexToBytes, nodeIndexOf, proofFor,
   rootFromProof, sha256Hex, type ClaimSet, type PackageManifest,
 } from "@afterlight/core";
-import { BLAST_EXIT_ABI, assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
+import { BLAST_EXIT_ABI, assertCompleteBlastPackage, assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
+import { checkSeal } from "./seal.ts";
 import { folderSource, loadManifest, rpcCall, xlayerSource, type PackageSource } from "./package-source.ts";
 import { ZKEVM, ZKEVM_ABI, buildClaim, preserve, type PreservedClaim } from "@afterlight/polygon-zkevm";
 
@@ -59,15 +60,18 @@ async function readVerified(src: PackageSource, m: PackageManifest, path: string
 
 function segmentRecords(file: Uint8Array) {
   const h = decodeHeader(file);
-  return { h, records: decodeBody(new Uint8Array(gunzipSync(file.subarray(HEADER_BYTES))), h.leafCount, h.rawLength) };
+  if (h.rawLength > 64 * 1024 * 1024) throw new Error("segment body larger than 64 MiB");
+  return { h, records: decodeBody(new Uint8Array(gunzipSync(file.subarray(HEADER_BYTES), { maxOutputLength: h.rawLength })), h.leafCount, h.rawLength) };
 }
 
 async function verify() {
   const src = source();
   const t0 = Date.now();
   const { manifest: m, sha256 } = await loadManifest(src);
+  assertCompleteBlastPackage(m.claimSets);
   const pinned = arg("pinned");
-  const report: Record<string, unknown> = { source: src.label, manifestSha256: sha256, pinnedMatches: pinned ? pinned.toLowerCase() === sha256 : "not checked" };
+  const report: Record<string, unknown> = { source: src.label, manifestSha256: sha256, completeAgainstBlastConstants: true, pinnedMatches: pinned ? pinned.toLowerCase() === sha256 : "not checked" };
+  if (m.home && !process.argv.includes("--offline")) report.seal = await checkSeal(m.home, sha256, XLAYER_RPCS);
   let files = 0, bytes = 0, roots = 0, accepted = 0, segs = 0;
   for (const f of m.files) {
     bytes += (await readVerified(src, m, f.path)).length;
@@ -90,7 +94,7 @@ async function verify() {
       const file = await readVerified(src, m, r.path);
       bytes += file.length;
       files++;
-      decodeRedeemerBody(new Uint8Array(gunzipSync(file.subarray(8))), new DataView(file.buffer, file.byteOffset).getUint32(4));
+      decodeRedeemerBody(new Uint8Array(gunzipSync(file.subarray(8), { maxOutputLength: 64 * 1024 * 1024 })), new DataView(file.buffer, file.byteOffset).getUint32(4));
     }
   }
   process.stderr.write("\n");
@@ -135,6 +139,7 @@ async function lookup() {
   if (!/^0x[0-9a-f]{40}$/.test(account)) throw new Error("usage: afterlight lookup <0xaddress> [--dir D | --container C] [--from SENDER]");
   const src = source();
   const { manifest: m } = await loadManifest(src);
+  assertCompleteBlastPackage(m.claimSets);
   const from = (arg("from") ?? account) as Hex;
   const found = await find(src, m, account);
   if (!found.length) console.log(`${account}: no entry in this package`);
@@ -164,10 +169,12 @@ async function fetchPackage() {
   const out = arg("out") ?? "afterlight-package";
   const src = source();
   const { manifest: m, sha256 } = await loadManifest(src);
+  assertCompleteBlastPackage(m.claimSets);
   const all = [...m.files.map((f) => f.path), ...m.claimSets.flatMap((s) => [...s.segments.map((g) => g.path), ...(s.redeemerIndex ?? []).map((r) => r.path)])];
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "afterlight.json"), await src.read("afterlight.json"));
   for (const [i, p] of all.entries()) {
+    if (!/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*$/.test(p) || p.split("/").some((s) => s === "." || s === "..")) throw new Error(`unsafe path in manifest: ${p}`);
     const b = await readVerified(src, m, p);
     mkdirSync(dirname(join(out, p)), { recursive: true });
     writeFileSync(join(out, p), b);

@@ -1,13 +1,14 @@
 import type { Hex } from "viem";
-import { bytesToHex, type ClaimSet } from "@afterlight/core";
+import { bytesToHex, hexToBytes, keccak256, type ClaimSet } from "@afterlight/core";
 import { accountsRedeemableBy, findClaims, getFile, loadManifest, type Claim, type Loaded, type Source } from "./data.ts";
-import { claimCalldata, contractHoldings, isClaimed, isRootAccepted, sendWithWallet, simulateClaim } from "./eth.ts";
+import { claimCalldata, connectWallet, contractHoldings, isClaimed, isRootAccepted, sendWithWallet, simulateClaim, waitForReceipt } from "./eth.ts";
 import { ethCall } from "./xlayer.ts";
 import { HEADER_BYTES, decodeBody, decodeHeader, buildStandardTree } from "@afterlight/core";
 import { blastLeafOf } from "@afterlight/blast";
 
 declare const __HOME__: { chainId: number; name: string; container: Hex; processor: Hex; circuitId: string; registry: Hex; rpcs: string[] } | null;
 const HOME = typeof __HOME__ === "undefined" ? null : __HOME__;
+declare const __SEAL_CODE__: { hash: string; refs: [number, number][] };
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
 
@@ -49,16 +50,19 @@ function sourceLabel(s: Source): string {
   return location.hostname.endsWith("tapekit.org") || location.protocol.startsWith("tape") ? "served from X Layer by TapeKit" : `served by ${location.host || "a local file"}`;
 }
 
+// The holder counts as the seal only if its code is AfterlightSeal's (immutables masked) and it points at this container.
 async function sealStatus(): Promise<{ sealed: boolean; holder?: string; pinned?: string }> {
   if (!HOME) return { sealed: false };
-  const owner = await ethCall(HOME.rpcs, HOME.processor, `0x6352211e${BigInt(HOME.circuitId).toString(16).padStart(64, "0")}` as Hex);
+  const word = (n: bigint) => n.toString(16).padStart(64, "0");
+  const owner = await ethCall(HOME.rpcs, HOME.processor, `0x6352211e${word(BigInt(HOME.circuitId))}` as Hex);
   const holder = `0x${owner.slice(26)}`;
-  try {
-    const pin = await ethCall(HOME.rpcs, holder, "0xd408b96c");
-    return { sealed: pin.length === 66, holder, pinned: pin };
-  } catch {
-    return { sealed: false, holder };
-  }
+  const r = await fetch(HOME.rpcs[0]!, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getCode", params: [holder, "latest"] }) });
+  const code = hexToBytes(((await r.json()) as { result: string }).result);
+  for (const [start, len] of __SEAL_CODE__.refs) code.fill(0, start, start + len);
+  if (bytesToHex(keccak256(code)) !== __SEAL_CODE__.hash) return { sealed: false, holder };
+  const [container, processor, circuit, pin] = await Promise.all(["0x90e534a7", "0xce1b1d43", "0x030c9d5c", "0xd408b96c"].map((s) => ethCall(HOME.rpcs, holder, s as Hex)));
+  const same = `0x${container!.slice(26)}`.toLowerCase() === HOME.container.toLowerCase() && `0x${processor!.slice(26)}`.toLowerCase() === HOME.processor.toLowerCase() && BigInt(circuit!) === BigInt(HOME.circuitId);
+  return same ? { sealed: true, holder, pinned: pin } : { sealed: false, holder };
 }
 
 async function showTrust() {
@@ -66,7 +70,7 @@ async function showTrust() {
   box.replaceChildren(h("li", {}, `Package manifest SHA-256 ${short(loaded.manifestSha256)} · files ${sourceLabel(loaded.source)}`));
   try {
     const s = await sealStatus();
-    if (s.sealed && s.pinned?.toLowerCase() === loaded.manifestSha256) box.append(h("li", { class: "ok" }, `Sealed: holder ${short(s.holder!)} pins this exact manifest; nobody can change these files.`));
+    if (s.sealed && s.pinned?.toLowerCase() === loaded.manifestSha256) box.append(h("li", { class: "ok" }, `Sealed: seal ${short(s.holder!)} pins this exact manifest, so the publisher can no longer change these files. TapeOut's admin keys still could; \`afterlight verify --pinned\` checks independently.`));
     else if (s.sealed) box.append(h("li", { class: "bad" }, `The seal pins a different manifest (${short(s.pinned!)}). Do not trust these files.`));
     else if (!HOME) box.append(h("li", { class: "warn" }, "This copy is not published on X Layer yet. Every proof is still checked against Ethereum."));
     else box.append(h("li", { class: "warn" }, `Not sealed yet: the publisher ${short(s.holder ?? "")} can still change files. Every proof is still checked against Ethereum.`));
@@ -115,7 +119,7 @@ async function renderClaim(c: Claim, owner: Hex): Promise<HTMLElement> {
       h("div", {}, h("small", {}, "Entitlement"), h("strong", {}, `${eth(c.record.a)} ${ethA.symbol}`), h("strong", {}, `${dai(c.record.b)} DAI`)),
       status),
     h("p", { class: "who" }, redeemers.length
-      ? `Can be claimed by this account or by ${redeemers.map(short).join(", ")} (its approved redeemers). ETH and DAI go to whichever of them sends the claim.`
+      ? `Can be claimed by this account or by ${redeemers.map(short).join(", ")} (approved in Blast's data; Blast may also have approved others on chain before giving up control). ETH and DAI go to whichever of them sends the claim.`
       : "Can be claimed only by this account itself; ETH and DAI go to it."),
     checks);
   const actions = h("div", { class: "actions" });
@@ -133,7 +137,8 @@ async function renderClaim(c: Claim, owner: Hex): Promise<HTMLElement> {
   const simLi = check("Ethereum simulation of this claim", "wait");
   checks.append(rootLi, simLi);
 
-  const [accepted, claimed] = await Promise.all([isRootAccepted(c.set.contract, c.root), isClaimed(c.set.contract, owner)]);
+  const account = bytesToHex(c.record.account) as Hex;
+  const [accepted, claimed] = await Promise.all([isRootAccepted(c.set.contract, c.root), isClaimed(c.set.contract, account)]);
   rootLi.replaceWith(check("Root accepted by Blast's contract on Ethereum", accepted ? "ok" : "bad", `roots(${short(c.root)}) = ${accepted}`));
   if (claimed) {
     status.replaceChildren(h("small", {}, "Status"), h("strong", { class: "done" }, "Already claimed"), h("span", {}, `Remaining: 0 · claimed ${eth(c.record.a)} ETH + ${dai(c.record.b)} DAI`));
@@ -146,13 +151,24 @@ async function renderClaim(c: Claim, owner: Hex): Promise<HTMLElement> {
     ? " — this wallet cannot accept ETH, so it cannot claim; send the claim from the account or another listed redeemer"
     : sim.error === "InvalidRedeemer" ? " — this wallet is not allowed to claim for this account" : "";
   simLi.replaceWith(check(sim.ok ? `Ethereum would pay ${eth(c.record.a)} ETH + ${dai(c.record.b)} DAI` : `Simulation reverted: ${sim.error}${why}`, sim.ok ? "ok" : "bad", `eth_call from ${short(owner)}, nothing sent`));
-  claimBtn.removeAttribute("disabled");
+  const allowed = [account, ...redeemers.map((r) => r.toLowerCase())];
+  if (accepted && sim.ok) claimBtn.removeAttribute("disabled");
   claimBtn.onclick = async () => {
+    const note = h("p", { class: "muted" }, "Waiting for your wallet…");
+    card.append(note);
     try {
-      const { from, hash } = await sendWithWallet(c.set.contract, data);
-      card.append(h("p", { class: "ok" }, `Sent from ${short(from)}: `, h("span", { class: "mono" }, hash)));
+      const from = await connectWallet();
+      if (!allowed.includes(from)) throw new Error(`Your wallet ${short(from)} is not this account or one of its listed redeemers; nothing was sent.`);
+      const check2 = await simulateClaim(c.set.contract, from, data);
+      if (!check2.ok) throw new Error(`Ethereum would reject this claim from ${short(from)} (${check2.error}); nothing was sent.`);
+      const hash = await sendWithWallet(from, c.set.contract, data);
+      note.replaceChildren(`Sent from ${short(from)}, waiting for Ethereum: `, h("span", { class: "mono" }, hash));
+      const r = await waitForReceipt(hash);
+      note.className = r.status === "success" ? "ok" : "bad";
+      note.replaceChildren(r.status === "success" ? `Claimed in block ${r.block.toLocaleString("en-US")}: ` : `Reverted in block ${r.block}: `, h("span", { class: "mono" }, hash));
     } catch (e) {
-      card.append(h("p", { class: "bad" }, String((e as Error).message)));
+      note.className = "bad";
+      note.textContent = String((e as Error).message);
     }
   };
   forge.onclick = async () => {
@@ -196,7 +212,7 @@ async function lookup(input: string) {
   for (const c of claims) out.append(await renderClaim(c, addr as Hex));
   for (const r of redeemable) {
     out.append(h("h3", {}, `${short(addr)} is approved to claim for ${r.accounts.length} account${r.accounts.length > 1 ? "s" : ""} (${r.set.label})`));
-    for (const acc of r.accounts.slice(0, 10)) {
+    for (const acc of r.accounts) {
       const cs = (await findClaims(loaded, acc)).filter((c) => c.set.id === r.set.id);
       for (const c of cs) out.append(await renderClaim(c, addr as Hex));
     }

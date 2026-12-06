@@ -36,11 +36,19 @@ export async function rpcCall(urls: string[], method: string, params: unknown[])
   throw new Error(`RPC failed (${urls.join(", ")}): ${String(last)}`);
 }
 
+const ACCEPTED_STORE_IMPL = "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f";
+const IMPL_SLOT = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc";
+
 export function xlayerSource(container: `0x${string}`, rpcs: string[], block?: string): PackageSource {
   const tag = block ?? "latest";
+  let storeOk: Promise<void> | null = null;
+  const checkStore = () => (storeOk ??= rpcCall(rpcs, "eth_getStorageAt", [REGISTRY, IMPL_SLOT, tag]).then((w: string) => {
+    if (`0x${w.slice(26)}`.toLowerCase() !== ACCEPTED_STORE_IMPL) throw new Error(`SiteRegistry implementation is 0x${w.slice(26)}, not the accepted ${ACCEPTED_STORE_IMPL}; refusing to read`);
+  }));
   return {
     label: `X Layer container ${container} via ${rpcs.join(", ")}${block ? ` at block ${parseInt(block, 16)}` : ""}`,
     async read(path) {
+      await checkStore();
       const info = decodeFunctionResult({ abi: ABI, functionName: "fileInfo", data: await rpcCall(rpcs, "eth_call", [{ to: REGISTRY, data: encodeFunctionData({ abi: ABI, functionName: "fileInfo", args: [container, path] }) }, tag]) });
       if (!info[4]) throw new Error(`${path} is not on X Layer`);
       const parts: Uint8Array[] = [];

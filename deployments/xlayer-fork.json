@@ -23,5 +23,15 @@
  },
  "seal": "0x322370e83c34328057446f81fd33810f0868a7f7",
  "sealDeployTx": "0x49888a8444a3bd9c9e8b6462856e1fc9064f4bd8a3ef9199885b3448dee095e9",
- "sealTransferTx": "0xedc89a38ecd9bd2d2c4e5ae5f9f76487fc322b6c0526be88e408007f9e1c5bef"
+ "sealTransferTx": "0xedc89a38ecd9bd2d2c4e5ae5f9f76487fc322b6c0526be88e408007f9e1c5bef",
+ "verified": {
+  "manifestSha256": "0x777cc2e2b41e6a53caf5fc0f3320e26816ad934fb8bdbd789d9432a5152f7f47",
+  "block": 77747991,
+  "operators": [
+   "http://127.0.0.1:8548"
+  ],
+  "files": 23,
+  "holder": "0x322370E83c34328057446F81fD33810f0868A7F7",
+  "at": "2026-12-06T01:11:39.547Z"
+ }
 }

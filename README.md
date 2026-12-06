@@ -48,7 +48,7 @@ Every number above is reproducible; raw results are in [`docs/results/`](docs/re
 | **TapeKit** | Serves the app and data to ordinary browsers, verifying every byte; its kernel (vendored, unmodified) is also used by our tooling |
 | **DomainBinding** | Gives the package its on-chain name, renewable by anyone through the seal |
 | **The circuit** | A one-gate carrier circuit that owns the container. It decides nothing: no circuit improves recovery guarantees, so we did not invent one |
-| **AfterlightSeal** | Takes the circuit NFT for good, so nobody (including us) can change or remove files, and pins the manifest's SHA-256 so any change made through an upgrade would be detected |
+| **AfterlightSeal** | Takes the circuit NFT for good, so the publisher (us included) can no longer change or remove files, and pins the manifest's SHA-256 so a change made through a TapeOut admin upgrade is detected by any independent verifier |
 
 Why TapeOut rather than conventional hosting, IPFS or Arweave: see [docs/COMPARISON.md](docs/COMPARISON.md). In short, Arweave is cheaper for raw bytes; TapeOut gives the executable package — a page that shells refuse to run with any off-chain script, retrievable with nothing but EVM JSON-RPC, under an on-chain name and a seal nobody controls.
 
@@ -74,7 +74,7 @@ Why TapeOut rather than conventional hosting, IPFS or Arweave: see [docs/COMPARI
 ## Limits (stated plainly)
 
 - The package lives on X Layer. If X Layer stops, this copy is unreachable; a second copy elsewhere would verify the same way against Ethereum.
-- TapeOut's SiteRegistry is upgradeable by one key, and the container and circuit contracts by TapeOut's admin. The seal makes any such change detectable (pinned manifest), not impossible.
+- TapeOut's admin key can upgrade the container logic (and could then rewrite files) and the factory (and could then repoint a name). The seal's pinned manifest makes such a change detectable by `afterlight verify`, not impossible. A SiteRegistry upgrade is refused by TapeKit, the CLI and the app.
 - Claims need an Ethereum node and gas; the claim itself is Blast's contract and rules.
 - Polygon zkEVM: only exits preserved while Polygon's claimer API exists; full coverage needs Polygon to publish its exit list.
 

@@ -1,0 +1,53 @@
+{
+ "label": "local-redeemer-after-review",
+ "url": "http://127.0.0.1:8788/",
+ "address": "0x0a65a76847d63e5ac278462316aee83016a2f784",
+ "session": "walkaway-local-redeemer-after-review-1796519630432",
+ "startedAt": "2026-12-06T01:13:50.437Z",
+ "blocked": [
+  "blast.io",
+  "www.blast.io",
+  "rpc.blast.io",
+  "api.blast.io",
+  "github.com",
+  "raw.githubusercontent.com",
+  "objects.githubusercontent.com",
+  "vercel.app",
+  "zkevm-claims.polygon.technology"
+ ],
+ "blockProbes": {
+  "blast.io": "blocked",
+  "www.blast.io": "blocked",
+  "rpc.blast.io": "blocked",
+  "api.blast.io": "blocked",
+  "github.com": "blocked",
+  "raw.githubusercontent.com": "blocked",
+  "objects.githubusercontent.com": "blocked",
+  "zkevm-claims.polygon.technology": "blocked"
+ },
+ "controlProbe": {
+  "example.org": "reachable"
+ },
+ "recovered": true,
+ "secondsToRecovery": 3.27,
+ "claimText": "Blast balances (ETH, WETH, USDB)\ntree 0 · 35,853 accounts\nEntitlement\n0.340328 ETH\n0 DAI\nStatus\nUnclaimed\nRemaining: 0.340328 ETH + 0 DAI\n\nCan be claimed by this account or by 0x0a65…f784, 0xaadc…a264, 0xf319…cead (approved in Blast's data; Blast may also have approved others on chain before giving up control). ETH and DAI go to whichever of them sends the claim.\n\n✓\nData matches the package manifest (SHA-256)\n✓\nProof rebuilt on this device from the archive\n0xfd54…aa7c\n✓\nRoot accepted by Blast's contract on Ethereum\nroots(0xfd54…aa7c) = true\n✓\nEthereum would pay 0.340328 ETH + 0 DAI\neth_call from 0x0a65…f784, nothing sent\nClaim with my wallet\nShow unsigned transaction\nTry a forged claim",
+ "forgedClaims": [
+  "✓ Amount raised by 1 wei rejected: InvalidProof",
+  "✓ One bit of the proof flipped rejected: InvalidProof",
+  "✓ Proof aimed at another tree's root rejected: InvalidProof",
+  "✓ A root Blast never accepted rejected: InvalidRoot",
+  "✓ Sent by a wallet that is not approved rejected: InvalidRedeemer"
+ ],
+ "allForgedRejected": true,
+ "trust": "Package manifest SHA-256 0x0ecb…2454 · files served by 127.0.0.1:8788\nThis copy is not published on X Layer yet. Every proof is still checked against Ethereum.",
+ "pageNetworkPanel": "What this page depends on\n\nHosts contacted so far, read from your browser's own network log: blast.io: never contacted\n\nethereum-rpc.publicnode.com 9 requests\n127.0.0.1:8788 6 requests\neth.drpc.org 4 requests\n\nX Layer nodes (or a TapeKit gateway) supply the package. An Ethereum node answers claim status and simulations. Nothing else.",
+ "hostsContacted": {
+  "127.0.0.1:8788": 14,
+  "ethereum-rpc.publicnode.com": 40,
+  "eth.drpc.org": 12
+ },
+ "blockedHostsInLog": [],
+ "pass": true,
+ "finishedAt": "2026-12-06T01:14:02.729Z",
+ "agentBrowser": "agent-browser 0.27.0"
+}

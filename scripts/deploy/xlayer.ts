@@ -3,17 +3,20 @@
 //   open     open the circuit's container
 //   name     activate its on-chain name (DomainBinding.bind, free today)
 //   publish  upload the package (resumable)
-//   verify   read every file back from chain and check manifest, hashes and roots
+//   verify   read every file back through two independent operators; check bytes, manifest, extra paths, holder, store
 //   seal     deploy AfterlightSeal pinning the manifest and hand it the circuit NFT (irreversible; needs --i-approve-sealing)
 // Keys: --fork impersonates/funds a local account on an anvil fork; otherwise .secrets/publisher.json (never printed).
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   createPublicClient, createWalletClient, decodeEventLog, http, parseAbi, type Account, type Hex,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { sha256Hex } from "@afterlight/core";
-import { XLAYER, createRpcPool, publish } from "@afterlight/engine";
+import { equal, sha256Hex } from "@afterlight/core";
+import { XLAYER, createRpcPool, fileInfo, publish, readFile } from "@afterlight/engine";
+
+// Refuse fees above what was measured on 2026-12-05 (contracts quoting them are upgradeable).
+const MAX_FEE = { mint: 10n ** 16n, tapeout: 10n ** 16n, open: 10n ** 17n, bindMonthly: 0n };
 
 const args = process.argv.slice(2);
 const step = args[0];
@@ -86,12 +89,14 @@ async function circuit(acct: Account | Hex) {
   if (have < 1n) {
     const price = await client.readContract({ address: transistors, abi: transistorAbi, functionName: "mintPrice" });
     const fee = await client.readContract({ address: transistors, abi: transistorAbi, functionName: "protocolFee" });
+    if (price + fee > MAX_FEE.mint) throw new Error(`transistor mint costs ${price + fee} wei, above the cap`);
     const r = await send(acct, transistors, encodeFunctionData({ abi: transistorAbi, functionName: "mint", args: [nand, 1n] }), price + fee);
     state.mintTx = r.hash;
   }
   // One NAND fed by input 0 twice: out = NOT in. The circuit only carries the container; it decides nothing.
   const netlist = "0x00000002000002" as Hex;
   const fee = await client.readContract({ address: PROCESSOR, abi: cpuAbi, functionName: "TAPEOUT_FEE" });
+  if (fee > MAX_FEE.tapeout) throw new Error(`tape-out fee ${fee} wei is above the cap`);
   const r = await send(acct, PROCESSOR, encodeFunctionData({ abi: cpuAbi, functionName: "tapeout", args: [netlist, 1, 1] }), fee);
   const minted = r.logs.map((l) => { try { return decodeEventLog({ abi: cpuAbi, ...l }); } catch { return null; } }).find((e) => e?.eventName === "Transfer");
   state.processor = PROCESSOR;
@@ -106,6 +111,7 @@ async function open(acct: Account | Hex) {
   const container = await client.readContract({ address: XLAYER.opener, abi: openerAbi, functionName: "accountOf", args: [PROCESSOR, id] });
   if (!(await client.readContract({ address: XLAYER.opener, abi: openerAbi, functionName: "isOpened", args: [PROCESSOR, id] }))) {
     const fee = await client.readContract({ address: XLAYER.opener, abi: openerAbi, functionName: "FEE" });
+    if (fee > MAX_FEE.open) throw new Error(`container opening fee ${fee} wei is above the cap`);
     state.openTx = (await send(acct, XLAYER.opener, encodeFunctionData({ abi: openerAbi, functionName: "open", args: [PROCESSOR, id] }), fee)).hash;
   }
   const count = await client.readContract({ address: XLAYER.factory, abi: factoryAbi, functionName: "cpuCount" });
@@ -123,6 +129,7 @@ async function open(acct: Account | Hex) {
 
 async function name(acct: Account | Hex) {
   const fee = await client.readContract({ address: XLAYER.domainBinding, abi: bindingAbi, functionName: "monthlyFee" });
+  if (fee > MAX_FEE.bindMonthly) throw new Error(`name fee is ${fee} wei a month; review before paying`);
   const months = 119n;
   state.bindTx = (await send(acct, XLAYER.domainBinding, encodeFunctionData({ abi: bindingAbi, functionName: "bind", args: [state.name, state.container, months] }), fee * months)).hash;
   state.paidUntil = Number(await client.readContract({ address: XLAYER.domainBinding, abi: bindingAbi, functionName: "containerPaidUntil", args: [state.container] }));
@@ -130,20 +137,23 @@ async function name(acct: Account | Hex) {
   console.log(`${state.name} active until ${new Date(state.paidUntil * 1000).toISOString()}`);
 }
 
-function walk(d: string): string[] {
-  return readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+// The package is exactly what its manifest lists, plus the manifest itself; anything else in the folder is ignored.
+function packageFiles(pkg: string): { path: string; contentType: string; bytes: Uint8Array }[] {
+  const m = JSON.parse(readFileSync(join(pkg, "afterlight.json"), "utf8"));
+  const listed: { path: string; contentType: string }[] = [
+    ...m.files.map((f: { path: string; contentType: string }) => ({ path: f.path, contentType: f.contentType })),
+    ...m.claimSets.flatMap((s: { segments: { path: string }[]; redeemerIndex?: { path: string }[] }) =>
+      [...s.segments, ...(s.redeemerIndex ?? [])].map((f) => ({ path: f.path, contentType: "application/octet-stream" }))),
+    { path: "afterlight.json", contentType: "application/json" },
+  ];
+  return listed.map((f) => ({ ...f, bytes: new Uint8Array(readFileSync(join(pkg, f.path))) }));
 }
 
 async function publishStep(acct: Account | Hex) {
   const pkg = opt("package") ?? "build/package";
   const manifest = JSON.parse(readFileSync(join(pkg, "afterlight.json"), "utf8"));
   if (manifest.home?.container?.toLowerCase() !== String(state.container).toLowerCase()) throw new Error("package was not built for this container; rebuild with deployments home file");
-  const types: Record<string, string> = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".mjs": "text/javascript; charset=utf-8", ".md": "text/markdown; charset=utf-8" };
-  const files = walk(pkg).filter((p) => !p.endsWith("claimsets.json")).sort().map((p) => {
-    const rel = relative(pkg, p);
-    const ext = rel.slice(rel.lastIndexOf("."));
-    return { path: rel, contentType: types[ext] ?? (rel === "LICENSE" ? "text/plain; charset=utf-8" : "application/octet-stream"), bytes: new Uint8Array(readFileSync(p)) };
-  });
+  const files = packageFiles(pkg);
   const reader = createRpcPool([rpcUrl], { maxBatch: fork ? 20 : 10 });
   const report = await publish(files, { container: state.container, account: acct, wallet, client, reader, window: Number(opt("window") ?? 6), log: (m) => console.log(m) });
   state.publish = { ...report, gasUsed: report.gasUsed.toString(), feeWei: report.feeWei.toString(), manifestSha256: sha256Hex(readFileSync(join(pkg, "afterlight.json"))), at: new Date().toISOString() };
@@ -151,25 +161,65 @@ async function publishStep(acct: Account | Hex) {
   console.log(JSON.stringify(state.publish));
 }
 
-async function seal(acct: Account | Hex) {
-  if (!flag("i-approve-sealing")) throw new Error("sealing is irreversible: rerun with --i-approve-sealing after review");
-  const art = JSON.parse(readFileSync("contracts/evm/out/AfterlightSeal.sol/AfterlightSeal.json", "utf8"));
-  const hash = await wallet.deployContract({
-    account: acct, chain: null, abi: art.abi, bytecode: art.bytecode.object,
-    args: [XLAYER.domainBinding, PROCESSOR, BigInt(state.circuitId), state.container, state.name, state.publish.manifestSha256],
-  });
-  const r = await client.waitForTransactionReceipt({ hash });
-  state.seal = r.contractAddress;
-  state.sealDeployTx = hash;
-  state.sealTransferTx = (await send(acct, PROCESSOR, encodeFunctionData({ abi: cpuAbi, functionName: "safeTransferFrom", args: [addr(acct), state.seal, BigInt(state.circuitId)] }))).hash;
+// Read every published file back from chain through two independent operators and compare with the local package.
+async function verify(acct: Account | Hex) {
+  const pkg = opt("package") ?? "build/package";
+  const operators = fork ? [rpcUrl] : ["https://rpc.xlayer.tech", "https://xlayer.drpc.org"];
+  const local = packageFiles(pkg);
+  const manifestSha = sha256Hex(readFileSync(join(pkg, "afterlight.json")));
+  const impl = await client.getStorageAt({ address: XLAYER.siteRegistry, slot: "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc" });
+  if (!impl?.toLowerCase().endsWith("a85c4143d1d4a77f54b8e4ecc9e6d1418afea45f")) throw new Error(`unexpected SiteRegistry implementation ${impl}`);
+  const holder = await client.readContract({ address: PROCESSOR, abi: cpuAbi, functionName: "ownerOf", args: [BigInt(state.circuitId)] });
+  const container = await client.readContract({ address: XLAYER.opener, abi: openerAbi, functionName: "accountOf", args: [PROCESSOR, BigInt(state.circuitId)] });
+  if (container.toLowerCase() !== String(state.container).toLowerCase()) throw new Error("container does not match the circuit");
+  const pathCount = Number(await client.readContract({ address: XLAYER.siteRegistry, abi: parseAbi(["function pathCount(address) view returns (uint256)"]), functionName: "pathCount", args: [container] }));
+  if (pathCount !== local.length) throw new Error(`container has ${pathCount} paths, the package has ${local.length}`);
+  const block = `0x${(await client.getBlockNumber()).toString(16)}`;
+  for (const url of operators) {
+    const pool = createRpcPool([url], { maxBatch: url.includes("drpc") ? 3 : 10 });
+    for (const f of local) {
+      const info = await fileInfo(pool, container, f.path, block);
+      const back = await readFile(pool, container, f.path, info.size, sha256Hex(f.bytes), block);
+      if (!equal(back, f.bytes)) throw new Error(`${f.path} differs on ${url}`);
+    }
+    console.log(`${url}: ${local.length} files identical at block ${parseInt(block, 16)}`);
+  }
+  state.verified = { manifestSha256: manifestSha, block: parseInt(block, 16), operators, files: local.length, holder, at: new Date().toISOString() };
   save();
-  console.log(`sealed: circuit #${state.circuitId} now held by ${state.seal}, pinning ${state.publish.manifestSha256}`);
+  console.log(JSON.stringify(state.verified));
+  void acct;
 }
 
-const steps: Record<string, (a: Account | Hex) => Promise<void>> = { circuit, open, name, publish: publishStep, seal };
+async function seal(acct: Account | Hex) {
+  if (!flag("i-approve-sealing")) throw new Error("sealing is irreversible: rerun with --i-approve-sealing after review");
+  const pkg = opt("package") ?? "build/package";
+  const manifestSha = sha256Hex(readFileSync(join(pkg, "afterlight.json")));
+  if (state.verified?.manifestSha256 !== manifestSha) throw new Error("run `verify` on this exact package first");
+  const onchain = await readFile(createRpcPool([rpcUrl]), state.container, "afterlight.json", (await fileInfo(createRpcPool([rpcUrl]), state.container, "afterlight.json")).size, manifestSha);
+  if (sha256Hex(onchain) !== manifestSha) throw new Error("on-chain manifest differs from the verified one");
+  if (!state.seal) {
+    const art = JSON.parse(readFileSync("contracts/evm/out/AfterlightSeal.sol/AfterlightSeal.json", "utf8"));
+    const hash = await wallet.deployContract({
+      account: acct, chain: null, abi: art.abi, bytecode: art.bytecode.object,
+      args: [XLAYER.domainBinding, PROCESSOR, BigInt(state.circuitId), state.container, state.name, manifestSha],
+    });
+    const r = await client.waitForTransactionReceipt({ hash });
+    state.seal = r.contractAddress;
+    state.sealDeployTx = hash;
+    save();
+  }
+  const holder = await client.readContract({ address: PROCESSOR, abi: cpuAbi, functionName: "ownerOf", args: [BigInt(state.circuitId)] });
+  if (holder.toLowerCase() !== String(state.seal).toLowerCase()) {
+    state.sealTransferTx = (await send(acct, PROCESSOR, encodeFunctionData({ abi: cpuAbi, functionName: "safeTransferFrom", args: [addr(acct), state.seal, BigInt(state.circuitId)] }))).hash;
+    save();
+  }
+  console.log(`sealed: circuit #${state.circuitId} now held by ${state.seal}, pinning ${manifestSha}`);
+}
+
+const steps: Record<string, (a: Account | Hex) => Promise<void>> = { circuit, open, name, publish: publishStep, verify, seal };
 const run = steps[step ?? ""];
 if (!run) {
-  console.log("usage: xlayer.ts circuit|open|name|publish|seal [--fork] [--rpc URL] [--processor 0x…] [--package DIR] [--i-approve-sealing]");
+  console.log("usage: xlayer.ts circuit|open|name|publish|verify|seal [--fork] [--rpc URL] [--processor 0x…] [--package DIR] [--i-approve-sealing]");
   process.exit(1);
 }
 await run(await account());

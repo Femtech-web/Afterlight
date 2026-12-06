@@ -2,7 +2,7 @@ import {
   type ClaimSet, type LeafRecord, type PackageManifest, buildStandardTree, bytesToHex, canonicalJson, decodeBody, decodeHeader,
   findRecord, hexToBytes, HEADER_BYTES, nodeIndexOf, proofFor, rootFromProof, sha256Hex,
 } from "@afterlight/core";
-import { assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
+import { assertCompleteBlastPackage, assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
 import { readSiteFile, type XLayerSource } from "./xlayer.ts";
 
 export type Source = { kind: "origin" } | ({ kind: "xlayer" } & XLayerSource);
@@ -24,9 +24,23 @@ export interface Claim {
   verifiedLocally: boolean;
 }
 
-async function gunzip(b: Uint8Array): Promise<Uint8Array> {
-  const stream = new Blob([b.slice()]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+const MAX_DECOMPRESSED = 64 * 1024 * 1024;
+
+export async function gunzip(b: Uint8Array): Promise<Uint8Array> {
+  const reader = new Blob([b.slice()]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();
+  const parts: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > MAX_DECOMPRESSED) throw new Error("decompressed data exceeds 64 MiB");
+    parts.push(value);
+  }
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
 }
 
 async function fetchBytes(source: Source, path: string): Promise<Uint8Array> {
@@ -58,6 +72,7 @@ export async function loadManifest(source: Source): Promise<Loaded> {
   if (canonicalJson(manifest) !== new TextDecoder().decode(b)) throw new Error("manifest is not in canonical form");
   if (manifest.format !== "afterlight-package/1") throw new Error("unknown package format");
   manifest.claimSets.forEach((s) => assertKnownBlastExit(s.contract));
+  assertCompleteBlastPackage(manifest.claimSets);
   return { manifest, manifestSha256: sha256Hex(b), source };
 }
 

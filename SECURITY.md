@@ -8,11 +8,12 @@ Blast's `BlastExit`. The risks below are about whether the recovery data and app
 | Component | Address (X Layer unless noted) | Controlled by | What that party could do | Our mitigation |
 |---|---|---|---|---|
 | BlastExit (Ethereum) | `0x9D31…7869`, `0x23eA…B513` | nobody: `authority = 0x…dEaD` | nothing (no pause, sweep, upgrade, root change) | — |
-| SiteRegistry (file store) | `0xd6EF…9ADB6`, UUPS proxy | EOA `0xE4fc10592FA8ad7c408B81e99CfC54Ef4B14283d` | upgrade the store and rewrite or delete files | manifest SHA-256 pinned in the immutable seal; every tree root checked against Ethereum; a changed file is detected, not prevented |
-| DomainBinding (names) | `0x6880…6f9`, UUPS proxy | same EOA | change fees or name logic | names are convenience only; files are read by container address without it |
-| Processor factory, circuit beacon | `0x1f09…0761`, `0xf70d…991C` | `0xB3D8…3138` (TapeOut admin) | change circuit/NFT logic, hence who "holds" a container | detected by the pinned manifest; the factory is not sealed (`isSealed() = false`) and its implementation already differs from TAP-10's published list |
-| Container (ERC-6551) logic | beacon `0x9b13…8f44` | `0xB3D8…3138` | change account logic, e.g. let someone execute as the container (SiteRegistry accepts writes from the container itself) | detected by the pinned manifest |
-| Our circuit NFT | after sealing: `AfterlightSeal` | nobody | — | seal has no write, execute, operator or transfer path ([fork tests](contracts/evm/test/AfterlightSeal.fork.t.sol), 11/11) |
+| SiteRegistry (file store) | `0xd6EF…9ADB6`, UUPS proxy | EOA `0xE4fc10592FA8ad7c408B81e99CfC54Ef4B14283d` | upgrade the store and rewrite or delete files | TapeKit, our CLI and the app's direct mode all refuse to read any implementation other than `0xa85c…a45f` (fail closed) |
+| DomainBinding (names) | `0x6880…6f9`, UUPS proxy | same EOA | change fees or name logic | names are a convenience; the CLI reads by container address |
+| Processor factory | `0x1f09…0761`, UUPS, `isSealed() = false` | `0xB3D8…3138` (TapeOut admin) | upgrade the factory so a `.tape` name or gateway URL resolves to a different container, i.e. a different app | publish and check by container address too (README, JUDGES); the CLI never uses the factory; the factory's implementation already differs from TAP-10's published list |
+| Circuit beacon | `0xf70d…991C` | **nobody** (owner renounced, verified 2026-12-06) | — | processor and NFT logic are fixed |
+| Container (ERC-6551) logic | beacon `0x9b13…8f44` | `0xB3D8…3138` (TapeOut admin) | change account logic so someone can execute as the container; SiteRegistry accepts writes from the container itself, so files could be rewritten and TapeKit would serve the new ones (it checks bytes against the registry's updated hashes) | **detected only out of band**: the immutable seal still pins the original manifest, so `afterlight verify --container … --pinned …` (or any independent verifier) exposes the change; a replaced app could not be trusted to report it itself |
+| Our circuit NFT | after sealing: `AfterlightSeal` | nobody | — | seal has no write, execute, operator or transfer path ([fork tests](contracts/evm/test/AfterlightSeal.fork.t.sol), 12/12, exact `NotOwner()` reverts) |
 | Publisher key | `.secrets/publisher.json` (never committed or printed) | us, until sealing | change files before sealing | sealing ends it; app shows "not sealed yet" until then |
 
 ## Failures and outcomes
@@ -29,18 +30,20 @@ Blast's `BlastExit`. The risks below are about whether the recovery data and app
 | Wrong proof, amount, root or sender | rejected by Ethereum | `InvalidProof`, `InvalidRoot`, `InvalidRedeemer`; shown live by "Try a forged claim" |
 | Already-claimed account | shown | `claimed(account)` read before simulating; "Already claimed" with nothing left |
 | Tampered manifest pointing claims elsewhere | refused | app and CLI only build claims for Blast's two known BlastExit addresses |
-| Tampered app files | detected | the manifest lists `index.html`'s SHA-256; the seal pins the manifest; `afterlight verify --pinned` checks both |
-| Store or container logic upgraded by TapeOut's admin or the store's EOA | detected, not prevented | the strongest residual trust; a second copy elsewhere would not depend on them |
+| Tampered app files | detected out of band | the manifest lists `index.html`'s SHA-256; the seal pins the manifest; `afterlight verify` checks both automatically when the manifest names its home |
+| Store upgrade by the store's EOA | refused | TapeKit, the CLI and the app's direct mode pin the accepted implementation |
+| Container-logic or factory upgrade by TapeOut's admin | detected out of band, not prevented | the strongest residual trust; a second copy elsewhere would not depend on them |
+| An impostor "seal" | refused | the app and CLI accept a holder as the seal only if its runtime code equals AfterlightSeal's (immutables masked) and it points at this container, processor and circuit |
+| Ethereum RPC lies about claim status | reduced | status reads ask two independent providers and refuse to show a result if they disagree; the claim itself is enforced by Blast's contract |
 | X Layer stops producing blocks or serving state | not survived from this copy | stated in the README |
 | No Ethereum RPC | claim impossible anyway | any node or wallet works |
 
 ## Sealing procedure
 
-1. Publish the final package; verify it **as read back from X Layer**, not as uploaded (`afterlight verify --container <c>`).
-2. Confirm no operator is active (operators are also revoked by the NFT transfer itself: fork-tested).
-3. Deploy `AfterlightSeal(domainBinding, processor, circuitId, container, name, manifestSha256)` with the verified manifest's SHA-256.
-4. `safeTransferFrom(publisher, seal, circuitId)`. The seal accepts only that one token.
-5. Check `ownerOf(circuitId) == seal` and `seal.manifestSha256() == sha256(afterlight.json)`; rerun `verify --pinned`.
+1. Publish the final package (`scripts/deploy/xlayer.ts publish`); the publisher fails loudly if anything is incomplete.
+2. `scripts/deploy/xlayer.ts verify`: every file read back **from X Layer through two independent operators** (OKX and dRPC) at one block and compared byte for byte; on-chain path count equal to the package (no extra files); container, holder and store implementation checked. The result records the manifest hash.
+3. `scripts/deploy/xlayer.ts seal --i-approve-sealing` refuses unless step 2 passed for this exact manifest, re-reads the on-chain manifest, deploys `AfterlightSeal(domainBinding, processor, circuitId, container, name, manifestSha256)` and transfers the NFT. Resumable. Operators are revoked by the transfer itself (fork-tested).
+4. `afterlight verify --container <c>` then reports the seal (code, container, pin) automatically.
 
 Step 4 is irreversible. It is run only after independent review and explicit approval.
 
