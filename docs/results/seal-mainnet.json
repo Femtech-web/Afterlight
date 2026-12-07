@@ -24,6 +24,10 @@
    "atBlockBeforeSeal": "would succeed",
    "now": "reverts (Execution reverted for an unknown reason.)"
   },
+  "publisherOverwriteIndexHtml": {
+   "atBlockBeforeSeal": "would succeed",
+   "now": "reverts (Execution reverted for an unknown reason.)"
+  },
   "publisherTransferCircuitNow": "reverts (Execution reverted for an unknown reason.)"
  },
  "https://xlayer.drpc.org": {
@@ -48,6 +52,10 @@
    "lifeboatSha256": "0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75"
   },
   "publisherRemoveIndexHtml": {
+   "atBlockBeforeSeal": "would succeed",
+   "now": "reverts (Execution reverted for an unknown reason.)"
+  },
+  "publisherOverwriteIndexHtml": {
    "atBlockBeforeSeal": "would succeed",
    "now": "reverts (Execution reverted for an unknown reason.)"
   },

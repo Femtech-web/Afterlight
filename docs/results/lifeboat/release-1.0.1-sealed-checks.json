@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-07T20:05Z",
+ "release": "1.0.1",
+ "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+ "seal": "0x335663164dadcf6fe79b1df78936d09bcbe3b48e",
+ "coldStartFromCard": {
+  "evidence": "observed, mainnet: empty folder, only the values on deployments/xlayer-card.md, commands exactly as printed on the card",
+  "reader": "eth_getCode of 0x1a873716755d6a6f56ea30d92989a6f46b3398bd via xlayerrpc.okx.com: 11,347 bytes, SHA-256 0x8865b0cb1d6d1b0245802545e50dc3c6280b22ca4c3f0f67683f538a7570e550 (matches the card)",
+  "rebuild": "114 files, every one matching the manifest, in 64.2 s (389 requests to xlayerrpc.okx.com)",
+  "verify": "afterlight verify: 65 trees rebuilt, 65 roots accepted on Ethereum; seal read from X Layer: sealed, holder 0x3356…b48e, pinned manifest matches",
+  "sameBytesAsLocalBuild": true
+ },
+ "liveAppThroughGateway": {
+  "evidence": "observed, mainnet: fresh browser profile, https://1-2-494.tapekit.org/",
+  "home": "114 files on X Layer … manifest 0x32d0…31b9 · sealed; footer Release 1.0.1",
+  "recoverTrustLine": "Sealed: seal 0x3356…b48e pins this exact manifest and a Lifeboat index, so the publisher can no longer change these files.",
+  "recoverExample": "0x007f…6848: root accepted by Blast's contract; Ethereum would pay 0.340328 ETH",
+  "lifeboatPage": "card values filled from the seal; index 114 files / 2,632 chunk contracts / 61.5 MB matches; afterlight.json rebuilt with eth_getCode and identical to the running manifest; recover.html rebuilt; 4.7 s; SiteRegistry, container, name and gateway not used",
+  "checkOurClaims": "Run all live checks: 7 of 7 pass (real claim, Lifeboat rebuild via the seal, dishonest source, five forged claims rejected by Ethereum, tamper refusals, safe refusal, capsule)"
+ },
+ "reproducibleFromSource": "scripts/build/package.ts with AFTERLIGHT_BUILD_ID=ARaMWCbz44O1gAUYtGc-t (Next.js build ID of the sealed index.html) reproduces manifest 0x32d018f3…31b9; every non-data file byte-identical to the sealed copy",
+ "anchorQuote": {
+  "evidence": "simulated on two Ethereum nodes (publicnode, 1rpc), nothing sent",
+  "cardBytes": 755,
+  "gas": 51592,
+  "maxFeePerGasGwei": 0.1786,
+  "maxCostEth": 0.0000092,
+  "publisherBalanceEth": 0.000283
+ },
+ "arweaveQuote": {
+  "bytesPerCopy": 61702144,
+  "arweaveNetworkWinston": "699105677695",
+  "ar": 0.699,
+  "arUsd": 1.88,
+  "usdPerCopy": 1.31,
+  "turboUsdPerCopy": 2.02,
+  "plan": "package folder under a path manifest (works as ?mirror=) plus the deterministic archive: about 1.40 AR (≈ $2.63) direct, or ≈ $4.04 through Turbo"
+ },
+ "deterministicArchive": {
+  "file": "build/portable-1.0.1/afterlight-package.tar (scripts/lifeboat/portable-export.sh build/package build/portable-1.0.1); result in portable-export-release-1.0.1.json",
+  "bytes": 61562880,
+  "sha256": "0x76b90f96da6687e6651c743a734d060c0f753b4b32e3924843fa5255a92719ce",
+  "restoredAndVerified": "pass: restored in an empty folder, X Layer, TapeKit, GitHub and blast.io refused; 65/65 roots accepted on Ethereum; claim lookup works"
+ }
+}

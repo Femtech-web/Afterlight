@@ -16,7 +16,8 @@ mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 > **Release 1.0.1 on X Layer mainnet:** `tape://1.2.494.tape` · [https://1-2-494.tapekit.org/](https://1-2-494.tapekit.org/)
 > (lightweight page: `/?lite`). Processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` (Afterlight's own, #494),
 > container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42`. Manifest `0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9`
-> (114 files, verified through two operators at block 77,902,095). The live page always says whether it is sealed.
+> (114 files, verified through two operators at block 77,902,095). **Sealed** by `0x335663164dadcf6fe79b1df78936d09bcbe3b48e`;
+> recovery card: [`deployments/xlayer-card.md`](deployments/xlayer-card.md).
 
 ## Use it
 
@@ -86,8 +87,12 @@ Arweave is a good second copy ([PRESERVATION](docs/PRESERVATION.md)).
 | Version | package release 1.0.1 (app, emergency page, docs); CLI `afterlight --version` 1.0.0 and SDK `afterlight-sdk@1.0.0` unchanged (the bundle in the package is byte-identical to npm) |
 | Manifest SHA-256 | `0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9` (114 files; every file identical through rpc.xlayer.tech and dRPC at X Layer block 77,902,095). 1.0.0 was `0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec`; 1.0.1 corrects statements that went stale when npm was published |
 | Lifeboat | head `0x183196be172dc4dd36e62d337d5a947654a0fcc5`, index SHA-256 `0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75` (2,632 chunk contracts) |
-| Seal | not yet; once sealed, the seal address and the recovery card are added here and anchored on Ethereum |
-| Checked against 1.0.1 | mainnet walkaway (20.0 s, forged claims rejected); `/?lite` first visit (22 s); stranger's cold start and combined failures (see `docs/results/lifeboat/`). Against 1.0.0 (same code): phone, wallet hand-off, SDK example from npm, from the GitHub Release and from the rebuilt package, archive copy with X Layer blocked |
+| Seal | `0x335663164dadcf6fe79b1df78936d09bcbe3b48e` (AfterlightSeal) holds circuit #1 and pins container, processor, circuit, manifest and Lifeboat. Deployed in [`0x1893a3a4…a04d7d450`](https://web3.okx.com/explorer/xlayer/tx/0x1893a3a47990c4b4d01edf5507e6c13e48b75e45436fdd0798e4965a04d7d450) (block 77,903,588), circuit transferred in [`0xd6168f57…aecacbf38a6`](https://web3.okx.com/explorer/xlayer/tx/0xd6168f57abdd8509b2ceb69eaf0d6b6a3ce1522265a627798722aaecacbf38a6) (block 77,903,596); 0.0000117 OKB in total. Checked through two operators: the seal holds the circuit, its code is AfterlightSeal, every pin matches; the publisher's overwrite and delete of `index.html` and transfer of the circuit all succeeded in simulation one block before the seal and revert now ([evidence](docs/results/seal-mainnet.json), `scripts/verify/post-seal.ts`). What the seal does not stop: TapeOut's admin upgrades ([UPGRADEABILITY](docs/UPGRADEABILITY.md)) |
+| Recovery card | [`deployments/xlayer-card.md`](deployments/xlayer-card.md) ([JSON](deployments/xlayer-card.json)): processor, manifest, seal, Lifeboat head and index SHA-256, reader data contract `0x1a873716755d6a6f56ea30d92989a6f46b3398bd` (SHA-256 `0x8865b0cb…a7570e550`). From an empty folder, its printed commands rebuilt all 114 files in 64 s and Ethereum accepted all 65 roots ([evidence](docs/results/lifeboat/release-1.0.1-sealed-checks.json)) |
+| Card anchor on Ethereum | prepared and simulated, not sent: one 0-value self-transaction carrying the 755-byte card, 51,592 gas, at most 0.0000092 ETH at the quoted fee |
+| Arweave copy | prepared, not uploaded: the package folder under a path manifest (usable as `?mirror=`) and the deterministic archive (61,562,880 bytes, SHA-256 `0x76b90f96…2a92719ce`, restored and verified with X Layer blocked), about 0.70 AR each |
+| Checked against 1.0.1 | after sealing: fresh browser through TapeKit shows *Sealed*, the Lifeboat page rebuilds from the seal's pins, *Run all live checks* 7/7; before: mainnet walkaway (20.0 s, forged claims rejected); `/?lite` first visit (22 s); stranger's cold start and combined failures (see `docs/results/lifeboat/`). Against 1.0.0 (same code): phone, wallet hand-off, SDK example from npm, from the GitHub Release and from the rebuilt package, archive copy with X Layer blocked |
+| Publication | 1.0.1: 36 transactions, 0.00335 OKB. Superseded Lifeboat heads (genuine but older builds) include `0xadf6d6d4…6bae90b7` (release 1.0.0); only the card above identifies the sealed release. `docs/*.md` in this repository are kept byte-identical to the sealed package, so they still describe the seal as pending (a package cannot contain its own seal); the live page reads the seal from X Layer |
 | Public artifacts | npm [`afterlight-sdk`](https://www.npmjs.com/package/afterlight-sdk) 1.0.0; GitHub Releases [v1.0.0](https://github.com/Femtech-web/Afterlight/releases/tag/v1.0.0) and v1.0.1 (`scripts/release/build.mjs`, with `SHA256SUMS`) |
 
 ## Reproduce
@@ -95,7 +100,7 @@ Arweave is a good second copy ([PRESERVATION](docs/PRESERVATION.md)).
 ```
 npm ci --ignore-scripts
 npm test                                                 # format, Lifeboat, RPC, capsule, SDK and transaction tests
-node --import tsx scripts/build/package.ts               # the whole package, deterministically
+AFTERLIGHT_BUILD_ID=ARaMWCbz44O1gAUYtGc-t node --import tsx scripts/build/package.ts   # the sealed package: manifest 0x32d018f3…31b9
 node build/package/afterlight.mjs verify --dir build/package   # 65/65 roots rebuilt and accepted by Ethereum
 node --import tsx scripts/verify/rebuild-raw.ts          # 65/65 from raw blast.io files
 node --import tsx scripts/verify/mutants.ts              # mutation tests against both verifiers

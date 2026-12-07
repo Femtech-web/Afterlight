@@ -13,8 +13,11 @@ live checks*. Every result is labelled live on mainnet, simulated in your browse
 
 **Independently verifiable** (raw results in [`docs/results/`](docs/results)):
 - all 65 Blast trees rebuilt five ways and accepted by Blast's contract on Ethereum;
-- the release on X Layer read back byte for byte through two operators; a stranger rebuilt it from two card values
-  with the 11 KB reader and Ethereum accepted all 65 roots (observed, mainnet);
+- the release on X Layer read back byte for byte through two operators; from an empty folder, the recovery card's
+  printed commands fetched the 11 KB reader from X Layer, rebuilt all 114 files in 64 s, and Ethereum accepted all 65
+  roots (observed, mainnet);
+- sealed: the seal holds the circuit and pins the manifest and Lifeboat; the publisher's overwrite and delete of
+  `index.html` succeed in simulation one block before the seal and revert now, through two operators (observed, mainnet);
 - a fresh browser with blast.io and every Afterlight host blocked recovered a real claim through TapeOut (observed);
 - several failures at once (registry gone, lying and dead nodes, throttled honest node): reader, CLI and both pages
   recover; impossible cases refuse (fork-based fault injection);
@@ -24,7 +27,10 @@ live checks*. Every result is labelled live on mainnet, simulated in your browse
   withdrawals rebuilt from public logs, root identical to Ethereum's (observed).
 
 **On X Layer:** processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` (Afterlight, #494) · circuit `#1` ·
-container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` · name `1.2.494.tape` · release and seal: see the README.
+container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` · name `1.2.494.tape` · release 1.0.1, manifest
+`0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9` · seal `0x335663164dadcf6fe79b1df78936d09bcbe3b48e`
+(tx `0xd6168f57abdd8509b2ceb69eaf0d6b6a3ce1522265a627798722aaecacbf38a6`) · recovery card
+[`deployments/xlayer-card.md`](deployments/xlayer-card.md) · SDK `afterlight-sdk@1.0.0` on npm.
 
 **Honest limits:** Polygon zkEVM is partial (pre-certificate withdrawals rebuilt but not yet searchable in the app;
 certificate payouts need Polygon's list). Capacity was measured against simulated providers. TapeOut's admin upgrades
