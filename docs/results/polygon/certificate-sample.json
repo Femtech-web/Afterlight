@@ -1,0 +1,93 @@
+{
+ "what": "certificate leaves rebuilt from public L2 state at block 33391890, checked against Ethereum's local exit root",
+ "evidence": "benchmarked",
+ "l2Rpc": "https://zkevm-rpc.com/",
+ "finalBlock": 33391890,
+ "ethereumLocalExitRoot": "0xf11d9b599fd346b86d6777d7dc50780cf594408d5ff2e599f53637283468f804",
+ "wrappedTokens": {
+  "0xdAC17F958D2ee523a2206206994597C13D831ec7": "0x1e4a5963abfd975d8c9021ce480b42188849d41d",
+  "0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6": "0x22b21beddef74fe62f031d2c5c8f7a9f8a4b304d",
+  "0x6B175474E89094C44Da98b954EedeAC495271d0F": "0xc5015b9d9161dca7e18e32f6f25c4ad850731fd4",
+  "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599": "0xea034fb02eb1808c2cc3adbc15f447b93cbe08e1"
+ },
+ "metadataHashes": {
+  "0x1e4a5963abfd975d8c9021ce480b42188849d41d": "0xf4fbd39f4093232074badb30739b1c59390764e277cf657298fcff792c46c3f9",
+  "0x22b21beddef74fe62f031d2c5c8f7a9f8a4b304d": "0x6c4888042f2a34e02ce62b2ac4579778f05e442e6ab52b95361d049313d92867",
+  "0xc5015b9d9161dca7e18e32f6f25c4ad850731fd4": "0x4e251f06fa08f47ba72a831b7e42f4ff8c207ebe81a2d500b88b03a328fc4cae",
+  "0xea034fb02eb1808c2cc3adbc15f447b93cbe08e1": "0x8edbb2c93970891c50ad7148a07e680e653166e98ba25eedd8aa86230dd5a808"
+ },
+ "orderRule": "EOAs by address; ETH, then tokens by L2 wrapped address; then WETH holders by address",
+ "address0x31c7": [
+  {
+   "depositCount": 242422,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "108367646371944969",
+   "sameAsClaimerListing": true,
+   "reachesEthereumRoot": true
+  },
+  {
+   "depositCount": 242423,
+   "originToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "amount": "759400",
+   "sameAsClaimerListing": true,
+   "reachesEthereumRoot": null
+  },
+  {
+   "depositCount": 242424,
+   "originToken": "0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
+   "amount": "21660955631259465182",
+   "sameAsClaimerListing": true,
+   "reachesEthereumRoot": true
+  },
+  {
+   "depositCount": 242425,
+   "originToken": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+   "amount": "26299981126867537319",
+   "sameAsClaimerListing": true,
+   "reachesEthereumRoot": null
+  },
+  {
+   "depositCount": 242426,
+   "originToken": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+   "amount": "33802",
+   "sameAsClaimerListing": true,
+   "reachesEthereumRoot": null
+  },
+  {
+   "depositCount": 990351,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "27246732139798733",
+   "sameAsClaimerListing": true,
+   "reachesEthereumRoot": true
+  }
+ ],
+ "siblingChecks": {
+  "242423 (USDT) = sibling 0 of 242422's proof": true,
+  "242425 (DAI) = sibling 0 of 242424's proof": true
+ },
+ "proofOverlap": {
+  "nodes": 59,
+  "consistent": true
+ },
+ "address0x0f4a": {
+  "amount": "3230862500000000",
+  "reachesEthereumRoot": true
+ },
+ "readMs": 6607,
+ "ledger": {
+  "zkevm-rpc.com": {
+   "requests": 2,
+   "calls": 22,
+   "retries": 0,
+   "bytes": 4098,
+   "ms": 5797.5154170000005
+  },
+  "ethereum-rpc.publicnode.com": {
+   "requests": 1,
+   "calls": 1,
+   "retries": 0,
+   "bytes": 808,
+   "ms": 461.9433339999996
+  }
+ }
+}

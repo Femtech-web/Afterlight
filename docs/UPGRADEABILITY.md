@@ -55,3 +55,33 @@ detectable and, with the Lifeboat, the original package remains retrievable.
 | Normal | the `.tape` name or gateway link |
 | Lifeboat | one address (the seal, or the processor plus circuit number 1) and any X Layer RPC |
 | Capsule | the saved capsule file and any Ethereum RPC |
+
+## Five different properties, kept apart
+
+| Property | What gives it | What it does not give |
+|---|---|---|
+| **Ownership sealing** | The seal holds circuit #1 and has no write, execute, operator or transfer path | Protection against TapeOut's admin upgrades of SiteRegistry, the factory or the container logic |
+| **Immutable commitment** | The seal's immutables: manifest SHA-256, Lifeboat head and index SHA-256 | Availability: a commitment says what is genuine, not that anyone still serves it |
+| **Tamper detection** | Every reader checks bytes against the pinned hashes (page, emergency page, CLI, reader) | Prevention: a changed store or gateway can still serve altered bytes; readers refuse them |
+| **Direct chunk recovery** | The Lifeboat lists the immutable chunk contracts; `eth_getCode` needs no SiteRegistry, name or gateway | Survival of X Layer itself |
+| **Network-level availability** | X Layer state, at least one honest node, and Ethereum for settlement | Anything if X Layer loses state: then only capsules and copies elsewhere (mirrors) help |
+
+## Versions after sealing
+
+The sealed package stays authentic and recoverable forever; nothing below changes it, and nothing in the seal points
+to a newer version (a mutable pointer would undermine the original guarantee).
+
+- **The data is reusable as is.** Any later application reads it through the sealed seal: the page already loads the
+  manifest and files from X Layer or the Lifeboat and checks them against the seal's pins when the files are not next
+  to it. A saved copy of the page and the emergency page (`recover.html`) both do exactly this
+  ([combined-failure test](results/lifeboat/)).
+- **A new release does not republish the dataset.** A Lifeboat index lists chunk contracts by address, and those
+  never change, so a later release's index can list the sealed data's existing chunks plus new chunks for its own
+  application files (well under 1 MB). Its TapeKit container then needs only the application; the application reads
+  the data through the original seal. Cost: a new processor (0.11 BEM, because this one is capped at one circuit on
+  purpose), a container (0.08 OKB) and under 0.01 OKB of storage, instead of about 0.27 OKB for the data.
+- **An application bug found after sealing** is handled by such a release, announced through the README and a new
+  recovery card; the original card keeps working. Meanwhile four independent clients read the same sealed data: the
+  page, the emergency page, the CLI and the standalone reader, plus personal capsules. A page bug cannot redirect
+  funds: the destination is compiled in, value is 0, and Blast's contract pays only the account or its approved
+  redeemers.

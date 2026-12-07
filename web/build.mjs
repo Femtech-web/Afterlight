@@ -23,7 +23,12 @@ execFileSync(process.execPath, [require.resolve("next/dist/bin/next"), "build", 
 
 const { default: postcss } = await import("postcss");
 const { default: tailwind } = await import("@tailwindcss/postcss");
-const { css } = await postcss([tailwind({ optimize: { minify: true } })]).process(readFileSync("web/app/globals.css", "utf8"), { from: "web/app/globals.css" });
+const tw = async (from) => (await postcss([tailwind({ optimize: { minify: true } })]).process(readFileSync(from, "utf8"), { from })).css;
+const css = await tw("web/app/globals.css");
+const external = (html, name) => {
+  if (/(src|href)="\/_next\//.test(html)) throw new Error(`${name} still references /_next/ files`);
+  if (/<(script|link|img|iframe)[^>]+(src|href)="(https?:)?\/\//i.test(html)) throw new Error(`${name} references an external resource`);
+};
 
 // Scripts move to the end of the body in their original order and run once the page is parsed; preload hints and the
 // legacy-browser polyfill (nomodule) are dropped.
@@ -36,8 +41,20 @@ html = html.replace(/<script([^>]*?) src="(\/_next\/[^"]+)"([^>]*)><\/script>/g,
 });
 html = html.replace(/<link[^>]+href="\/_next\/[^"]*"[^>]*>/g, "");
 html = html.replace("</head>", () => `<style>${css}</style></head>`).replace("</body>", () => `${scripts.join("")}</body>`);
-if (/(src|href)="\/_next\//.test(html)) throw new Error("index.html still references /_next/ files");
-if (/<(script|link|img|iframe)[^>]+(src|href)="(https?:)?\/\//i.test(html)) throw new Error("index.html references an external resource");
+external(html, "index.html");
 mkdirSync(out.replace(/\/[^/]+$/, ""), { recursive: true });
 writeFileSync(out, html);
 console.log(`${out}: ${html.length} bytes (${scripts.length} scripts and ${css.length} bytes of CSS inlined)`);
+
+// recover.html: the emergency page, no framework, same web/lib code.
+const { build } = await import("esbuild");
+const js = (await build({
+  entryPoints: ["web/emergency/recover.ts"], bundle: true, minify: true, format: "iife", target: "es2020", write: false, legalComments: "none",
+  define: { "process.env.AFTERLIGHT_HOME": JSON.stringify(home), "process.env.AFTERLIGHT_SEAL_CODE": JSON.stringify(sealCode) },
+})).outputFiles[0].text;
+const ecss = await tw("web/emergency/recover.css");
+const emergency = readFileSync("web/emergency/recover.html", "utf8").replace("/*CSS*/", () => ecss).replace("/*JS*/", () => js.replace(/<\/script/gi, "<\\/script"));
+external(emergency, "recover.html");
+const eout = join(out.replace(/\/[^/]+$/, ""), "recover.html");
+writeFileSync(eout, emergency);
+console.log(`${eout}: ${emergency.length} bytes (no framework; ${ecss.length} bytes of CSS)`);

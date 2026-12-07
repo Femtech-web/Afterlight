@@ -7,6 +7,7 @@
     "./ingest": "./src/ingest.ts"
   },
   "dependencies": {
-    "@afterlight/core": "0.1.0"
+    "@afterlight/core": "0.1.0",
+    "viem": "2.58.3"
   }
 }

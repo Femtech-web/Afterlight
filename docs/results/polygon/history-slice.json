@@ -1,0 +1,1088 @@
+{
+ "what": "pre-certificate exits rebuilt from the L2 frontier at block A plus BridgeEvent logs, checked against Ethereum",
+ "evidence": "benchmarked",
+ "l2Rpc": "https://zkevm-rpc.com/",
+ "l1ArchiveRpc": "https://eth.drpc.org",
+ "range": {
+  "fromBlock": 33091891,
+  "toBlock": 33391890,
+  "blocks": 300000,
+  "logRequests": 30
+ },
+ "frontierAtA": {
+  "depositCount": 61582,
+  "rootFromFrontier": "0xc0aca42ac8896743113595f9fbbe60b875e56cf746249ab3d4ccbf8b6ab8d1f0"
+ },
+ "events": 676,
+ "depositCounts": [
+  61582,
+  62257
+ ],
+ "rebuiltRoot": "0x1fe95a025ab34d5ced83f739cf99eb47bf830eb8eb316a39c4ae404ecc352345",
+ "ethereumPreCertificateRoot": "0x1fe95a025ab34d5ced83f739cf99eb47bf830eb8eb316a39c4ae404ecc352345",
+ "rootMatches": true,
+ "finalFrontierMatches": true,
+ "anchor": {
+  "l1Block": 25624359,
+  "zkevmLeafIsPreCertificateRoot": true,
+  "rebuiltRollupExitRoot": "0xc44f81df07bb3b3f6f7d155071191f7c8e82bed1b25cee7826e1d3ef5361a711",
+  "matchesOnChain": true,
+  "mainnetExitRoot": "0x0473ec5f92f7ac5aa90b4618fc22c9eb6c22077e21d703a31d64f58f9b745f86",
+  "globalExitRoot": "0xbc1981d0780d68a451f02427c9214f61453b0764b3dcbe10b42663e5e73435cb",
+  "gerKnownToday": true
+ },
+ "slice": {
+  "toEthereum": 664,
+  "claimed": 520,
+  "unclaimed": 144,
+  "unclaimedAssets": 144,
+  "unclaimedMessages": 0
+ },
+ "unclaimedAssetExits": [
+  {
+   "depositCount": 61584,
+   "destination": "0xCfB13A6e985A52E227fc3eCc854Dd83d83Ea8CBA",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1195009085683298"
+  },
+  {
+   "depositCount": 61585,
+   "destination": "0x3749B163D9cf9021595034CC39Ea1B78dF77ceD2",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "871938089748991"
+  },
+  {
+   "depositCount": 61595,
+   "destination": "0x4eC737D7eF9739bF9Bd0d0722f13bd2f09D6A950",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "76746720000000"
+  },
+  {
+   "depositCount": 61619,
+   "destination": "0x41b8dE0B1e75f984C88537d1bD071107cd9A3C63",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "19200000000000000"
+  },
+  {
+   "depositCount": 61622,
+   "destination": "0xF412b1C5c566d760c44cdaf2b31f650dC5235f50",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1498387975448426"
+  },
+  {
+   "depositCount": 61666,
+   "destination": "0x8e4bBc8f070c263702ae404662Ee985783c2Bf51",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "4960053"
+  },
+  {
+   "depositCount": 61687,
+   "destination": "0xf7228E5453B404bc47A73f7b9591428ac837FFd7",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "19406650"
+  },
+  {
+   "depositCount": 61688,
+   "destination": "0xf7228E5453B404bc47A73f7b9591428ac837FFd7",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "27736895306951393"
+  },
+  {
+   "depositCount": 61689,
+   "destination": "0x7d788EA9793907c25cB27AC13455A579acbe7eCB",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "2087284"
+  },
+  {
+   "depositCount": 61690,
+   "destination": "0x7d788EA9793907c25cB27AC13455A579acbe7eCB",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "12210742449889538"
+  },
+  {
+   "depositCount": 61694,
+   "destination": "0xa8C56EE03Fb768986aA1920353148b839ae0af15",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "72673320000000"
+  },
+  {
+   "depositCount": 61696,
+   "destination": "0xF51e815A8d7F93D5b3420279993F53538fdcEbC2",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "70000000000000"
+  },
+  {
+   "depositCount": 61697,
+   "destination": "0x3681b8FD91FccCCd22Fb2197000E4aC12458aB80",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "2673111401610237"
+  },
+  {
+   "depositCount": 61698,
+   "destination": "0x3681b8FD91FccCCd22Fb2197000E4aC12458aB80",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4098886638000000"
+  },
+  {
+   "depositCount": 61703,
+   "destination": "0x1841003Df900fC31111e4f8191Cc6b0283fe83cb",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1323154021942087"
+  },
+  {
+   "depositCount": 61704,
+   "destination": "0x73CFfF8f666456d534Ff9E6Da74065DE54B002a3",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "7520291234856056"
+  },
+  {
+   "depositCount": 61705,
+   "destination": "0xe8Ba00d2b4c1C9ba86f0FBe641e97166ED0b3FeF",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1517970690868879"
+  },
+  {
+   "depositCount": 61707,
+   "destination": "0x1A08Bf8D5D4EE68CA7fd6770000dC77D8a33D464",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "510031020722872"
+  },
+  {
+   "depositCount": 61708,
+   "destination": "0xdb8C7c7366eb2Dd08bAEc5ce02392CF19f53583F",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "16025184643845333"
+  },
+  {
+   "depositCount": 61729,
+   "destination": "0x14aA6176e3308761066F32B5b113B399C26B1783",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4305942853009313"
+  },
+  {
+   "depositCount": 61730,
+   "destination": "0x4F64CE71bDB6Da11C526949031b0916B5c0607B6",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1961100555260285"
+  },
+  {
+   "depositCount": 61732,
+   "destination": "0x9B9b745cB7C165ac346AC49D348957757494c6Bf",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "7406074901457100"
+  },
+  {
+   "depositCount": 61733,
+   "destination": "0x34AaE5273064BB5C720ba6f6067dd4F3e6B7EBC2",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "539825596000002"
+  },
+  {
+   "depositCount": 61735,
+   "destination": "0xE7DE1a28373c6212a6D6eE6cb0f0462DD3f49AD1",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "2600816935305004"
+  },
+  {
+   "depositCount": 61736,
+   "destination": "0xc369a9F5d5e5982902629f29540e9B2A504e76aF",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "5695213331937240"
+  },
+  {
+   "depositCount": 61737,
+   "destination": "0xacc8e04AF98Efb472A71B9B3A1B84b26745854E3",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "6832573842096256"
+  },
+  {
+   "depositCount": 61738,
+   "destination": "0xf2fC37Fd0019b6F0986596f2007f7d668343EF92",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4779096491316775"
+  },
+  {
+   "depositCount": 61739,
+   "destination": "0xcC73F64919528F55dDb2cb5BC4ab051DBF18dE4d",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1589081787369917"
+  },
+  {
+   "depositCount": 61740,
+   "destination": "0x3f4b193EF96Ec3792dFb23c5eA3D79e716Cb0c3D",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "9076891935644328"
+  },
+  {
+   "depositCount": 61741,
+   "destination": "0xDD59E7034299EE17AaD70F72C05e45356a3baC3a",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1598492525161135"
+  },
+  {
+   "depositCount": 61743,
+   "destination": "0x00791A60851e03F1218bdA735ACFDA2b32500B44",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "851013688715069"
+  },
+  {
+   "depositCount": 61744,
+   "destination": "0xb24dBE326a357811f864D40dF1c8F4345614975b",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "5212782094854216"
+  },
+  {
+   "depositCount": 61745,
+   "destination": "0x7a8bd342F02930132712ccF4633203a5d1a40C0D",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "76558000000000"
+  },
+  {
+   "depositCount": 61758,
+   "destination": "0xb1A7F51141104a45e083F85827c7160438b0c6B9",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "426511730000000"
+  },
+  {
+   "depositCount": 61764,
+   "destination": "0xb1B0BbDc8B688498D3a505E1Aa96839f06Dc5096",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "271316138833153"
+  },
+  {
+   "depositCount": 61766,
+   "destination": "0x35729Dd6d81CA082a3dAcDac4ea079f3eD8EBcd8",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "16000000000000000"
+  },
+  {
+   "depositCount": 61768,
+   "destination": "0x3829b339C3aE386025630fB32F515A17eCB879FA",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4204386191653231"
+  },
+  {
+   "depositCount": 61774,
+   "destination": "0x6f59c00b133F3778AdF04157F83dB27376381D4C",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "53330151249998"
+  },
+  {
+   "depositCount": 61779,
+   "destination": "0x66a3719B28f1bfb49797f78B30797c6685d5ee8a",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "5638522190000000"
+  },
+  {
+   "depositCount": 61784,
+   "destination": "0xBE063b75af5a521bF90212f32240D770993E99D2",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1502768052400105"
+  },
+  {
+   "depositCount": 61786,
+   "destination": "0x44b354dB791529F4A90333FC0a1CC8c7C0101215",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "5073276434559185"
+  },
+  {
+   "depositCount": 61787,
+   "destination": "0x4E53603b987acaa5ce9c0374ad8c6176318B7FEF",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "474861134453143"
+  },
+  {
+   "depositCount": 61793,
+   "destination": "0x51FeB4B1Ae94FD09d62394B7b2aCe8B7aB0B8a62",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1700000000000000"
+  },
+  {
+   "depositCount": 61804,
+   "destination": "0x7856d773e6C051e2b9208976f63f5C91A39ADD65",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "3715421356748208"
+  },
+  {
+   "depositCount": 61810,
+   "destination": "0x45A86a830ab2bdB491FF22431fDDFDb28778c2E3",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "684744580823616"
+  },
+  {
+   "depositCount": 61811,
+   "destination": "0x3fD28155ac4519b09a56337a2C2321446b2fC4c5",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "16228268066961284"
+  },
+  {
+   "depositCount": 61819,
+   "destination": "0x39d3389199203634471C19daEA46210F1FfB511D",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "866197343415497"
+  },
+  {
+   "depositCount": 61820,
+   "destination": "0x6ec89B88793161624C48D08b3dEe6A2e5C485646",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "566786465195466"
+  },
+  {
+   "depositCount": 61824,
+   "destination": "0xF0EC3bC9C6bD04F4EBa638fc78156b314582347B",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1180205846199845"
+  },
+  {
+   "depositCount": 61826,
+   "destination": "0x2bf753E6710B5fE608008659d5D9D3300e59aAb8",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "240524212390988"
+  },
+  {
+   "depositCount": 61827,
+   "destination": "0x58A450A81d747355100743770d87a3714a7CEC03",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1388795413109561"
+  },
+  {
+   "depositCount": 61873,
+   "destination": "0x646688E11539C9b5f7AC528f125B5764e4E172f6",
+   "originNetwork": 0,
+   "originToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "amount": "18334021"
+  },
+  {
+   "depositCount": 61874,
+   "destination": "0x646688E11539C9b5f7AC528f125B5764e4E172f6",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "12649439267794989"
+  },
+  {
+   "depositCount": 61875,
+   "destination": "0x199C7f2343CEC88F9519759B445f351ED2eDfb3f",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1500000000000000"
+  },
+  {
+   "depositCount": 61876,
+   "destination": "0x5c2D2faD809D4ae7E7Ed99558F4b5B5ba2A2d4Bf",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4302319467422295"
+  },
+  {
+   "depositCount": 61877,
+   "destination": "0x26453cC88ecaC8dd27fb489376C30Ac383143cBC",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4299149750108127"
+  },
+  {
+   "depositCount": 61878,
+   "destination": "0x20EE88Ab433d543A70E2e4a7A015a8cd1747F8c2",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "34140060923633353"
+  },
+  {
+   "depositCount": 61889,
+   "destination": "0x4655d20458E90719CB42929E8Ef86967ddD1E373",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1626105911252766"
+  },
+  {
+   "depositCount": 61892,
+   "destination": "0x78519eD7C0E9892535839d914A6E148161160762",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "68611959998993"
+  },
+  {
+   "depositCount": 61893,
+   "destination": "0xe361f37976f692167e03811FcC39E41abEA486F5",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "7982375804981"
+  },
+  {
+   "depositCount": 61895,
+   "destination": "0xB659Ca8ad8A9cC2c475214E51469f3812e9E7198",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "2036277"
+  },
+  {
+   "depositCount": 61896,
+   "destination": "0xB659Ca8ad8A9cC2c475214E51469f3812e9E7198",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "11202614063836916"
+  },
+  {
+   "depositCount": 61917,
+   "destination": "0x7a9a1a4bbe0Da993dd7aE984d8C6180a673cBecB",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "287214088580736"
+  },
+  {
+   "depositCount": 61926,
+   "destination": "0xC1165690B8a901120A1dA6355e0288803Ce055d0",
+   "originNetwork": 0,
+   "originToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "amount": "9729885"
+  },
+  {
+   "depositCount": 61927,
+   "destination": "0xD5B6a50EdD558E69830e11bA5b3e396c053b370f",
+   "originNetwork": 0,
+   "originToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "amount": "10408710"
+  },
+  {
+   "depositCount": 61928,
+   "destination": "0xC1165690B8a901120A1dA6355e0288803Ce055d0",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "3709321894096363"
+  },
+  {
+   "depositCount": 61929,
+   "destination": "0xD5B6a50EdD558E69830e11bA5b3e396c053b370f",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4248131260381021"
+  },
+  {
+   "depositCount": 61930,
+   "destination": "0x8D1A7267B8a1115eb9b7ba786f648Fab20D104df",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "2559153654758528"
+  },
+  {
+   "depositCount": 61931,
+   "destination": "0x635762560cf0F5625225EEBd6358A297377F6509",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "29996483666328387"
+  },
+  {
+   "depositCount": 61933,
+   "destination": "0x7a3190DcF1797630DF096BC0C3C2cc1D264e21BB",
+   "originNetwork": 0,
+   "originToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "amount": "223697"
+  },
+  {
+   "depositCount": 61934,
+   "destination": "0x7a3190DcF1797630DF096BC0C3C2cc1D264e21BB",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "6500000000000000"
+  },
+  {
+   "depositCount": 61944,
+   "destination": "0xc92a8Ae80B9676eCB816e2864f33b6e0639B2060",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "76552440000000"
+  },
+  {
+   "depositCount": 61961,
+   "destination": "0xf77506DAc023A7483B8ec308b387aBb161Ac4fa0",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1300000000000000"
+  },
+  {
+   "depositCount": 61967,
+   "destination": "0xb99A2BdAbBA4349c3A3ef69e8323348b1E3C015E",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "5528657575081848"
+  },
+  {
+   "depositCount": 61970,
+   "destination": "0x672A14d52F382675F8Ce6c253A4601A23cD6Ee1b",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "165726577049051"
+  },
+  {
+   "depositCount": 62014,
+   "destination": "0xf4df9E3ce935407d95daDc7A0d732CFa085A0825",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "237898300000000"
+  },
+  {
+   "depositCount": 62061,
+   "destination": "0x43aBdB142de5D8aC0f140e4e34178A78CC15879F",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "222858880059091"
+  },
+  {
+   "depositCount": 62063,
+   "destination": "0x3DEFDAa12778d36892800Ff2F59827997066137d",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "64275757991076"
+  },
+  {
+   "depositCount": 62066,
+   "destination": "0x6da00b16a42b27Ac3e42c7f3540B38fd0Ab83c91",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "76761420000000"
+  },
+  {
+   "depositCount": 62068,
+   "destination": "0xD85f6DE7014E6851ae2cB266E027ccE789A51423",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "219450425000014"
+  },
+  {
+   "depositCount": 62079,
+   "destination": "0x35C8e7145Fc7c119DE7b0f5d37511F288Ed8aD96",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "3308115"
+  },
+  {
+   "depositCount": 62080,
+   "destination": "0x35C8e7145Fc7c119DE7b0f5d37511F288Ed8aD96",
+   "originNetwork": 0,
+   "originToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "amount": "14317174"
+  },
+  {
+   "depositCount": 62099,
+   "destination": "0x069497ae9e364eD10E77a5845870e49c16Fd8B61",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "458262740000004"
+  },
+  {
+   "depositCount": 62100,
+   "destination": "0xB152d20362c87546E8fC26D3519a137B0D2fc337",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "271399628400007"
+  },
+  {
+   "depositCount": 62101,
+   "destination": "0x7d0d06a008cE5f95ef2fA50129b5eA1332A2CdE9",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "193995572356982"
+  },
+  {
+   "depositCount": 62102,
+   "destination": "0x404E3B7241D8126F24f06Fe45870F360CA8D144C",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "777476895384775"
+  },
+  {
+   "depositCount": 62105,
+   "destination": "0x6a2b463c30D9cb15C9083e49dc43874a68E60435",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "76813640000000"
+  },
+  {
+   "depositCount": 62106,
+   "destination": "0xfC2c80c80AE6d93bCf4d075cfeD11508E624D0e3",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "142904019990988"
+  },
+  {
+   "depositCount": 62108,
+   "destination": "0xC045ad0cA29f477EC42e75efc6C8E58904Ee8970",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "112534027316831"
+  },
+  {
+   "depositCount": 62112,
+   "destination": "0x30707A7CD71D92Ae29CAF76C8237Dd4430724Ee4",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "16208220000001"
+  },
+  {
+   "depositCount": 62113,
+   "destination": "0x546efdeb4741C0bB559F8F62d91F343446c3f8Db",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4838394449227471"
+  },
+  {
+   "depositCount": 62114,
+   "destination": "0xAC46c43cC309B65f79ceD5E8A5Cb545398400351",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "32350048000000"
+  },
+  {
+   "depositCount": 62117,
+   "destination": "0x9a99274db733b158fcd77774341B84a5EF03B8eB",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "3696069130304888"
+  },
+  {
+   "depositCount": 62118,
+   "destination": "0x8E5f8335eb166710eEa7c262DbDF4a7209c25c6e",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1333617630634004"
+  },
+  {
+   "depositCount": 62119,
+   "destination": "0x751B0453c5De05b60f84db4Ca2E8d577D73847dF",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "520449426000111"
+  },
+  {
+   "depositCount": 62120,
+   "destination": "0x43Bf9BDBE2FF7F7eF36A9C26BCDF73e81D77d220",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "528965905574962"
+  },
+  {
+   "depositCount": 62121,
+   "destination": "0xf670978d7845956A7E0927507b892b70ABdE6701",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "492226880000015"
+  },
+  {
+   "depositCount": 62122,
+   "destination": "0x27469e43652b210dC750B36ec807C3a35Df57225",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "322384946000004"
+  },
+  {
+   "depositCount": 62123,
+   "destination": "0x7920aE5166A2dFd2b9BBd46ca693838b59a656D8",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "697679926000004"
+  },
+  {
+   "depositCount": 62124,
+   "destination": "0x4655B553847915B600295c665dc4E7Dff5370E7f",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "532029478000004"
+  },
+  {
+   "depositCount": 62125,
+   "destination": "0xcE499F2a44C095440cF15AF56999400f657F37A5",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "10656030000000"
+  },
+  {
+   "depositCount": 62126,
+   "destination": "0xf69519a3E5B789ec313b48929Ef3634144c9ecAf",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "12598970000000"
+  },
+  {
+   "depositCount": 62127,
+   "destination": "0x405Ba354BA32dE7ef8d34591E0c062f82D4fA475",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4972448456000002"
+  },
+  {
+   "depositCount": 62128,
+   "destination": "0x747DB0805A634de8a7449DAAA4AF19CC7bD90620",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4693809934000002"
+  },
+  {
+   "depositCount": 62129,
+   "destination": "0xA392e9be4b734Df7B154d2b4134f9B83a5Fa9A85",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4661285742000002"
+  },
+  {
+   "depositCount": 62130,
+   "destination": "0xae63aFf0310726b5E70BaB6AF08995c2D30851b6",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4526533420000000"
+  },
+  {
+   "depositCount": 62131,
+   "destination": "0x2B28BC4575529d7e321606A7417ad5367160e8b4",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1939249704962526"
+  },
+  {
+   "depositCount": 62148,
+   "destination": "0x2267Fd18538550c9AE63Fa849723DE038CB97A65",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "7542599680018444"
+  },
+  {
+   "depositCount": 62149,
+   "destination": "0xa3e65D66521671b28EcC2Bd15B92854f5B0C6a82",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "76952720000000"
+  },
+  {
+   "depositCount": 62150,
+   "destination": "0x8E29facd52fDB0E4A4adDC08c601127535a364A4",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "816358789703192"
+  },
+  {
+   "depositCount": 62158,
+   "destination": "0xc05ba48cDaA4c9285d96bFf09243F410Ca584A9d",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "31470884000000"
+  },
+  {
+   "depositCount": 62159,
+   "destination": "0x146395aA29161a83e9bB9cf51A3F2c90F5a0eEFc",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "31088560000000"
+  },
+  {
+   "depositCount": 62160,
+   "destination": "0x74e86963ff2B80A87E0384845446604cfa442981",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "29064770000000"
+  },
+  {
+   "depositCount": 62161,
+   "destination": "0x6331351A6ee4e4684BdcE0d622397a806c06d163",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "73371040000000"
+  },
+  {
+   "depositCount": 62162,
+   "destination": "0x1B87b6EF6dE51D272bd30493D0761d9a8De6B3D0",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4470507599990997"
+  },
+  {
+   "depositCount": 62163,
+   "destination": "0x5163d5b6b6E9D7bC78C6905dCA88CC138514c114",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "8912018174972963"
+  },
+  {
+   "depositCount": 62164,
+   "destination": "0xc46cEd275C9bAe9954180706C67245fBc9759457",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "19997257740000000"
+  },
+  {
+   "depositCount": 62165,
+   "destination": "0xE415fF9F3D7b6e57ab474A78a71aAAA70c4Dd22d",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "14115425741822950"
+  },
+  {
+   "depositCount": 62166,
+   "destination": "0x88c2718521a4eBB56771076f67537334c318D60F",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "39397622594289103"
+  },
+  {
+   "depositCount": 62167,
+   "destination": "0x4D55a9fb6AF7Bc8370a104aCE4AC11D34266188A",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "356256622300740"
+  },
+  {
+   "depositCount": 62169,
+   "destination": "0x6309Dac268FF8f19A1a073e24F4126B44Ef5B76C",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4149775102919764"
+  },
+  {
+   "depositCount": 62170,
+   "destination": "0xF06243f4435d0c67c392bE53DEe4319A355cDc0e",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "3271253169718798"
+  },
+  {
+   "depositCount": 62171,
+   "destination": "0x6Fe37202B97c53a72291743561e30d233E909c45",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1487096114577181"
+  },
+  {
+   "depositCount": 62185,
+   "destination": "0xf27849890e36dB49cE93c1Fb54B1fa149D71c33B",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "7450634342808968"
+  },
+  {
+   "depositCount": 62188,
+   "destination": "0xC10898edA672fDFc4Ac0228bB1Da9b2bF54C768f",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "2751049646059898"
+  },
+  {
+   "depositCount": 62196,
+   "destination": "0x7a86C44e1B41c6C37fF783E8f6B2f6c68AB251f4",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "7240619705552858"
+  },
+  {
+   "depositCount": 62204,
+   "destination": "0xD11e3E8815aB3Bc592a032bD1B56b01A89D83A66",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "9193545622000000"
+  },
+  {
+   "depositCount": 62210,
+   "destination": "0x08b35d6cffFF52e3D619140Ad88ED43d9C6e66D8",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "351026643903513"
+  },
+  {
+   "depositCount": 62215,
+   "destination": "0x4e46fC2C0F67a8B8b82b3E8369bD0aAFE96c4249",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "7100000"
+  },
+  {
+   "depositCount": 62219,
+   "destination": "0x503966bc89C40e3E4e726B5F4c671f87f3A52A0c",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "5866958332152893"
+  },
+  {
+   "depositCount": 62223,
+   "destination": "0x0f4dAA365a72c5b134D6E263f21B64De87f2392a",
+   "originNetwork": 0,
+   "originToken": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "amount": "15672304"
+  },
+  {
+   "depositCount": 62229,
+   "destination": "0xe49F5c743E10299d46CF02264EaBEf68A498b7c5",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "6314681809991123"
+  },
+  {
+   "depositCount": 62230,
+   "destination": "0xEB33b04b8731966DA91990C681f880F379050f33",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4268323970000000"
+  },
+  {
+   "depositCount": 62238,
+   "destination": "0x5C1052e87e48bcFBFB4CaB5ac71f5F01Ef9f56fc",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1390000000000000"
+  },
+  {
+   "depositCount": 62242,
+   "destination": "0x81CC011877154B0Ac8079D8a476504686D32C11C",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "9641259738147198"
+  },
+  {
+   "depositCount": 62243,
+   "destination": "0xDE7E77b7F312345477069dcE7c9Db84903583a85",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1474236888762663"
+  },
+  {
+   "depositCount": 62247,
+   "destination": "0x70F264A331a9C3B3248537aCf2470D963be741e3",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "22347403"
+  },
+  {
+   "depositCount": 62248,
+   "destination": "0x70F264A331a9C3B3248537aCf2470D963be741e3",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "7141019407672000"
+  },
+  {
+   "depositCount": 62251,
+   "destination": "0x058328EFD39CB4359D29CcD99FD0Bf3eDbA17B21",
+   "originNetwork": 0,
+   "originToken": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+   "amount": "5000000000000000000"
+  },
+  {
+   "depositCount": 62252,
+   "destination": "0xF35960302a07022aBa880DFFaEC2Fdd64d5BF1c1",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "6166492543750000"
+  },
+  {
+   "depositCount": 62253,
+   "destination": "0xF35960302a07022aBa880DFFaEC2Fdd64d5BF1c1",
+   "originNetwork": 0,
+   "originToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "amount": "23810217"
+  },
+  {
+   "depositCount": 62254,
+   "destination": "0xF35960302a07022aBa880DFFaEC2Fdd64d5BF1c1",
+   "originNetwork": 0,
+   "originToken": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+   "amount": "21534338179280134"
+  },
+  {
+   "depositCount": 62255,
+   "destination": "0xF35960302a07022aBa880DFFaEC2Fdd64d5BF1c1",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "4996308130000000"
+  },
+  {
+   "depositCount": 62256,
+   "destination": "0x01d907F5048bb554DC70bB9B369Be9C7b2aE686E",
+   "originNetwork": 0,
+   "originToken": "0x0000000000000000000000000000000000000000",
+   "amount": "1772429385944575"
+  }
+ ],
+ "simulation": {
+  "depositCount": 61584,
+  "destination": "0xCfB13A6e985A52E227fc3eCc854Dd83d83Ea8CBA",
+  "amount": "1195009085683298",
+  "originToken": "0x0000000000000000000000000000000000000000",
+  "leafReachesPreCertificateRoot": true,
+  "ethCallFromDestination": "ok (0x)"
+ },
+ "timingsMs": {
+  "frontierMs": 7084,
+  "logsMs": 93883,
+  "decodeMs": 44,
+  "treeMs": 5
+ },
+ "ledger": {
+  "zkevm-rpc.com": {
+   "requests": 38,
+   "calls": 63,
+   "retries": 7,
+   "bytes": 757224,
+   "ms": 60106.00487599996
+  },
+  "eth.drpc.org": {
+   "requests": 2,
+   "calls": 2,
+   "retries": 0,
+   "bytes": 28940,
+   "ms": 1048.7754590000113
+  },
+  "ethereum-rpc.publicnode.com": {
+   "requests": 3,
+   "calls": 3,
+   "retries": 0,
+   "bytes": 212789,
+   "ms": 1760.7778739999922
+  }
+ }
+}

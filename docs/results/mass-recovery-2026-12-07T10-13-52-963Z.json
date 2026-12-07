@@ -1,0 +1,139 @@
+{
+ "at": "2026-12-07T10:13:52.964Z",
+ "note": "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.",
+ "base": {
+  "latencyMs": 40,
+  "jitterMs": 40,
+  "capacity": 64,
+  "ratePerSec": 2000,
+  "errorRate": 0,
+  "lieRate": 0,
+  "down": false
+ },
+ "scenarios": {
+  "healthy": {
+   "xlayer": [
+    {},
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "liar": {
+   "xlayer": [
+    {
+     "lieRate": 1
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "down": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {
+     "down": true
+    },
+    {}
+   ]
+  },
+  "congested": {
+   "xlayer": [
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    }
+   ],
+   "eth": [
+    {
+     "ratePerSec": 100
+    },
+    {
+     "ratePerSec": 100
+    }
+   ]
+  },
+  "combined": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {
+     "lieRate": 1
+    },
+    {
+     "ratePerSec": 200,
+     "capacity": 16,
+     "errorRate": 0.05
+    }
+   ],
+   "eth": [
+    {
+     "errorRate": 0.2
+    },
+    {
+     "ratePerSec": 150
+    }
+   ]
+  }
+ },
+ "results": [
+  {
+   "scenario": "combined",
+   "users": 10000,
+   "variant": "mirror",
+   "successRate": 100,
+   "wallSeconds": 399.047,
+   "latencyMs": {
+    "p50": 3210,
+    "p95": 21584,
+    "p99": 162603
+   },
+   "perRecovery": {
+    "computeMs": 190,
+    "bytesIn": 1324889,
+    "rpcRequests": 15
+   },
+   "peakWorkerRssMB": 4283,
+   "providers": {
+    "requests": 113861,
+    "calls": 199699,
+    "rejected429": 32851,
+    "rejected503": 3566,
+    "errors": 5416,
+    "lies": 32346,
+    "bytesOut": 4174141658,
+    "mirrorRequests": 19971,
+    "mirror429": 0,
+    "mirror503": 156,
+    "mirrorLies": 1050,
+    "mirrorBytesOut": 9070043278
+   },
+   "failures": []
+  }
+ ]
+}

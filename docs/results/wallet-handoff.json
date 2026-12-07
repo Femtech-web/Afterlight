@@ -1,0 +1,54 @@
+{
+ "at": "2026-12-07T10:21:36.709Z",
+ "evidence": "observed (mock wallet; nothing signed or sent; Ethereum reads real)",
+ "index.html": {
+  "claimable": true,
+  "handedToWallet": true,
+  "walletRequests": [
+   "eth_requestAccounts",
+   "eth_chainId",
+   "wallet_switchEthereumChain",
+   "eth_chainId",
+   "eth_sendTransaction"
+  ],
+  "switchedToMainnet": true,
+  "transaction": {
+   "from": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+   "to": "0x9d31771458b421c7ea8a06cb8d12663e91617869",
+   "value": "0x0",
+   "chainId": "0x1",
+   "dataBytes": 836
+  },
+  "independentCheck": {
+   "ok": true,
+   "problems": [],
+   "account": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+   "ethWei": "340328136697455319"
+  }
+ },
+ "recover.html": {
+  "claimable": true,
+  "handedToWallet": true,
+  "walletRequests": [
+   "eth_requestAccounts",
+   "eth_chainId",
+   "wallet_switchEthereumChain",
+   "eth_chainId",
+   "eth_sendTransaction"
+  ],
+  "switchedToMainnet": true,
+  "transaction": {
+   "from": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+   "to": "0x9d31771458b421c7ea8a06cb8d12663e91617869",
+   "value": "0x0",
+   "chainId": "0x1",
+   "dataBytes": 836
+  },
+  "independentCheck": {
+   "ok": true,
+   "problems": [],
+   "account": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+   "ethWei": "340328136697455319"
+  }
+ }
+}

@@ -12,7 +12,8 @@ tiny-keccak = { version = "2.0.2", features = ["keccak"] }
 dlmalloc = { version = "0.2", features = ["global"] }
 
 [profile.release]
-opt-level = 3
+opt-level = "z"
 lto = true
 codegen-units = 1
 panic = "abort"
+strip = true

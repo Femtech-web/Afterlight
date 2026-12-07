@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-07T10:22:02.870Z",
+ "link": {
+  "kbps": 400,
+  "perRequestMs": 400
+ },
+ "evidence": "observed (local throttled server, real Ethereum reads)",
+ "index.html": {
+  "pageBytes": 602253,
+  "firstVisit": {
+   "secondsUntilUsable": 14.778,
+   "secondsUntilEthereumAnswer": 55.566,
+   "bytesServed": 2107687
+  },
+  "secondVisitSameProfile": {
+   "secondsUntilUsable": 13.867,
+   "secondsUntilEthereumAnswer": 15.221,
+   "bytesServed": 622831
+  },
+  "downloadsCutPartway": {
+   "secondsUntilUsable": 15.144,
+   "secondsUntilEthereumAnswer": 29.376,
+   "bytesServed": 1077831
+  }
+ },
+ "recover.html": {
+  "pageBytes": 123248,
+  "firstVisit": {
+   "secondsUntilUsable": 4.935,
+   "secondsUntilEthereumAnswer": 39.2,
+   "bytesServed": 1628682
+  },
+  "secondVisitSameProfile": {
+   "secondsUntilUsable": 4.403,
+   "secondsUntilEthereumAnswer": 7.148,
+   "bytesServed": 143826
+  },
+  "downloadsCutPartway": {
+   "secondsUntilUsable": 4.905,
+   "secondsUntilEthereumAnswer": 22.673,
+   "bytesServed": 598826
+  }
+ }
+}

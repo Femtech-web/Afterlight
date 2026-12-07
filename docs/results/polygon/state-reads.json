@@ -1,0 +1,31 @@
+{
+ "what": "per-address route: balance reads at the final block and wrapped-token Transfer logs",
+ "evidence": "benchmarked",
+ "l2Rpc": "https://zkevm-rpc.com/",
+ "bridge": "0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+ "balanceBatch": {
+  "addresses": 100,
+  "nonZero": 99,
+  "ms": 11711,
+  "msPerAddress": 117.1
+ },
+ "transferWindow": {
+  "tokens": 5,
+  "blocks": [
+   33381891,
+   33391890
+  ],
+  "logs": 219,
+  "distinctParties": 62,
+  "ms": 3903
+ },
+ "ledger": {
+  "zkevm-rpc.com": {
+   "requests": 4,
+   "calls": 101,
+   "retries": 2,
+   "bytes": 150031,
+   "ms": 8007.666041999999
+  }
+ }
+}

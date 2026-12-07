@@ -1,0 +1,80 @@
+{
+ "label": "mainnet-final-release",
+ "url": "https://1-2-494.tapekit.org/",
+ "address": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+ "session": "walkaway-mainnet-final-release-1796640872289",
+ "startedAt": "2026-12-07T10:54:32.295Z",
+ "blocked": [
+  "blast.io",
+  "www.blast.io",
+  "rpc.blast.io",
+  "api.blast.io",
+  "github.com",
+  "raw.githubusercontent.com",
+  "objects.githubusercontent.com",
+  "vercel.app",
+  "zkevm-claims.polygon.technology",
+  "polygon.technology",
+  "www.polygon.technology",
+  "docs.polygon.technology",
+  "localhost",
+  "127.0.0.1",
+  "afterlight.app",
+  "github.io",
+  "netlify.app",
+  "pages.dev"
+ ],
+ "blockProbes": {
+  "blast.io": "blocked",
+  "www.blast.io": "blocked",
+  "rpc.blast.io": "blocked",
+  "api.blast.io": "blocked",
+  "github.com": "blocked",
+  "raw.githubusercontent.com": "blocked",
+  "objects.githubusercontent.com": "blocked",
+  "zkevm-claims.polygon.technology": "blocked",
+  "polygon.technology": "blocked",
+  "www.polygon.technology": "blocked",
+  "docs.polygon.technology": "blocked"
+ },
+ "controlProbe": {
+  "example.org": "reachable"
+ },
+ "recovered": true,
+ "secondsToRecovery": 27.082,
+ "claimText": "Blast balances (ETH, WETH, USDB)\ntree 0 · 35,853 accounts\nEntitlement\n0.340328 ETH\n0 DAI\nStatus\nUnclaimed\nRemaining: 0.340328 ETH + 0 DAI\n\nCan be claimed by this account or by 0x0a65…f784, 0xaadc…a264, 0xf319…cead (approved in Blast's data; Blast may also have approved others on chain before giving up control). ETH and DAI go to whichever of them sends the claim.\n\n✓\nData matches the package manifest (SHA-256)\n✓\nProof rebuilt on this device from the archive\n0xfd54…aa7c\n✓\nRoot accepted by Blast's contract on Ethereum\nroots(0xfd54…aa7c) = true\n✓\nEthereum would pay 0.340328 ETH + 0 DAI\neth_call from 0x007f…6848, nothing sent\nClaim with my wallet\nShow unsigned transaction\nSave recovery capsule\nTry a forged claim",
+ "pageFromNetwork": false,
+ "preparedTransaction": {
+  "to": "0x9d31771458b421c7ea8a06cb8d12663e91617869",
+  "value": "0",
+  "function": "claim",
+  "toIsBlastExit": true,
+  "senderRule": "address is the account or a listed redeemer",
+  "independentSimulation": "ok (rpc.mevblocker.io)"
+ },
+ "forgedClaims": [
+  "✓ Amount raised by 1 wei rejected: InvalidProof",
+  "✓ One bit of the proof flipped rejected: InvalidProof",
+  "✓ Proof aimed at another tree's root rejected: InvalidProof",
+  "✓ A root Blast never accepted rejected: InvalidRoot",
+  "✓ Sent by a wallet that is not approved rejected: InvalidRedeemer"
+ ],
+ "allForgedRejected": true,
+ "trust": "Package manifest SHA-256 0x9fa2…bcf0 · files served from X Layer by TapeKit\nNot sealed yet: the circuit is held by 0x9702…a877, not a seal, so its files can still change. Every proof is still checked against Ethereum.",
+ "pageNetworkPanel": "What this page depends on\n\nHosts contacted so far, read from your browser's own network log: blast.io: never contacted\n\nethereum-rpc.publicnode.com 14 requests\n1rpc.io 6 requests\n1-2-494.tapekit.org 5 requests\neth.drpc.org 5 requests\nxlayerrpc.okx.com 2 requests\nrpc.xlayer.tech 2 requests\nxlayer.drpc.org 2 requests\n\nX Layer nodes (or a TapeKit gateway) supply the package. An Ethereum node answers claim status and simulations. Nothing else.",
+ "hostsContacted": {
+  "1-2-494.tapekit.org": 24,
+  "static.cloudflareinsights.com": 2,
+  "ethereum-rpc.publicnode.com": 40,
+  "eth.drpc.org": 14,
+  "xlayerrpc.okx.com": 6,
+  "rpc.xlayer.tech": 4,
+  "xlayer.drpc.org": 4,
+  "1rpc.io": 14
+ },
+ "blockedHostsInLog": [],
+ "localFilesInLog": [],
+ "pass": true,
+ "finishedAt": "2026-12-07T10:55:35.225Z",
+ "agentBrowser": "agent-browser 0.27.0"
+}

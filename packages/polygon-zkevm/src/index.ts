@@ -3,6 +3,9 @@
 import { decodeFunctionResult, encodeFunctionData, parseAbi, type Hex } from "viem";
 import { bytesToHex, concat, hexToBytes, keccak256, uint256 } from "@afterlight/core";
 
+export * from "./tree.ts";
+export * from "./certificate.ts";
+
 export const ZKEVM = {
   bridge: "0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
   rollupManager: "0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
@@ -39,6 +42,9 @@ export interface PreservedClaim {
   localExitRoot: Hex;
   preservedAt: string;
   source: string;
+  // The exit-root pair and rollup proof the claim was first anchored to. Ethereum keeps every global exit root, so
+  // this stays valid after a later certificate changes zkEVM's local exit root.
+  anchor?: { mainnetExitRoot: Hex; rollupExitRoot: Hex; rollupProof: Hex[] };
 }
 
 export type EthCall = (to: string, data: Hex, from?: string) => Promise<Hex>;
@@ -109,15 +115,22 @@ export async function preserve(address: Hex, call: EthCall, fetchImpl: typeof fe
         destinationNetwork: c.destination_network, destinationAddress: c.destination_address, amount: String(c.amount), metadata: c.metadata || "0x",
         depositCount: c.deposit_count, localProof: c.smt_proof_local_exit_root, localExitRoot: ler,
         preservedAt: new Date().toISOString(), source: `${ZKEVM.claimerApi}/claim-params`,
+        anchor: { mainnetExitRoot: c.mainnet_exit_root, rollupExitRoot: c.rollup_exit_root, rollupProof: c.smt_proof_rollup_exit_root },
       };
       if (bytesToHex(smtRoot(leafValue(p), p.localProof, p.depositCount)) !== ler) throw new Error(`exit ${p.depositCount}: proof does not reach Ethereum's local exit root`);
+      if (!anchorReaches(p)) throw new Error(`exit ${p.depositCount}: rollup proof does not reach the returned rollup exit root`);
       out.push(p);
     }
   }
   return out;
 }
 
+const anchorReaches = (p: PreservedClaim): boolean =>
+  !!p.anchor && p.anchor.rollupProof.length === 32 &&
+  bytesToHex(smtRoot(hexToBytes(p.localExitRoot), p.anchor.rollupProof, ZKEVM.rollupId - 1)) === p.anchor.rollupExitRoot.toLowerCase();
+
 export interface BuiltClaim {
+  anchoredTo: "current" | "preserved";
   claimed: boolean;
   localExitRootOnEthereum: Hex;
   rollupExitRoot: Hex;
@@ -127,25 +140,37 @@ export interface BuiltClaim {
   to: Hex;
 }
 
-// Everything except the preserved leaf comes from Ethereum: the rollup exit tree, the exit roots and the GER check.
+// Everything except the preserved leaf comes from Ethereum while zkEVM's local exit root there is still the capsule's.
+// If a later certificate has moved it, the preserved anchor is used: the leaf must reach the capsule's root, that root
+// must sit at zkEVM's slot of the anchored rollup exit root, and Ethereum must still know the anchored exit-root pair.
 export async function buildClaim(p: PreservedClaim, call: EthCall): Promise<BuiltClaim> {
   const ler = await zkevmLocalExitRoot(call);
-  if (bytesToHex(smtRoot(leafValue(p), p.localProof, p.depositCount)) !== ler) throw new Error("preserved exit does not reach Ethereum's current local exit root for zkEVM");
-  const count = await read<number>(call, ZKEVM.rollupManager, "rollupCount");
-  const leaves: Uint8Array[] = [];
-  for (let id = 1; id <= count; id++) leaves.push(hexToBytes(((await read<readonly unknown[]>(call, ZKEVM.rollupManager, "rollupIDToRollupDataV2Deserialized", [id]))[4]) as Hex));
-  const { root, proof } = rollupTreeProof(leaves, ZKEVM.rollupId - 1);
-  const rer = bytesToHex(root);
-  const onchainRer = (await read<Hex>(call, ZKEVM.globalExitRootManager, "lastRollupExitRoot")).toLowerCase();
-  if (rer !== onchainRer) throw new Error(`rebuilt rollup exit root ${rer} differs from Ethereum's ${onchainRer}`);
-  const mer = (await read<Hex>(call, ZKEVM.globalExitRootManager, "lastMainnetExitRoot")).toLowerCase() as Hex;
+  const local = bytesToHex(smtRoot(leafValue(p), p.localProof, p.depositCount));
+  let mer: Hex, rer: Hex, rollupProof: Hex[], anchoredTo: BuiltClaim["anchoredTo"];
+  if (local === ler) {
+    const count = await read<number>(call, ZKEVM.rollupManager, "rollupCount");
+    const leaves: Uint8Array[] = [];
+    for (let id = 1; id <= count; id++) leaves.push(hexToBytes(((await read<readonly unknown[]>(call, ZKEVM.rollupManager, "rollupIDToRollupDataV2Deserialized", [id]))[4]) as Hex));
+    const built = rollupTreeProof(leaves, ZKEVM.rollupId - 1);
+    rer = bytesToHex(built.root);
+    const onchainRer = (await read<Hex>(call, ZKEVM.globalExitRootManager, "lastRollupExitRoot")).toLowerCase();
+    if (rer !== onchainRer) throw new Error(`rebuilt rollup exit root ${rer} differs from Ethereum's ${onchainRer}`);
+    mer = (await read<Hex>(call, ZKEVM.globalExitRootManager, "lastMainnetExitRoot")).toLowerCase() as Hex;
+    rollupProof = built.proof;
+    anchoredTo = "current";
+  } else if (local === p.localExitRoot.toLowerCase() && anchorReaches(p)) {
+    ({ mainnetExitRoot: mer, rollupExitRoot: rer, rollupProof } = p.anchor!);
+    anchoredTo = "preserved";
+  } else {
+    throw new Error("preserved exit reaches neither Ethereum's current local exit root for zkEVM nor a preserved anchor");
+  }
   const ger = bytesToHex(keccak256(concat(hexToBytes(mer), hexToBytes(rer))));
   const gerKnown = (await read<bigint>(call, ZKEVM.globalExitRootManager, "globalExitRootMap", [ger])) !== 0n;
   const claimed = await read<boolean>(call, ZKEVM.bridge, "isClaimed", [p.depositCount, ZKEVM.rollupId]);
   const fn = p.leafType === 0 ? "claimAsset" : "claimMessage";
   const data = encodeFunctionData({
     abi: ZKEVM_ABI, functionName: fn,
-    args: [p.localProof as never, proof as never, BigInt(p.depositCount), mer, rer as Hex, p.originNetwork, p.originToken, p.destinationNetwork, p.destinationAddress, BigInt(p.amount), p.metadata],
+    args: [p.localProof as never, rollupProof as never, BigInt(p.depositCount), mer, rer, p.originNetwork, p.originToken, p.destinationNetwork, p.destinationAddress, BigInt(p.amount), p.metadata],
   });
-  return { claimed, localExitRootOnEthereum: ler, rollupExitRoot: rer as Hex, mainnetExitRoot: mer, gerKnown, data, to: ZKEVM.bridge };
+  return { anchoredTo, claimed, localExitRootOnEthereum: ler, rollupExitRoot: rer, mainnetExitRoot: mer, gerKnown, data, to: ZKEVM.bridge };
 }

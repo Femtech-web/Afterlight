@@ -16,11 +16,11 @@ export interface SealPins {
   lifeboatSha256: `0x${string}`;
 }
 
-export async function readSeal(rpcs: string[], seal: string): Promise<SealPins | null> {
-  const code = hexToBytes(await rpcCall(rpcs, "eth_getCode", [seal, "latest"]));
+export async function readSeal(rpcs: string[], seal: string, tries = 1): Promise<SealPins | null> {
+  const code = hexToBytes(await rpcCall(rpcs, "eth_getCode", [seal, "latest"], tries));
   for (const [start, len] of sealCode.refs as [number, number][]) code.fill(0, start, start + len);
   if (bytesToHex(keccak256(code)) !== sealCode.hash) return null;
-  const call = (data: string) => rpcCall(rpcs, "eth_call", [{ to: seal, data }, "latest"]) as Promise<string>;
+  const call = (data: string) => rpcCall(rpcs, "eth_call", [{ to: seal, data }, "latest"], tries) as Promise<string>;
   const [container, processor, circuit, manifest, lifeboat, lifeboatSha] = await Promise.all(
     ["0x90e534a7", "0xce1b1d43", "0x030c9d5c", "0xd408b96c", "0xc3cd0005", "0x8770abb5"].map(call));
   const addr = (w: string) => `0x${w.slice(26)}` as `0x${string}`;
@@ -31,8 +31,27 @@ export async function readSeal(rpcs: string[], seal: string): Promise<SealPins |
 }
 
 // The circuit's holder, read from the processor (its logic is behind a beacon whose owner renounced it).
-export async function holderOf(rpcs: string[], processor: string, circuitId: bigint): Promise<`0x${string}`> {
-  return `0x${(await rpcCall(rpcs, "eth_call", [{ to: processor, data: `0x6352211e${word(circuitId)}` }, "latest"])).slice(26)}`;
+export async function holderOf(rpcs: string[], processor: string, circuitId: bigint, tries = 1): Promise<`0x${string}`> {
+  return `0x${(await rpcCall(rpcs, "eth_call", [{ to: processor, data: `0x6352211e${word(circuitId)}` }, "latest"], tries)).slice(26)}`;
+}
+
+// Each node is asked on its own: a lying node can add a wrong candidate but cannot hide the genuine seal. A candidate
+// is used only if its Lifeboat and manifest then pass every check.
+export async function sealCandidates(rpcs: string[], seal: string | undefined, processor: string | undefined, circuitId: bigint): Promise<{ pins: SealPins[]; reasons: string[] }> {
+  const pins: SealPins[] = [], reasons: string[] = [];
+  await Promise.all(rpcs.map(async (u) => {
+    try {
+      const s = seal?.toLowerCase() ?? (await holderOf([u], processor!, circuitId, 4));
+      const p = await readSeal([u], s, 4);
+      if (!p) return void reasons.push(`${u}: ${s} is not an AfterlightSeal (runtime code differs)`);
+      if (processor && p.processor !== processor.toLowerCase()) return void reasons.push(`${u}: ${s} does not belong to this processor`);
+      if ((await holderOf([u], p.processor, p.circuitId, 4)) !== p.seal) return void reasons.push(`${u}: ${s} has AfterlightSeal's code but does not hold circuit #${p.circuitId}`);
+      if (!pins.some((x) => x.seal === p.seal && x.lifeboat === p.lifeboat && x.lifeboatSha256 === p.lifeboatSha256 && x.manifestSha256 === p.manifestSha256)) pins.push(p);
+    } catch (e) {
+      reasons.push(`${u}: ${(e as Error).message}`);
+    }
+  }));
+  return { pins, reasons };
 }
 
 export async function checkSeal(home: { container: string; processor: string; circuitId: string }, manifestSha256: string, rpcs: string[]) {

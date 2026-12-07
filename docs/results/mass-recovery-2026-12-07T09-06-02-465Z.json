@@ -1,0 +1,172 @@
+{
+ "at": "2026-12-07T09:06:02.465Z",
+ "note": "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.",
+ "base": {
+  "latencyMs": 40,
+  "jitterMs": 40,
+  "capacity": 64,
+  "ratePerSec": 2000,
+  "errorRate": 0,
+  "lieRate": 0,
+  "down": false
+ },
+ "scenarios": {
+  "healthy": {
+   "xlayer": [
+    {},
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "liar": {
+   "xlayer": [
+    {
+     "lieRate": 1
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "down": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {
+     "down": true
+    },
+    {}
+   ]
+  },
+  "congested": {
+   "xlayer": [
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    }
+   ],
+   "eth": [
+    {
+     "ratePerSec": 100
+    },
+    {
+     "ratePerSec": 100
+    }
+   ]
+  },
+  "combined": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {
+     "lieRate": 1
+    },
+    {
+     "ratePerSec": 200,
+     "capacity": 16,
+     "errorRate": 0.05
+    }
+   ],
+   "eth": [
+    {
+     "errorRate": 0.2
+    },
+    {
+     "ratePerSec": 150
+    }
+   ]
+  }
+ },
+ "results": [
+  {
+   "scenario": "combined",
+   "users": 100,
+   "variant": "improved",
+   "successRate": 100,
+   "wallSeconds": 32.706,
+   "latencyMs": {
+    "p50": 26135,
+    "p95": 31006,
+    "p99": 32170
+   },
+   "perRecovery": {
+    "computeMs": 99,
+    "bytesIn": 5902749,
+    "rpcRequests": 92
+   },
+   "peakWorkerRssMB": 2981,
+   "providers": {
+    "requests": 7206,
+    "calls": 25359,
+    "rejected429": 2367,
+    "rejected503": 54,
+    "errors": 191,
+    "lies": 7173,
+    "bytesOut": 589776240,
+    "mirrorRequests": 0,
+    "mirror429": 0,
+    "mirror503": 0,
+    "mirrorLies": 0,
+    "mirrorBytesOut": 0
+   },
+   "failures": []
+  },
+  {
+   "scenario": "combined",
+   "users": 100,
+   "variant": "mirror",
+   "successRate": 100,
+   "wallSeconds": 20.552,
+   "latencyMs": {
+    "p50": 3567,
+    "p95": 6355,
+    "p99": 19916
+   },
+   "perRecovery": {
+    "computeMs": 213,
+    "bytesIn": 1236778,
+    "rpcRequests": 11
+   },
+   "peakWorkerRssMB": 2683,
+   "providers": {
+    "requests": 685,
+    "calls": 1376,
+    "rejected429": 0,
+    "rejected503": 4,
+    "errors": 38,
+    "lies": 362,
+    "bytesOut": 33197812,
+    "mirrorRequests": 200,
+    "mirror429": 0,
+    "mirror503": 36,
+    "mirrorLies": 11,
+    "mirrorBytesOut": 90431335
+   },
+   "failures": []
+  }
+ ]
+}

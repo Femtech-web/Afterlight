@@ -76,39 +76,67 @@ refuses JSON-RPC batches of more than three requests, so the reader splits a ref
 
 ## Mass recovery (`scripts/bench/mass-recovery.ts`, Node 22)
 
-Each simulated user runs the real recovery code in a worker thread: open the Lifeboat index, recover the manifest and
-their own ~0.9 MB tree through `eth_getCode`, rebuild the root, then ask Ethereum whether the root is accepted, whether
-the account has claimed, and simulate a call. 32 users per worker. The X Layer and Ethereum providers are **local mock
-servers serving the real package** with configured rate limits, capacity, errors, outages and lies.
-"Legacy" is the original round-robin reader; "improved" is the adaptive pool with integrity retries (D20).
+Each simulated user runs the real recovery code in a worker thread (8 workers × 32 users at a time): open the Lifeboat
+index, recover the manifest and their own ~0.9 MB tree, rebuild the root, then ask Ethereum whether the root is
+accepted, whether the account has claimed, and simulate a call. Providers are **local mock servers serving the real
+package** with configured rate limits (per call), capacity, errors, outages and lies.
+"Old" is the original round-robin reader; "current" is the adaptive pool with integrity retries; "mirror" is current
+plus one mirror (a copy of the package folder, itself rate-limited and corrupting 5% of its responses), tried first and
+verified by SHA-256, with X Layer as the fallback.
 
-**Evidence class: observed on this machine against simulated providers.** It says how the reader behaves under these
-conditions, not what public providers can carry.
+**Evidence class: observed on this machine against simulated providers.** It shows how the readers behave under these
+conditions, not what public providers can carry. Final runs, identical conditions, 2026-12-07:
 
-| Scenario | Users | Legacy success | Improved success | Improved p50 / p95 / p99 (s) |
+| Scenario | Users | Old | Current | Current + mirror |
 |---|---|---|---|---|
-| healthy | 1 / 100 / 1,000 | 100 / 100 / 98.4% | 100 / 100 / 100% | 0.9 · 16.5 / 16.6 / 16.7 · 10.0 / 12.1 / 15.1 |
-| one X Layer provider lies (every response) | 1 / 100 / 1,000 | 0 / 0 / 0.2% | 100 / 100 / 100% | 1.2 · 7.0 / 7.3 / 7.3 · 7.7 / 12.7 / 19.2 |
-| one X Layer provider down | 1 / 100 / 1,000 | 100 / 100 / 78.6% | 100 / 100 / 100% | 0.9 · 7.0 / 7.1 / 7.2 · 10.0 / 19.2 / 20.7 |
-| congested (rate limits, small capacity) | 1 / 100 / 1,000 | 100 / 37 / 3.3% | 100 / 100 / 99.9% | 1.6 · 9.7 / 11.8 / 12.5 · 23.6 / 29.8 / 32.3 |
-| combined: one down, one lying, the only honest one rate-limited (200 req/s, 16 at once, 5% errors); Ethereum 20% errors + rate limit | 1 / 100 / 1,000 | 0 / 0 / 0% | 100 / 100 / **97.6%** | 2.7 · 22.8 / 27.3 / 29.5 · 104 / 293 / 349 |
+| healthy | 1,000 | 95.7% · p50 41.9 s · p99 54.7 s | 100% · 7.3 / 12.4 s · 11 req, 1.9 MB | 100% · 5.1 / 12.8 s · 6 req, 1.1 MB |
+| healthy | 10,000 | not run | 100% · 7.7 / 17.8 s · 10 req, 1.9 MB | 100% · 6.6 / 18.6 s · 5 req, 1.0 MB |
+| combined: one X Layer node down, one lying, the only honest one at 200 calls/s, 16 at once, 5% errors; Ethereum 20% errors + rate limit | 1,000 | **0%** | **97.1%** · p50 110 s · p99 345 s · 319 req, 8.4 MB · 177,670 HTTP 429 | **100%** · p50 4.8 s · p99 27 s · 9 req, 1.1 MB · 26 HTTP 429 |
+| combined | 10,000 | not run | not run (modeled below) | **100%** · p50 3.2 s · p95 21.6 s · p99 163 s · 15 req, 1.3 MB |
 
-In the combined 1,000-user run, the first version of the improved reader recovered only **47.7%**: every failure was a
-correct refusal of corrupted data, but it gave up after two passes while the one honest provider was overloaded
-(87,034 HTTP 429). The integrity retry now keeps retrying providers that only failed transiently, with growing pauses,
-for up to 5 minutes (`withIntegrity`, two new unit tests). Same conditions afterwards: **97.6%**. The remaining 2.4%
-are refusals after that budget, still with nothing wrong accepted; trying again later succeeds. Overload turns into
-waiting: p99 rose from 118 s to 349 s. Raw: `docs/results/mass-recovery-2026-12-06T22-*.json`,
-`mass-recovery-2026-12-06T23-49-06-210Z.json` (before) and `mass-recovery-2026-12-07T00-04-03-128Z.json` (after).
+Earlier runs at 1, 100 and 1,000 users for the healthy, liar, down and congested cases: old 0–100% depending on the
+failure, current 99.9–100% (`docs/results/mass-recovery-2026-12-06T22-*.json`).
 
-Three capacities are separate:
+**What limits the hardest case, and what changed it.** Under combined failures every user depends on one honest node
+allowing 200 calls/s, and a user needs about 45 calls, so 1,000 users need at least about four minutes of that node,
+whatever the client does. The first version of the current reader gave up after two passes (47.7%); waiting longer
+raised that to 97.6% but only turned overload into delay (p99 349 s), which is **tolerance, not capacity**. (A later
+rule that dropped a node "that never answered" counted HTTP 429 replies as no answer and fell to 86.2%; corrected: any
+HTTP reply counts as reachable, 97.1%.) Capacity came from **independent, verified sources**: with one mirror, 1,000
+users succeed in a median 4.8 s, X Layer sees almost no traffic, and 10,000 users run at 100%; the long p99 at 10,000
+comes from the 5% of mirror responses that were corrupted and sent those users back to the single rate-limited node.
+At 10,000 users without a mirror, the same arithmetic gives **at least ~38 minutes** of that node's time (modeled, not
+run). The remaining failures in every run are refusals of corrupted or unavailable data; none accepted wrong data.
 
-| | Evidence class | Figure |
+| Per user (current reader) | Value |
+|---|---|
+| Computation on the device (WASM core) | 0.11–0.29 s (1.1–1.3 s with the old JavaScript tree) |
+| Download | ~1.9 MB from X Layer as hex JSON-RPC (0.9 MB of data); ~1.0 MB from a mirror |
+| Requests | 10–11 healthy; 5–6 with a mirror |
+| Memory | the benchmark process peaked at 2.6–5.5 GB for 256 simultaneous simulated users, roughly 10–20 MB each |
+
+Evaluated and not done: **address-specific partial retrieval** (fetch only the part of a tree around one address)
+would cut a user's download from ~0.9 MB to tens of KB, but it needs leaves addressable by tree position, a new
+package format, and republishing 60 MB (~0.27 OKB); the mirror path gives more capacity without changing the sealed
+format. **Browser workers**: computation is 0.1–0.2 s, so not needed.
+
+| Capacity | Evidence class | Figure |
 |---|---|---|
-| Discovery and preparation (finding a claim, rebuilding the proof) | observed | runs on the user's device: 0.12–0.27 s of computation per user with the WASM core (0.74 s when 100 simulated users shared this machine's cores; 0.9–1.3 s with the old JavaScript tree); no shared server |
-| Artifact retrieval (X Layer reads) | simulated | above; about 10–16 requests and ~2 MB per user when healthy |
-| Ethereum settlement | modeled | one claim ≈ 99,037 gas (`eth_estimateGas`, proof depth 15); block gas limit 60,000,000 → ≈600 claims per full block. All 14,653 unclaimed accounts worth ≥ $100 would fit in ~25 full blocks, or ~8 hours at 1% of each block; ≈0.000012 ETH each at a 0.12 gwei base fee (block 26,574,582) |
-| Public RPC providers under 1,000+ simultaneous users | **untested** | not load-tested on purpose (no load on public infrastructure); users can add their own nodes |
+| Discovery and preparation (finding a claim, rebuilding the proof) | observed | on the user's device; no shared server |
+| Artifact retrieval (X Layer, mirrors) | simulated | above |
+| Ethereum settlement | modeled | [settlement-model.json](results/settlement-model.json): one claim ≈ 99,037 gas; with ETH at $1,500, today's 0.12 gwei base fee makes 986,085 records worth claiming ($25.6M) and settling all of them would take ~1,096 h at 1% of the block gas target, ~44 h at 25%; at 100 gwei only 72,729 records are worth claiming but they hold $24.6M, ~81 h at 1%. The 16,566 accounts worth ≥ $100 need about 18% of one hour's target. **By count, Ethereum can become the bottleneck under congestion; by value it is unlikely to** |
+| Public RPC providers under thousands of simultaneous users | **untested** | not load-tested on purpose; users can add their own nodes and mirrors |
+
+## Slow links, revisits and cut connections
+
+See [slow-link.json](results/slow-link.json) (observed: a local server throttled to ~50 KB/s with 400 ms per request,
+fresh browser profiles, real Ethereum reads).
+
+## Pages handing a transaction to a wallet
+
+[wallet-handoff.json](results/wallet-handoff.json) (observed with a mock wallet that starts on the wrong chain; nothing
+signed or sent): both pages request the account, switch the wallet to Ethereum mainnet, and hand over exactly one
+transaction to BlastExit, value 0, chain 1, which `checkClaimTx` accepts independently.
 
 ## Verifying
 

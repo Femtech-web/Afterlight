@@ -32,3 +32,4 @@ docs/results/.*.log
 web/.next/
 web/out/
 web/next-env.d.ts
+crates/*/target/

@@ -36,12 +36,14 @@ the zkEVM RPCs and Sequence refused: simulation succeeded; the only host contact
 
 ## Can the dependency on Polygon's API be removed?
 
-Not today, without Polygon publishing one dataset. What each route gives:
+For ordinary withdrawals made before the certificate, yes: a bounded pass over public bridge logs rebuilds them and
+Ethereum checks the result (12-07 section). For certificate exits, not without the set of addresses holding value at
+sunset, which only a chain replay or Polygon's published certificate provides. What each route gives:
 
 | Route | What it yields | Verdict |
 |---|---|---|
 | Ethereum events and calldata | The local exit root `0xf11d…f804`, every rollup's root, the exit-root pairs, and claims already made (each `claimAsset` carries a full proof). The exit certificate's settlement calldata is 1,252 bytes. | Enough to **verify** any exit list, not to **produce** one: the ~940k exits are not on Ethereum. |
-| Proofs inside past claims | Every node on the path of each claimed leaf. | Under 1% of exits have been claimed, so most unclaimed leaves have no neighbour in their low subtrees, and a user would still need their leaf index. Not practical. |
+| Proofs inside past claims | Every node on the path of each claimed leaf. | Pins 98% of 1,024-leaf subtree roots (modeled, 2,084 claims), but a user still needs the addresses around their own leaf. See the 12-07 section. |
 | Replaying zkEVM from Ethereum (cdk-erigon / zkevm-node L1 sync), then re-running Polygon's open-source `exit_certificate` tool | The full L2 state at sunset, then the exit list; a correct result must reproduce `0xf11d…f804` exactly, so it would be self-checking. | Possible in principle. Impractical here: replaying 33.4M L2 blocks takes days and hundreds of GB, the tool needs `debug_accountRange` on an archive node, and its output also depends on configuration flags and Agglayer balance caps that are not all public. |
 | zkEVM RPCs (`zkevm-rpc.com` still answers, with history) | Any address's balance at the final block. | Gives the amount of a native-ETH exit but not its position in the tree or its siblings; enumerating every address would mean crawling, which we have not done. |
 | Public datasets (block explorers, analytics warehouses) | Historical L2 transactions and logs. | Not the sunset state or the certificate; same gap as above. |
@@ -49,6 +51,28 @@ Not today, without Polygon publishing one dataset. What each route gives:
 
 Until then, the practical protection is per user: `afterlight zkevm-preserve <address>` saves a personal recovery
 capsule now, while the API exists, and `zkevm-claim` uses it later with Ethereum alone.
+
+## 2026-12-07: what a full rebuild needs, measured
+
+The exit tree has two parts, and they need different things. Raw results: [results/polygon/](results/polygon/).
+
+| Part | What rebuilds it | Evidence | Result |
+|---|---|---|---|
+| **Exits made before the certificate** (ordinary withdrawals) | The L2 bridge's `BridgeEvent` logs plus the tree's frontier at a starting block; no replay | **Benchmarked** on 300,000 L2 blocks (676 exits, 30 log requests, 94 s of reads, under 0.1 s to decode and build) | Rebuilt root equals Ethereum's pre-certificate root exactly; 144 of the slice's 664 exits to Ethereum are unclaimed; a claim from one of them simulates successfully on Ethereum |
+| Same, whole chain | Same method over 33.4M blocks | **Modeled** from the slice: about 3,340 log requests, ~2.9 h on one public endpoint | Feasible as one bounded pass; **not run**, to avoid bulk reads of Polygon's endpoint without permission |
+| **The exit certificate** (balances at sunset, ~937–954k leaves) | Each EOA's final balances at L2 block 33,391,890, the token metadata, and aggkit's order rule (EOAs by address; ETH, then tokens by wrapped address; then WETH-vault holders) | **Benchmarked** for one address: its leaves match Polygon's claimer listing and reach Ethereum's local exit root `0xf11d…f804`; 59 overlapping proof nodes consistent; 22 calls, 6.6 s | The content and order rule are reproducible from public data |
+| Same, every leaf | The ordered **set of all addresses** with a final balance | Sequencer datastream (the only complete public copy of L2 blocks after 2025-12-03): **benchmarked** 50,000 entries in 67 s, so all 19.3 GB ≈ 70 h on one connection, **plus** executing the blocks (unmeasured). Archive `debug_accountRange`: not public. Enumerating addresses and reading balances: 117 ms per address (benchmarked, 100 addresses), ~30 h for ~940k, i.e. bulk crawling | **This is the boundary.** Full coverage needs that address set; it is obtainable only by replaying the chain from the datastream or by bulk enumeration, neither run here. Any result checks itself: it must reproduce `0xf11d…f804` |
+| A single user, without the address set | Proofs inside claims already made on Ethereum pin subtree roots | **Modeled** over 2,084 observed claims: 98% of 1,024-leaf blocks have a known root | Narrows the need from all leaves to the ~1,024 around the user's position, but finding which addresses those are still needs enumeration of that address range |
+
+**Minimum information for a valid claim.** For one exit: the leaf (type, origin network and token, destination,
+amount, metadata), its 32 siblings to zkEVM's local exit root, that root's 32 siblings in the rollup exit tree, and an
+exit-root pair Ethereum already knows. Afterlight derives the second and third from Ethereum alone
+(`zkevm-claim`). For every exit: the complete ordered leaf list of both parts above.
+
+So: ordinary pre-certificate withdrawals can be fully reconstructed without Polygon, by a bounded log pass whose result
+Ethereum checks. Certificate exits need either the address set (chain replay, ~70 h of download plus execution) or
+Polygon publishing the certificate. Until one of those happens, `zkevm-preserve` while Polygon's API answers remains the
+protection for certificate exits. No interface can extend a contract-enforced deadline or change who is eligible.
 
 ## What an eligible user can do today (and what they cannot)
 

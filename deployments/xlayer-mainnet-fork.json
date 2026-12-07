@@ -1,0 +1,63 @@
+{
+ "processor": "0xeb8fd696dB3659713FDfcd582D676ecFac688fc1",
+ "processorNumber": 494,
+ "transistors": "0xD6EF47230E081c64cAD160c5056F6814112699Bf",
+ "processorTx": "0x2229c53be27435e4d043b031714b400f0a63ff848fb33514cdfb52e8fc2bf468",
+ "bemFees": {
+  "createCpu": "10000000",
+  "nand": "1000000"
+ },
+ "mintTx": "0x72e1cce1489f27457a901290399fd6d7c32221abf00aa1914e738c7ee3bcece1",
+ "circuitId": "1",
+ "tapeoutTx": "0xe7bc39c9441a3d124e0ecab69d59359152ccfd20b47773b29a5cfc8763961768",
+ "openTx": "0x08a41781497508a40ccd3e9ca1f8cf0ee5d24e7af8591bbf47e07af35d948746",
+ "container": "0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42",
+ "name": "1.2.494.tape",
+ "bindTx": "0xf075353e72de8b5e5cfd56e2f92a821af0ab1a4ad9e170acf4e0c390e398fee6",
+ "paidUntil": 2105042745,
+ "publish": {
+  "files": 87,
+  "skipped": 84,
+  "resumed": 0,
+  "txs": 39,
+  "gasUsed": "205565622",
+  "feeWei": "4111312645565622",
+  "seconds": 180.837,
+  "replans": 0,
+  "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170",
+  "at": "2026-12-07T00:11:00.601Z"
+ },
+ "verified": {
+  "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170",
+  "block": 77833603,
+  "operators": [
+   "https://rpc.xlayer.tech",
+   "https://xlayer.drpc.org"
+  ],
+  "files": 87,
+  "holder": "0x9702796836EE10DB9906eEcee673D90C1E76A877",
+  "at": "2026-12-07T00:21:25.560Z"
+ },
+ "lifeboat": {
+  "indexSha256": "0x4625c61276480a5a4b98cb9dfbbd0ecfb1c713dc94a3dba9105fbd3ed1f01ac1",
+  "indexBytes": 57931,
+  "chunks": 2595,
+  "parts": [
+   "0x4d534e0b3376af9b6be5445a28048eb8be4c25d5",
+   "0x640f554c51c869fa9674f879d58bd7e0531783e8",
+   "0x352538619bf55d8f09718321a9159248e19ae791"
+  ],
+  "head": "0xba8276b6df7f8cbf7ce65c81c07cc3f3e1d60b2c",
+  "deployGas": "12751686",
+  "readBackSeconds": 99.402,
+  "verified": {
+   "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170",
+   "block": 77833850,
+   "files": 87,
+   "at": "2026-12-07T00:25:09.551Z"
+  }
+ },
+ "seal": "0xbea4839e8c7e2451dadc7e3af7d13bbc0354bfea",
+ "sealDeployTx": "0x92d3b275fbb8d239aecd0d9f50fd7d998c6a4b8fdb7323cf9822cadb4dfa1397",
+ "sealTransferTx": "0xa8052f4c10fd4ebde67c8f302bd37b07d8591c7ac2a512b8b117647b18b1ddfe"
+}

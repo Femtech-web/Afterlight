@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterlight · emergency recovery</title>
+<meta name="description" content="The minimal Afterlight recovery page: the same checks as the full app, no framework. Recover funds from Blast's L2 with data stored on X Layer and checked against Ethereum.">
+<style>/*CSS*/</style>
+</head>
+<body class="bg-bg font-sans text-ink">
+<main class="mx-auto max-w-[760px] px-4 py-6">
+  <p class="text-sm text-muted">Afterlight · independent, not affiliated with Blast · <a class="underline" href="index.html">full version</a></p>
+  <h1 class="mt-2 text-[28px] font-bold leading-tight">Emergency recovery for Blast L2 funds</h1>
+  <p>Paste the address that held funds on Blast. This page rebuilds your proof on this device from data on X Layer and checks it with Blast's own contract on Ethereum. It never asks for a seed phrase or private key and never holds funds.</p>
+  <ol class="my-3 list-decimal pl-5 text-sm" aria-label="How recovery works">
+    <li><b>Discover:</b> paste your address.</li>
+    <li><b>Verify:</b> your proof is rebuilt here and checked with Blast's contract.</li>
+    <li><b>Preserve:</b> save a 2 KB recovery capsule.</li>
+    <li><b>Prepare:</b> read the exact transaction before signing.</li>
+    <li><b>Recover:</b> send it from your own wallet.</li>
+  </ol>
+  <p id="state" role="status" class="text-muted">Loading the recovery package…</p>
+  <form id="form" class="my-4 flex flex-wrap gap-2" autocomplete="off">
+    <label for="address" class="sr-only">Address (several can be separated by spaces or commas)</label>
+    <input id="address" class="min-w-0 flex-[1_1_300px] rounded-card border border-line bg-panel px-3 py-3 font-mono text-[14px]" spellcheck="false" autocapitalize="off" placeholder="0x… address">
+    <button class="rounded-full border border-accent bg-accent px-5 py-2.5 font-semibold text-accent-ink" type="submit">Check</button>
+  </form>
+  <section id="results" aria-live="polite"></section>
+  <h2 class="mt-8 font-semibold">Is this the genuine package?</h2>
+  <ul id="trust" class="checks my-2 grid list-none gap-1 p-0 text-sm"></ul>
+  <h2 class="mt-8 font-semibold">Use your own nodes</h2>
+  <form id="nodes" class="my-2 flex flex-wrap gap-2" autocomplete="off">
+    <label for="xrpc" class="sr-only">X Layer RPC URLs, comma separated</label>
+    <input id="xrpc" class="min-w-0 flex-[1_1_240px] rounded-card border border-line bg-panel px-3 py-2 font-mono text-[13px]" spellcheck="false" placeholder="X Layer RPC URL(s)">
+    <label for="erpc" class="sr-only">Ethereum RPC URL</label>
+    <input id="erpc" class="min-w-0 flex-[1_1_240px] rounded-card border border-line bg-panel px-3 py-2 font-mono text-[13px]" spellcheck="false" placeholder="Ethereum RPC URL">
+    <label for="mirror" class="sr-only">Mirror URLs (copies of the package folder), comma separated</label>
+    <input id="mirror" class="min-w-0 flex-[1_1_240px] rounded-card border border-line bg-panel px-3 py-2 font-mono text-[13px]" spellcheck="false" placeholder="Mirror URL(s)">
+    <button class="rounded-full border border-line px-4 py-2" type="submit">Save and reload</button>
+  </form>
+  <p class="mt-8 text-sm text-muted">Afterlight is open source (MIT) and not affiliated with Blast, TapeOut or X Layer. Claims pay only the account or the wallets it approved.</p>
+</main>
+<script>/*JS*/</script>
+</body>
+</html>

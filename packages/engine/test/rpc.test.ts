@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bytesToHex, concat, sha256Hex } from "@afterlight/core";
-import { createRpcPool, recoverFile, withIntegrity, type LifeboatEntry } from "@afterlight/engine";
+import { createRpcPool, fromMirrors, recoverFile, withIntegrity, type LifeboatEntry } from "@afterlight/engine";
 
 function rnd(n: number, seed: number): Uint8Array {
   const out = new Uint8Array(n);
@@ -88,10 +88,46 @@ function overloaded(busyFor: number) {
 
 test("an honest provider that stays busy for several passes still delivers (overload costs time, not the recovery)", async () => {
   const o = overloaded(4);
+  await o.rpc.call("eth_chainId", [], { only: "mock://busy" }); // it answered earlier in the session: alive, just busy
   assert.equal(await withIntegrity(o.rpc, o.attempt, o.isIntegrity, 1), "verified bytes");
 });
 
 test("the retry budget still ends: a provider that never recovers leads to a refusal", async () => {
   const o = overloaded(Infinity);
   await assert.rejects(withIntegrity(o.rpc, o.attempt, o.isIntegrity, 1, 50), /lifeboat:/);
+});
+
+test("a provider that never answers is dropped after two passes instead of holding the refusal for the whole budget", async () => {
+  const rpc = createRpcPool(["mock://dead", "mock://liar"], { fetchImpl: (async () => { throw new TypeError("fetch failed"); }) as unknown as typeof fetch });
+  let deadTries = 0;
+  const attempt = async (only?: string) => {
+    if (only === "mock://dead") { deadTries++; throw new Error("all RPC endpoints failed: TypeError: fetch failed"); }
+    throw new Error("lifeboat: SHA-256 does not match");
+  };
+  const t0 = Date.now();
+  await assert.rejects(withIntegrity(rpc, attempt, (e) => /lifeboat:/.test(String(e)), 1, 60_000), /lifeboat:/);
+  assert.equal(deadTries, 2);
+  assert.ok(Date.now() - t0 < 5_000);
+});
+
+test("mirrors: wrong or missing bytes are skipped, matching bytes are used", async () => {
+  const good = new TextEncoder().encode("package file");
+  const fetchImpl = (async (url: string) => {
+    if (url.startsWith("mock://liar/")) return { ok: true, arrayBuffer: async () => new TextEncoder().encode("forged file").buffer } as Response;
+    if (url.startsWith("mock://gone/")) return { ok: false, status: 404 } as Response;
+    return { ok: true, arrayBuffer: async () => good.buffer } as Response;
+  }) as unknown as typeof fetch;
+  assert.deepEqual(await fromMirrors(["mock://liar", "mock://gone", "mock://good/"], "f.bin", sha256Hex(good), fetchImpl), good);
+  assert.equal(await fromMirrors(["mock://liar", "mock://gone"], "f.bin", sha256Hex(good), fetchImpl), null);
+});
+
+test("a provider that has only ever replied 429 is busy, not unreachable: it keeps the full patience", async () => {
+  const rpc = createRpcPool(["mock://liar", "mock://busy"], { fetchImpl: (async () => ({ ok: false, status: 429, json: async () => ({}) })) as unknown as typeof fetch, sleep: async () => {} });
+  await rpc.call("eth_chainId", [], { only: "mock://busy" }).catch(() => {});
+  let busy = 0;
+  const attempt = async (only?: string) => {
+    if (only === "mock://busy") { if (busy++ < 4) throw new Error("all RPC endpoints failed: Error: HTTP 429"); return "verified bytes"; }
+    throw new Error("lifeboat: SHA-256 does not match");
+  };
+  assert.equal(await withIntegrity(rpc, attempt, (e) => /lifeboat:/.test(String(e)), 1), "verified bytes");
 });

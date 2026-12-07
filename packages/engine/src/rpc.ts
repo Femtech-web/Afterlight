@@ -10,7 +10,8 @@ export interface RpcPool {
   /** Bench a provider that returned data which failed verification. */
   penalize(url: string): void;
   readonly urls: string[];
-  stats: Record<string, { ok: number; fail: number }>;
+  /** `replied`: HTTP responses of any status, so a provider that only says "busy" (429) still counts as reachable. */
+  stats: Record<string, { ok: number; fail: number; replied: number }>;
 }
 
 export interface RpcPoolOptions {
@@ -35,7 +36,7 @@ export function createRpcPool(urls: string[], opts: RpcPoolOptions = {}): RpcPoo
   const maxInFlight = opts.maxInFlight ?? 8;
   const now = opts.now ?? (() => Date.now());
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
-  const stats: Record<string, { ok: number; fail: number }> = Object.fromEntries(urls.map((u) => [u, { ok: 0, fail: 0 }]));
+  const stats: Record<string, { ok: number; fail: number; replied: number }> = Object.fromEntries(urls.map((u) => [u, { ok: 0, fail: 0, replied: 0 }]));
   const health: Record<string, Health> = Object.fromEntries(urls.map((u) => [u, { fails: 0, openUntil: 0, latency: 500, maxBatch, inFlight: 0, waiting: [] }]));
   let next = 0;
 
@@ -47,6 +48,7 @@ export function createRpcPool(urls: string[], opts: RpcPoolOptions = {}): RpcPoo
     const t = setTimeout(() => ac.abort(), timeoutMs);
     try {
       const r = await f(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ac.signal });
+      stats[url]!.replied++;
       if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status });
       return await r.json();
     } finally {
@@ -158,9 +160,10 @@ export function createRpcPool(urls: string[], opts: RpcPoolOptions = {}): RpcPoo
 }
 
 // Runs `attempt` across the pool; if the result fails verification (`isIntegrity`), asks each provider on its own,
-// benching any that return wrong data, then keeps retrying providers that only failed transiently (busy, unreachable)
-// with growing pauses for up to `budgetMs`, so an overloaded honest provider costs time rather than the recovery.
-// Fails once no provider is left that might return data that passes.
+// benching any that return wrong data, then keeps retrying providers that only failed transiently with growing pauses
+// for up to `budgetMs`, so an overloaded honest provider costs time rather than the recovery. A provider that never
+// replied at all in this pool (unreachable, as opposed to busy) gets two passes, not the whole budget. Fails once no provider is left that might return data
+// that passes.
 export async function withIntegrity<T>(rpc: RpcPool, attempt: (only?: string) => Promise<T>, isIntegrity: (e: unknown) => boolean, pauseMs = 1_500, budgetMs = 300_000): Promise<T> {
   try {
     return await attempt();
@@ -176,7 +179,7 @@ export async function withIntegrity<T>(rpc: RpcPool, attempt: (only?: string) =>
           return await attempt(url);
         } catch (err) {
           if (isIntegrity(err)) rpc.penalize(url);
-          else transient.push(url);
+          else if (pass < 1 || (rpc.stats[url]?.replied ?? 0) > 0) transient.push(url);
         }
       }
       retry = transient;

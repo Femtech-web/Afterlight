@@ -1,0 +1,238 @@
+{
+ "at": "2026-12-07T09:04:25.771Z",
+ "note": "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.",
+ "base": {
+  "latencyMs": 40,
+  "jitterMs": 40,
+  "capacity": 64,
+  "ratePerSec": 2000,
+  "errorRate": 0,
+  "lieRate": 0,
+  "down": false
+ },
+ "scenarios": {
+  "healthy": {
+   "xlayer": [
+    {},
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "liar": {
+   "xlayer": [
+    {
+     "lieRate": 1
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "down": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {
+     "down": true
+    },
+    {}
+   ]
+  },
+  "congested": {
+   "xlayer": [
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    }
+   ],
+   "eth": [
+    {
+     "ratePerSec": 100
+    },
+    {
+     "ratePerSec": 100
+    }
+   ]
+  },
+  "combined": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {
+     "lieRate": 1
+    },
+    {
+     "ratePerSec": 200,
+     "capacity": 16,
+     "errorRate": 0.05
+    }
+   ],
+   "eth": [
+    {
+     "errorRate": 0.2
+    },
+    {
+     "ratePerSec": 150
+    }
+   ]
+  }
+ },
+ "results": [
+  {
+   "scenario": "combined",
+   "users": 1,
+   "variant": "improved",
+   "successRate": 100,
+   "wallSeconds": 3.787,
+   "latencyMs": {
+    "p50": 3382,
+    "p95": 3382,
+    "p99": 3382
+   },
+   "perRecovery": {
+    "computeMs": 118,
+    "bytesIn": 2152943,
+    "rpcRequests": 18
+   },
+   "peakWorkerRssMB": 2647,
+   "providers": {
+    "requests": 14,
+    "calls": 55,
+    "rejected429": 0,
+    "rejected503": 0,
+    "errors": 0,
+    "lies": 6,
+    "bytesOut": 2150896,
+    "mirrorRequests": 0,
+    "mirror429": 0,
+    "mirror503": 0,
+    "mirrorLies": 0,
+    "mirrorBytesOut": 0
+   },
+   "failures": []
+  },
+  {
+   "scenario": "combined",
+   "users": 1,
+   "variant": "mirror",
+   "successRate": 100,
+   "wallSeconds": 2.799,
+   "latencyMs": {
+    "p50": 2267,
+    "p95": 2267,
+    "p99": 2267
+   },
+   "perRecovery": {
+    "computeMs": 181,
+    "bytesIn": 1202222,
+    "rpcRequests": 14
+   },
+   "peakWorkerRssMB": 2403,
+   "providers": {
+    "requests": 8,
+    "calls": 15,
+    "rejected429": 0,
+    "rejected503": 0,
+    "errors": 0,
+    "lies": 6,
+    "bytesOut": 252586,
+    "mirrorRequests": 2,
+    "mirror429": 0,
+    "mirror503": 0,
+    "mirrorLies": 0,
+    "mirrorBytesOut": 949075
+   },
+   "failures": []
+  },
+  {
+   "scenario": "combined",
+   "users": 100,
+   "variant": "improved",
+   "successRate": 100,
+   "wallSeconds": 30.949,
+   "latencyMs": {
+    "p50": 24821,
+    "p95": 29329,
+    "p99": 30418
+   },
+   "perRecovery": {
+    "computeMs": 102,
+    "bytesIn": 5763995,
+    "rpcRequests": 85
+   },
+   "peakWorkerRssMB": 2556,
+   "providers": {
+    "requests": 6584,
+    "calls": 24918,
+    "rejected429": 2179,
+    "rejected503": 57,
+    "errors": 147,
+    "lies": 7079,
+    "bytesOut": 575911282,
+    "mirrorRequests": 0,
+    "mirror429": 0,
+    "mirror503": 0,
+    "mirrorLies": 0,
+    "mirrorBytesOut": 0
+   },
+   "failures": []
+  },
+  {
+   "scenario": "combined",
+   "users": 100,
+   "variant": "mirror",
+   "successRate": 100,
+   "wallSeconds": 13.158,
+   "latencyMs": {
+    "p50": 4957,
+    "p95": 6427,
+    "p99": 12251
+   },
+   "perRecovery": {
+    "computeMs": 142,
+    "bytesIn": 1241333,
+    "rpcRequests": 15
+   },
+   "peakWorkerRssMB": 2591,
+   "providers": {
+    "requests": 896,
+    "calls": 1718,
+    "rejected429": 0,
+    "rejected503": 59,
+    "errors": 46,
+    "lies": 553,
+    "bytesOut": 32901954,
+    "mirrorRequests": 200,
+    "mirror429": 0,
+    "mirror503": 0,
+    "mirrorLies": 8,
+    "mirrorBytesOut": 91172143
+   },
+   "failures": []
+  }
+ ]
+}

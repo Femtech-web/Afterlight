@@ -1,0 +1,37 @@
+{
+ "note": "Derived facts used by docs/OUTREACH.md. Inputs: blast-claims.json, timelines.json, the Blast package, and the explorer/RPC reads listed per item. Read-only; nothing was sent.",
+ "blastContract2Funding": {
+  "method": "DAI funded = the single DAI transfer into contract 2 (blast-claims.json). ETH funded = balance at block 26,360,000 (timelines.json) plus the ETH entitlements of the 157 accounts that claimed before that block (all contract-2 claims resolve to their accounts). Entitlements = sum of contract 2's 16,004 leaves.",
+  "ethFunded": 963.0283,
+  "ethEntitlements": 579.169,
+  "ethNotPayableToAnyLeaf": 383.8593,
+  "daiFunded": 1755102.6921,
+  "daiEntitlements": 1615798.1333,
+  "daiNotPayableToAnyLeaf": 139304.5588,
+  "caveat": "BlastExit's authority is 0x...dEaD and it has no sweep, so this surplus appears permanently unreachable. It may be an intentional buffer; ask Blast before saying anything public."
+ },
+ "zksyncLiteClaimDrain": {
+  "contract": "0x0a14b696350546110a0d8acdb86226983af9d2a0",
+  "observation": "Of the 11,468.9 ETH in the claim contract on 2026-05-09, 1.6% had left by 2026-09-17 (pull claims only); 81.9% had left by 2026-11-12 and 82.2% by 2026-12-05 (timelines.json).",
+  "mechanism": "In those weeks, claimTo (permissionless; pays the claimant fixed in the leaf) was called in Multicall3 batches by unlabelled EOAs, up to 193 claimants per transaction. Who ran them is not established here.",
+  "exampleTxs": [
+   "0xd7c2e3301a0d2dcd43ac275c6faa0fcc553e19b2d3ef13f187dac1efc9e88d53",
+   "0xd68afe5c160c2a85d4d9285472ad0dda17efb2b533f9d7a5474bdd07b0d05fac",
+   "0x1b9548509a3089e9282579100bc2b4bb0e34adb59115e681f3d649bf6787680b"
+  ],
+  "source": "eth.blockscout.com txlistinternal for three block windows (each capped at 10,000 rows, so counts are lower bounds) and /api/v2/transactions/<hash>; ZKsync said it would sponsor the first 100,000 withdrawals (zksync.io/blog/zksync-lite-sunset)",
+  "relevanceToBlast": "BlastExit pays msg.sender and accepts only the account or its redeemers, so nobody can push Blast funds to their owners. Owners must act."
+ },
+ "exchangeAddresses": {
+  "method": "18 widely known exchange hot-wallet addresses checked locally against the package; claimed() read for each match.",
+  "matches": 6,
+  "unclaimed": 6,
+  "eth": 5.7501,
+  "dai": 332.47,
+  "labelsVerifiedOnEtherscan": {
+   "0x28c6c06298d514db089934071355e5743bf21d60": "Binance 14",
+   "0x0d0707963952f2fba59dd06f2b425ace40b492fe": "Gate Deposit"
+  },
+  "caveat": "Not a census of exchange-controlled addresses; only the exchange holding the key can claim these."
+ }
+}

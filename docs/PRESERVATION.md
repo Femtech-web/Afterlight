@@ -41,3 +41,24 @@ Archive copy. Do not integrate any of them into the app: a copy needs no special
   and verifies its hash (the "still claimable" check suggested by the product research could do this at no extra cost).
 - What a copy never adds: it does not make Blast's contract pay. Recovery still needs Ethereum and Blast's
   `BlastExit`, both of which are outside anyone's archive.
+
+## A copy is also a mirror
+
+Any copy served over HTTP(S) (an Arweave or IPFS gateway, the Internet Archive, a CDN, a laptop) can be given to the
+pages as a mirror (`?mirror=<base URL>`): each file is used only if its SHA-256 matches the pinned manifest, so a
+mirror adds capacity in front of X Layer without being trusted. In the mass-recovery harness, one mirror that also
+corrupted 5% of its responses cut the median recovery time under combined failures from about 26 s to under 4 s at
+100 users ([BENCHMARKS](BENCHMARKS.md)).
+
+## Anchoring the recovery card on Ethereum (after sealing, with approval)
+
+The card is the root of trust, so it should exist somewhere that outlives every host, including X Layer. Plan:
+
+1. After the seal, `card` writes `deployments/xlayer-card.json`. Its canonical JSON (about 1 KB) is the anchor.
+2. One Ethereum transaction from the publisher to itself, value 0, with the card's bytes as calldata: about 21,000 +
+   16 × 1,000 ≈ 37,000 gas, ≈ 0.0000044 ETH at today's 0.12 gwei base fee (the publisher holds 0.000283 ETH on
+   Ethereum). Anyone can later read the card from that transaction with any Ethereum node and compare it with copies
+   elsewhere.
+3. The transaction hash goes into the README and the submission; the Arweave copy (above) carries the same card.
+
+Nothing is sent before the seal and your approval; the transaction is prepared and simulated first.

@@ -1,0 +1,323 @@
+{
+ "ethUsd": 1500,
+ "package": [
+  "blast-balances",
+  "blast-withdrawals"
+ ],
+ "sets": {
+  "contract-1": {
+   "contract": "0x9d31771458b421c7ea8a06cb8d12663e91617869",
+   "records": 2196136,
+   "eth": 9955.4003,
+   "dai": 8205034,
+   "valueUsd": 23138135,
+   "smartWalletAccounts": 96410,
+   "smartWalletUsd": 6687830,
+   "smartWalletsWithOneRedeemer": 96276,
+   "valueQuantilesUsd": {
+    "p50": 0.012,
+    "p75": 0.1724,
+    "p90": 1.6048,
+    "p99": 62.2689,
+    "p999": 975.2935
+   },
+   "claims": {
+    "total": 4495,
+    "direct": 3542,
+    "viaContractResolved": 735,
+    "viaContractUnresolved": 218,
+    "accountsKnownClaimed": 4277
+   },
+   "buckets": [
+    {
+     "range": "$0–$0.01",
+     "records": 1063131,
+     "valueUsd": 1914,
+     "smartWallet": 53155,
+     "claimed": 408,
+     "claimedUsd": 1,
+     "pctRecords": 48.41,
+     "pctValue": 0.01,
+     "pctClaimed": 0.04,
+     "pctValueClaimed": 0.03
+    },
+    {
+     "range": "$0.01–$1",
+     "records": 841595,
+     "valueUsd": 142220,
+     "smartWallet": 20759,
+     "claimed": 1028,
+     "claimedUsd": 429,
+     "pctRecords": 38.32,
+     "pctValue": 0.61,
+     "pctClaimed": 0.12,
+     "pctValueClaimed": 0.3
+    },
+    {
+     "range": "$1–$10",
+     "records": 209590,
+     "valueUsd": 623773,
+     "smartWallet": 16360,
+     "claimed": 1657,
+     "claimedUsd": 5406,
+     "pctRecords": 9.54,
+     "pctValue": 2.7,
+     "pctClaimed": 0.79,
+     "pctValueClaimed": 0.87
+    },
+    {
+     "range": "$10–$100",
+     "records": 66584,
+     "valueUsd": 1900114,
+     "smartWallet": 4367,
+     "claimed": 710,
+     "claimedUsd": 21730,
+     "pctRecords": 3.03,
+     "pctValue": 8.21,
+     "pctClaimed": 1.07,
+     "pctValueClaimed": 1.14
+    },
+    {
+     "range": "$100–$1000",
+     "records": 13076,
+     "valueUsd": 3561636,
+     "smartWallet": 1281,
+     "claimed": 316,
+     "claimedUsd": 101517,
+     "pctRecords": 0.6,
+     "pctValue": 15.39,
+     "pctClaimed": 2.42,
+     "pctValueClaimed": 2.85
+    },
+    {
+     "range": "$1000–$10000",
+     "records": 1955,
+     "valueUsd": 4964274,
+     "smartWallet": 383,
+     "claimed": 125,
+     "claimedUsd": 374007,
+     "pctRecords": 0.09,
+     "pctValue": 21.45,
+     "pctClaimed": 6.39,
+     "pctValueClaimed": 7.53
+    },
+    {
+     "range": "$10000–$100000",
+     "records": 188,
+     "valueUsd": 4913342,
+     "smartWallet": 94,
+     "claimed": 30,
+     "claimedUsd": 874709,
+     "pctRecords": 0.01,
+     "pctValue": 21.23,
+     "pctClaimed": 15.96,
+     "pctValueClaimed": 17.8
+    },
+    {
+     "range": "$100000–∞",
+     "records": 17,
+     "valueUsd": 7030862,
+     "smartWallet": 11,
+     "claimed": 3,
+     "claimedUsd": 668469,
+     "pctRecords": 0,
+     "pctValue": 30.39,
+     "pctClaimed": 17.65,
+     "pctValueClaimed": 9.51
+    }
+   ],
+   "atLeast100Usd": {
+    "accounts": 15236,
+    "knownClaimed": 474,
+    "unclaimedUsd": 18451412,
+    "smartWallets": 1769,
+    "countByEthPrice": {
+     "1400": 14783,
+     "1436": 14963,
+     "1500": 15236,
+     "1600": 15856,
+     "1700": 16280,
+     "2000": 18889
+    }
+   },
+   "redeemerConcentration": {
+    "1": {
+     "redeemers": 31951,
+     "accounts": 31951,
+     "valueUsd": 2070177.1626970444
+    },
+    "6-20": {
+     "redeemers": 123,
+     "accounts": 1146,
+     "valueUsd": 802533.0766629158
+    },
+    "2-5": {
+     "redeemers": 3587,
+     "accounts": 8119,
+     "valueUsd": 2174363.5711481967
+    },
+    "21-100": {
+     "redeemers": 35,
+     "accounts": 1334,
+     "valueUsd": 239734.18051034492
+    },
+    ">100": {
+     "redeemers": 21,
+     "accounts": 54264,
+     "valueUsd": 1815739.4954395536
+    }
+   },
+   "distinctRedeemers": 35717,
+   "mostAccountsForOneRedeemer": 33710,
+   "topShare": {
+    "top10Usd": 6190777,
+    "top100Usd": 10436713,
+    "top1000Usd": 15211078
+   }
+  },
+  "contract-2": {
+   "contract": "0x23ea8c6aceb5673bbd712137ce2aa33db36cb513",
+   "records": 16004,
+   "eth": 579.169,
+   "dai": 1615798,
+   "valueUsd": 2484552,
+   "smartWalletAccounts": 0,
+   "smartWalletUsd": 0,
+   "smartWalletsWithOneRedeemer": 0,
+   "valueQuantilesUsd": {
+    "p50": 5.5559,
+    "p75": 23.655,
+    "p90": 78.003,
+    "p99": 1603.743,
+    "p999": 16184.3737
+   },
+   "claims": {
+    "total": 803,
+    "direct": 630,
+    "viaContractResolved": 173,
+    "viaContractUnresolved": 0,
+    "accountsKnownClaimed": 803
+   },
+   "buckets": [
+    {
+     "range": "$0–$0.01",
+     "records": 497,
+     "valueUsd": 1,
+     "smartWallet": 0,
+     "claimed": 1,
+     "claimedUsd": 0,
+     "pctRecords": 3.11,
+     "pctValue": 0,
+     "pctClaimed": 0.2,
+     "pctValueClaimed": 0.07
+    },
+    {
+     "range": "$0.01–$1",
+     "records": 3415,
+     "valueUsd": 1072,
+     "smartWallet": 0,
+     "claimed": 62,
+     "claimedUsd": 34,
+     "pctRecords": 21.34,
+     "pctValue": 0.04,
+     "pctClaimed": 1.82,
+     "pctValueClaimed": 3.17
+    },
+    {
+     "range": "$1–$10",
+     "records": 5478,
+     "valueUsd": 21177,
+     "smartWallet": 0,
+     "claimed": 419,
+     "claimedUsd": 1574,
+     "pctRecords": 34.23,
+     "pctValue": 0.85,
+     "pctClaimed": 7.65,
+     "pctValueClaimed": 7.43
+    },
+    {
+     "range": "$10–$100",
+     "records": 5284,
+     "valueUsd": 170036,
+     "smartWallet": 0,
+     "claimed": 218,
+     "claimedUsd": 7729,
+     "pctRecords": 33.02,
+     "pctValue": 6.84,
+     "pctClaimed": 4.13,
+     "pctValueClaimed": 4.55
+    },
+    {
+     "range": "$100–$1000",
+     "records": 1088,
+     "valueUsd": 297030,
+     "smartWallet": 0,
+     "claimed": 78,
+     "claimedUsd": 23763,
+     "pctRecords": 6.8,
+     "pctValue": 11.96,
+     "pctClaimed": 7.17,
+     "pctValueClaimed": 8
+    },
+    {
+     "range": "$1000–$10000",
+     "records": 211,
+     "valueUsd": 543865,
+     "smartWallet": 0,
+     "claimed": 17,
+     "claimedUsd": 51154,
+     "pctRecords": 1.32,
+     "pctValue": 21.89,
+     "pctClaimed": 8.06,
+     "pctValueClaimed": 9.41
+    },
+    {
+     "range": "$10000–$100000",
+     "records": 26,
+     "valueUsd": 528357,
+     "smartWallet": 0,
+     "claimed": 6,
+     "claimedUsd": 158219,
+     "pctRecords": 0.16,
+     "pctValue": 21.27,
+     "pctClaimed": 23.08,
+     "pctValueClaimed": 29.95
+    },
+    {
+     "range": "$100000–∞",
+     "records": 5,
+     "valueUsd": 923014,
+     "smartWallet": 0,
+     "claimed": 2,
+     "claimedUsd": 458292,
+     "pctRecords": 0.03,
+     "pctValue": 37.15,
+     "pctClaimed": 40,
+     "pctValueClaimed": 49.65
+    }
+   ],
+   "atLeast100Usd": {
+    "accounts": 1330,
+    "knownClaimed": 103,
+    "unclaimedUsd": 1600839,
+    "smartWallets": 0,
+    "countByEthPrice": {
+     "1400": 1272,
+     "1436": 1299,
+     "1500": 1330,
+     "1600": 1374,
+     "1700": 1429,
+     "2000": 1606
+    }
+   },
+   "redeemerConcentration": {},
+   "distinctRedeemers": 0,
+   "mostAccountsForOneRedeemer": 0,
+   "topShare": {
+    "top10Usd": 1130677,
+    "top100Usd": 1763951,
+    "top1000Usd": 2255679
+   }
+  }
+ }
+}

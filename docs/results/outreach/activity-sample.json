@@ -1,0 +1,75 @@
+{
+ "rpc": "eth-mainnet.public.blastapi.io",
+ "otherChains": {
+  "base": {
+   "rpc": "base-mainnet.public.blastapi.io",
+   "blocks": [
+    53315484,
+    66609961
+   ]
+  },
+  "arbitrum": {
+   "rpc": "arbitrum-one.public.blastapi.io",
+   "blocks": [
+    519884733,
+    530595330
+   ]
+  }
+ },
+ "blocks": {
+  "claimsOpened": 26310306,
+  "snapshot": 26567189
+ },
+ "ethUsd": 1500,
+ "calls": 1260,
+ "tiers": {
+  "100-10k": {
+   "subject": "the account",
+   "sampled": 60,
+   "poolSize": 13009,
+   "errors": 0,
+   "claimedSinceHistory": 0,
+   "contractOnEthereum": 0,
+   "eip7702Delegated": 1,
+   "neverSentEthereumTx": 18,
+   "sentTxBeforeClaimsOpened": 42,
+   "sentTxSinceClaimsOpened": 0,
+   "holdsOver0_001Eth": 31,
+   "sentTxSinceClaimsOpenedOnBaseOrArbitrum": 1,
+   "sentTxSinceClaimsOpenedAnywhereChecked": 1,
+   "everSentTxAnywhereChecked": 45
+  },
+  ">=10k": {
+   "subject": "the account",
+   "sampled": 40,
+   "poolSize": 88,
+   "errors": 0,
+   "claimedSinceHistory": 2,
+   "contractOnEthereum": 2,
+   "eip7702Delegated": 0,
+   "neverSentEthereumTx": 8,
+   "sentTxBeforeClaimsOpened": 30,
+   "sentTxSinceClaimsOpened": 0,
+   "holdsOver0_001Eth": 26,
+   "sentTxSinceClaimsOpenedOnBaseOrArbitrum": 0,
+   "sentTxSinceClaimsOpenedAnywhereChecked": 0,
+   "everSentTxAnywhereChecked": 31
+  },
+  "smart-wallet >=100": {
+   "subject": "first redeemer of the smart wallet",
+   "sampled": 40,
+   "poolSize": 1716,
+   "errors": 0,
+   "claimedSinceHistory": 1,
+   "contractOnEthereum": 7,
+   "eip7702Delegated": 3,
+   "neverSentEthereumTx": 14,
+   "sentTxBeforeClaimsOpened": 25,
+   "sentTxSinceClaimsOpened": 6,
+   "holdsOver0_001Eth": 17,
+   "sentTxSinceClaimsOpenedOnBaseOrArbitrum": 6,
+   "sentTxSinceClaimsOpenedAnywhereChecked": 7,
+   "everSentTxAnywhereChecked": 27
+  }
+ }
+}

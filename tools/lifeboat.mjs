@@ -25,22 +25,29 @@ const HEX32 = /^0x[0-9a-f]{64}$/;
 if (arg("head") ? !HEX32.test(INDEX_SHA) : !HEX32.test(MANIFEST)) fail("needs the hash from your recovery card: --manifest 0x<64 hex> (Afterlight) or --head 0x… --index-sha 0x<64 hex> (any site)");
 
 const hosts = new Map();
+const answered = new Set();
+const transient = (m) => Object.assign(new Error(m), { transient: true });
 async function post(url, body) {
   hosts.set(new URL(url).host, (hosts.get(new URL(url).host) ?? 0) + 1);
-  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(30_000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(30_000) }).catch((e) => { throw transient(String(e.message)); });
+  answered.add(url);
+  if (!r.ok) throw r.status === 429 || r.status >= 500 ? transient(`HTTP ${r.status}`) : new Error(`HTTP ${r.status}`);
   return r.json();
 }
-// Each batch is tried on every RPC in turn; a refused batch is split (some providers cap batch size).
+// Each batch is tried on every RPC in turn; a refused batch is split (some providers cap batch size). An error reply is
+// a failing node, not a lying one (a liar answers with wrong data), so it counts as busy.
 async function batch(reqs, urls = RPCS) {
+  let busy = true;
   for (const url of urls) {
     try {
       const res = await post(url, reqs.map((p, id) => ({ jsonrpc: "2.0", id, ...p })));
       const byId = new Map(res.map((x) => [x.id, x]));
-      return reqs.map((_, id) => { const x = byId.get(id); if (!x || typeof x.result !== "string") throw new Error(x?.error?.message ?? "no result"); return x.result; });
-    } catch {}
+      return reqs.map((_, id) => { const x = byId.get(id); if (!x || typeof x.result !== "string") throw transient(x?.error?.message ?? "no result"); return x.result; });
+    } catch (e) {
+      busy &&= !!e.transient;
+    }
   }
-  if (reqs.length === 1) throw new Error(`no RPC answered ${reqs[0].method}`);
+  if (reqs.length === 1) throw busy ? transient(`no RPC answered ${reqs[0].method} (busy or unreachable)`) : new Error(`no RPC answered ${reqs[0].method}`);
   const h = reqs.length >> 1;
   return [...(await batch(reqs.slice(0, h), urls)), ...(await batch(reqs.slice(h), urls))];
 }
@@ -54,26 +61,35 @@ async function readData(addrs, urls = RPCS) {
   for (let i = 0; i < addrs.length; i += 8) {
     for (const [j, c] of (await batch(addrs.slice(i, i + 8).map((a) => ({ method: "eth_getCode", params: [a, "latest"] })), urls)).entries()) {
       const b = hex(c);
-      if (b.length < 2 || b[0] !== 0) throw new Error(`${addrs[i + j]} is not a STOP-prefixed data contract (missing or unexpected code)`);
+      if (b.length < 2 || b[0] !== 0) throw new Error(`${addrs[i + j]} holds no data (${b.length ? "unexpected code" : "no code: the chunk is missing"})`);
       out.push(b.subarray(1));
     }
   }
   return out;
 }
 // Wrong bytes from one RPC must not stop a recovery another RPC can serve: on any failed check, ask each RPC on its
-// own; fail only if none returns bytes that pass.
+// own, then keep retrying RPCs that were only busy, with growing pauses (an RPC that never answered gets two tries).
+// Fails only if none returns bytes that pass, reporting wrong or missing data before "busy".
 async function checked(read, check) {
-  let first;
-  for (const urls of [RPCS, ...RPCS.map((u) => [u])]) {
-    try {
-      const v = await read(urls);
-      check(v);
-      return v;
-    } catch (e) {
-      first ??= e;
+  let wrong, busy;
+  let tries = [RPCS, ...RPCS.map((u) => [u])];
+  for (let pass = 0; pass < 6 && tries.length; pass++) {
+    if (pass) await new Promise((r) => setTimeout(r, Math.min(1500 * 2 ** (pass - 1), 20_000) * (0.5 + Math.random())));
+    const again = [];
+    for (const urls of tries) {
+      try {
+        const v = await read(urls);
+        check(v);
+        return v;
+      } catch (e) {
+        if (!e.transient) wrong ??= e;
+        else if (urls.length === 1 && (pass < 1 || answered.has(urls[0]))) { busy ??= e; again.push(urls); }
+        else busy ??= e;
+      }
     }
+    tries = again;
   }
-  throw first;
+  throw wrong ?? busy;
 }
 
 const throwErr = (m) => { throw new Error(m); };
@@ -112,7 +128,7 @@ async function locate(urls) {
 }
 
 async function rebuild({ head, indexSha }) {
-  const [h] = await checked((urls) => readData([head], urls), ([x]) => { if (x.length < 5 || x.subarray(0, 4).toString("latin1") !== "ALH1" || x.length !== 5 + 20 * x[4]) throw new Error("malformed Lifeboat head"); });
+  const [h] = await checked((urls) => readData([head], urls), ([x]) => { if (x.length < 5 || x.subarray(0, 4).toString("latin1") !== "ALH1" || x.length !== 5 + 20 * x[4]) throw new Error(`no valid Lifeboat head at ${head} (a node may have named the wrong one)`); });
   const parts = Array.from({ length: h[4] }, (_, i) => `0x${h.subarray(5 + 20 * i, 25 + 20 * i).toString("hex")}`);
   const index = await checked(async (urls) => Buffer.concat(await readData(parts, urls)), (x) => { if (sha(x) !== indexSha) throw new Error(`index SHA-256 ${sha(x)} does not match ${INDEX_SHA ? "your card" : "the seal's pin"} (${indexSha})`); });
   const files = parseIndex(index);

@@ -1,11 +1,11 @@
 import type { Hex } from "viem";
 import { bytesToHex, hexToBytes, keccak256, sha256Hex } from "@afterlight/core";
 import { openLifeboat, recoverFile } from "@afterlight/engine/lifeboat";
-import { createRpcPool } from "@afterlight/engine/rpc";
+import { createRpcPool, type RpcPool } from "@afterlight/engine/rpc";
 import { CAPSULE_FORMAT, checkBlastCapsule, type BlastCapsule } from "@afterlight/blast";
 import { contractHoldings, preferEthRpc } from "./eth.ts";
-import { loadManifest, type Claim, type Loaded, type Source } from "./data.ts";
-import { RPC_TIMEOUT_MS, ethCall, readSiteFile } from "./xlayer.ts";
+import { loadManifest, mirrors, type Claim, type Loaded, type Source } from "./data.ts";
+import { RPC_TIMEOUT_MS, readSiteFile } from "./xlayer.ts";
 
 // Set at build time by web/build.mjs: where the package lives on X Layer, and AfterlightSeal's runtime code hash
 // (immutables masked) so only a genuine seal is recognised.
@@ -32,7 +32,8 @@ export function applyOwnNodes() {
   const params = new URLSearchParams(location.search);
   const ownX = params.get("xrpc") ?? store("afterlight.xrpc");
   const ownE = params.get("erpc") ?? store("afterlight.erpc");
-  if (HOME && ownX && /^https?:\/\//.test(ownX) && !HOME.rpcs.includes(ownX)) HOME.rpcs.unshift(ownX);
+  for (const u of (params.get("mirror") ?? store("afterlight.mirror") ?? "").split(",").map((x) => x.trim())) if (/^https?:\/\//.test(u) && !mirrors.includes(u)) mirrors.push(u);
+  for (const u of (ownX ?? "").split(",").map((x) => x.trim()).reverse()) if (HOME && /^https?:\/\//.test(u) && !HOME.rpcs.includes(u)) HOME.rpcs.unshift(u);
   if (ownE) preferEthRpc(ownE);
 }
 
@@ -56,12 +57,11 @@ async function fallbackRead(path: string, sha: `0x${string}`): Promise<Uint8Arra
     const b = await readSiteFile({ rpcs: [r], container: HOME.container, registry: HOME.registry }, path).catch(() => null);
     if (b && sha256Hex(b) === sha.toLowerCase()) return b;
   }
-  const pins = await sealPins();
-  if (!pins) throw new Error(`${path}: not retrievable from X Layer, and there is no sealed Lifeboat`);
-  const rpc = createRpcPool(HOME.rpcs, { maxBatch: 8 });
-  const e = (await openLifeboat(rpc, pins.lifeboat, pins.lifeboatSha256)).find((x) => x.path === path);
-  if (!e) throw new Error(`${path} is not in the Lifeboat`);
-  return recoverFile(rpc, e);
+  return viaLifeboat(`${path}: not retrievable from X Layer`, async (p, rpc) => {
+    const e = (await openLifeboat(rpc, p.lifeboat, p.lifeboatSha256)).find((x) => x.path === path);
+    if (!e || e.sha256.toLowerCase() !== sha.toLowerCase()) throw new Error(`${path} is not in this Lifeboat`);
+    return recoverFile(rpc, e);
+  });
 }
 
 // Package files next to the page (a TapeKit shell or a local copy) first; then X Layer's site store; then the Lifeboat,
@@ -83,11 +83,10 @@ export async function load(): Promise<Loaded> {
       why = (e as Error).message;
     }
   }
-  const pins = await sealPins();
-  if (!pins) throw new Error(`X Layer's site store could not be used (${why}) and the circuit is not held by a genuine seal, so there is no Lifeboat to fall back on.`);
-  const rpc = createRpcPool(HOME.rpcs, { maxBatch: 8 });
-  const entries = await openLifeboat(rpc, pins.lifeboat, pins.lifeboatSha256);
-  return loadManifest({ kind: "lifeboat", seal: pins.seal, rpc, entries: new Map(entries.map((e) => [e.path, e])), manifestSha256: pins.manifest, why });
+  return viaLifeboat(`X Layer's site store could not be used (${why})`, async (p, rpc) => {
+    const entries = await openLifeboat(rpc, p.lifeboat, p.lifeboatSha256);
+    return loadManifest({ kind: "lifeboat", seal: p.seal, rpc, entries: new Map(entries.map((e) => [e.path, e])), manifestSha256: p.manifest, why });
+  });
 }
 
 export function sourceLabel(s: Source): string {
@@ -96,55 +95,83 @@ export function sourceLabel(s: Source): string {
   return location.hostname.endsWith("tapekit.org") || location.protocol.startsWith("tape") ? "served from X Layer by TapeKit" : `served by ${location.host || "a local file"}`;
 }
 
-// The circuit's holder (the processor's logic is behind a renounced beacon) counts as the seal only if its code is
-// AfterlightSeal's (immutables masked) and it points at this container; its pins are then fixed forever.
+// Each node is asked who holds the circuit (the processor's logic is behind a renounced beacon). The holder becomes a
+// seal candidate only if the same node returns AfterlightSeal's code for it (immutables masked) and pins pointing at
+// this container. A lying node can add a candidate but cannot hide another node's, and a candidate is used only if its
+// Lifeboat and manifest pass every check; candidates are tried as nodes answer, so a slow honest node still counts.
 interface Pins { seal: string; manifest: string; lifeboat: string; lifeboatSha256: `0x${string}` }
+interface Probe { pins: Pins[]; holders: Set<string>; done: boolean; wake: (() => void)[] }
+const SEAL_GETTERS = ["0x90e534a7", "0xce1b1d43", "0x030c9d5c", "0xd408b96c", "0xc3cd0005", "0x8770abb5"];
 
-async function holderOf(): Promise<string> {
-  const word = (n: bigint) => n.toString(16).padStart(64, "0");
-  return `0x${(await ethCall(HOME!.rpcs, HOME!.processor, `0x6352211e${word(BigInt(HOME!.circuitId))}` as Hex)).slice(26)}`;
+async function candidateFrom(node: string): Promise<Pins | { holder: string }> {
+  const h = HOME!, pool = createRpcPool([node], { timeoutMs: RPC_TIMEOUT_MS });
+  const call = (to: string, data: string) => pool.call<string>("eth_call", [{ to, data }, "latest"]);
+  const holder = `0x${(await call(h.processor, `0x6352211e${BigInt(h.circuitId).toString(16).padStart(64, "0")}`)).slice(26)}`;
+  const raw = await pool.call<string>("eth_getCode", [holder, "latest"]);
+  if (typeof raw !== "string" || raw.length <= 2) return { holder };
+  const code = hexToBytes(raw as Hex);
+  for (const [start, len] of SEAL_CODE.refs) code.fill(0, start, start + len);
+  if (bytesToHex(keccak256(code)) !== SEAL_CODE.hash) return { holder };
+  const [container, processor, circuit, manifest, lifeboat, lifeboatSha256] = await Promise.all(SEAL_GETTERS.map((s) => call(holder, s)));
+  const same = `0x${container!.slice(26)}`.toLowerCase() === h.container.toLowerCase() && `0x${processor!.slice(26)}`.toLowerCase() === h.processor.toLowerCase() && BigInt(circuit!) === BigInt(h.circuitId);
+  return same ? { seal: holder, manifest: manifest!.toLowerCase(), lifeboat: `0x${lifeboat!.slice(26)}`, lifeboatSha256: lifeboatSha256!.toLowerCase() as `0x${string}` } : { holder };
 }
 
-let pinsRead: Promise<Pins | null> | null = null;
-function sealPins(): Promise<Pins | null> {
-  return (pinsRead ??= (async () => {
-    if (!HOME) return null;
-    const seal = await holderOf();
-    // The seal's code is asked of every X Layer node; all that answer within 3 s of the first must agree.
-    const codes: string[] = [];
-    await new Promise<void>((done) => {
-      let left = HOME.rpcs.length, grace: ReturnType<typeof setTimeout> | undefined;
-      for (const u of HOME.rpcs) {
-        fetch(u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getCode", params: [seal, "latest"] }), signal: AbortSignal.timeout(RPC_TIMEOUT_MS) })
-          .then((r) => r.json() as Promise<{ result?: unknown }>)
-          .then((j) => { if (typeof j.result === "string") { codes.push(j.result); grace ??= setTimeout(done, 3_000); } }, () => {})
-          .finally(() => { if (--left === 0) done(); });
-      }
+let probe: Probe | null = null;
+function startProbe(): Probe {
+  if (probe) return probe;
+  const p: Probe = (probe = { pins: [], holders: new Set(), done: !HOME?.rpcs.length, wake: [] });
+  let left = HOME?.rpcs.length ?? 0;
+  for (const node of HOME?.rpcs ?? []) {
+    candidateFrom(node).then((r) => {
+      if (!("seal" in r)) p.holders.add(r.holder.toLowerCase());
+      else if (!p.pins.some((x) => x.seal === r.seal && x.manifest === r.manifest && x.lifeboat === r.lifeboat && x.lifeboatSha256 === r.lifeboatSha256)) p.pins.push(r);
+    }, () => {}).finally(() => {
+      if (--left === 0) p.done = true;
+      for (const w of p.wake.splice(0)) w();
     });
-    if (!codes.length || codes.some((c) => c !== codes[0])) return null;
-    const code = hexToBytes(codes[0]!);
-    for (const [start, len] of SEAL_CODE.refs) code.fill(0, start, start + len);
-    if (bytesToHex(keccak256(code)) !== SEAL_CODE.hash) return null;
-    const [container, processor, circuit, manifest, lifeboat, lifeboatSha256] = await Promise.all(
-      ["0x90e534a7", "0xce1b1d43", "0x030c9d5c", "0xd408b96c", "0xc3cd0005", "0x8770abb5"].map((s) => ethCall(HOME.rpcs, seal, s as Hex)));
-    const same = `0x${container!.slice(26)}`.toLowerCase() === HOME.container.toLowerCase() && `0x${processor!.slice(26)}`.toLowerCase() === HOME.processor.toLowerCase() && BigInt(circuit!) === BigInt(HOME.circuitId);
-    return same ? { seal, manifest: manifest!, lifeboat: `0x${lifeboat!.slice(26)}`, lifeboatSha256: lifeboatSha256! } : null;
-  })());
+  }
+  return p;
+}
+
+async function* sealCandidates(): AsyncGenerator<Pins> {
+  const p = startProbe();
+  for (let i = 0; ; ) {
+    if (i < p.pins.length) yield p.pins[i++]!;
+    else if (p.done) return;
+    else await new Promise<void>((r) => p.wake.push(r));
+  }
+}
+
+async function viaLifeboat<T>(why: string, use: (p: Pins, rpc: RpcPool) => Promise<T>): Promise<T> {
+  const rpc = createRpcPool(HOME!.rpcs, { maxBatch: 8 });
+  let last: unknown = null;
+  for await (const p of sealCandidates()) {
+    try {
+      return await use(p, rpc);
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw new Error(last ? `${why}, and no seal's Lifeboat gave data that passes the checks (${(last as Error).message})` : `${why}, and no reachable X Layer node shows the circuit held by a genuine seal, so there is no Lifeboat to fall back on`);
 }
 
 export interface TrustLine { tone: "ok" | "bad" | "warn" | ""; text: string }
 
 export async function trustLines(l: Loaded): Promise<TrustLine[]> {
   const out: TrustLine[] = [{ tone: "", text: `Package manifest SHA-256 ${short(l.manifestSha256)} · files ${sourceLabel(l.source)}` }];
-  try {
-    const p = HOME ? await sealPins() : null;
-    if (p && p.manifest.toLowerCase() === l.manifestSha256) out.push({ tone: "ok", text: `Sealed: seal ${short(p.seal)} pins this exact manifest and a Lifeboat index, so the publisher can no longer change these files. If TapeOut's site store or container logic were ever changed, the original bytes would still be recoverable from their immutable chunk contracts (open with ?source=lifeboat, or \`afterlight verify --seal\`).` });
-    else if (p) out.push({ tone: "bad", text: `The seal pins a different manifest (${short(p.manifest)}). Do not trust these files.` });
-    else if (!HOME) out.push({ tone: "warn", text: "This copy is not published on X Layer yet. Every proof is still checked against Ethereum." });
-    else out.push({ tone: "warn", text: `Not sealed yet: the publisher ${short(await holderOf())} can still change files. Every proof is still checked against Ethereum.` });
-  } catch {
-    out.push({ tone: "warn", text: "Seal status could not be read from X Layer right now." });
+  if (!HOME) return [...out, { tone: "warn", text: "This copy is not published on X Layer yet. Every proof is still checked against Ethereum." }];
+  let other: Pins | null = null;
+  for await (const p of sealCandidates()) {
+    if (p.manifest === l.manifestSha256.toLowerCase()) {
+      return [...out, { tone: "ok", text: `Sealed: seal ${short(p.seal)} pins this exact manifest and a Lifeboat index, so the publisher can no longer change these files. If TapeOut's site store or container logic were ever changed, the original bytes would still be recoverable from their immutable chunk contracts (open with ?source=lifeboat, or \`afterlight verify --seal\`).` }];
+    }
+    other ??= p;
   }
+  const holders = [...startProbe().holders];
+  if (other) out.push({ tone: "bad", text: `A seal pins a different manifest (${short(other.manifest)}). Do not trust these files.` });
+  else if (holders.length) out.push({ tone: "warn", text: `Not sealed yet: the circuit is held by ${holders.map(short).join(" or ")}, not a seal, so its files can still change. Every proof is still checked against Ethereum.` });
+  else out.push({ tone: "warn", text: "Seal status could not be read from X Layer right now." });
   return out;
 }
 

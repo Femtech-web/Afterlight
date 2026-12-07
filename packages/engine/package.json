@@ -5,7 +5,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./lifeboat": "./src/lifeboat.ts",
-    "./rpc": "./src/rpc.ts"
+    "./rpc": "./src/rpc.ts",
+    "./mirror": "./src/mirror.ts"
   },
   "dependencies": {
     "@afterlight/core": "0.1.0",

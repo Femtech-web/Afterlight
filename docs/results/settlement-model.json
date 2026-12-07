@@ -1,0 +1,96 @@
+{
+ "at": "2026-12-07T09:12:32.549Z",
+ "evidence": "modeled",
+ "assumptions": {
+  "claimGas": 99037,
+  "blockGasTarget": 30000000,
+  "blocksPerHour": 300,
+  "ethUsd": 1500,
+  "records": 2212140
+ },
+ "byGasPrice": [
+  {
+   "gwei": 0.12,
+   "claimCostUsd": 0.02,
+   "recordsWorthClaiming": 986085,
+   "valueUsd": 25618493,
+   "hoursToSettleAll": {
+    "1% of block target": 1095.7,
+    "5% of block target": 219.1,
+    "10% of block target": 109.6,
+    "25% of block target": 43.8
+   }
+  },
+  {
+   "gwei": 1,
+   "claimCostUsd": 0.15,
+   "recordsWorthClaiming": 622039,
+   "valueUsd": 25595285,
+   "hoursToSettleAll": {
+    "1% of block target": 691.2,
+    "5% of block target": 138.2,
+    "10% of block target": 69.1,
+    "25% of block target": 27.6
+   }
+  },
+  {
+   "gwei": 5,
+   "claimCostUsd": 0.74,
+   "recordsWorthClaiming": 337706,
+   "valueUsd": 25506790,
+   "hoursToSettleAll": {
+    "1% of block target": 375.2,
+    "5% of block target": 75,
+    "10% of block target": 37.5,
+    "25% of block target": 15
+   }
+  },
+  {
+   "gwei": 20,
+   "claimCostUsd": 2.97,
+   "recordsWorthClaiming": 162771,
+   "valueUsd": 25239220,
+   "hoursToSettleAll": {
+    "1% of block target": 180.9,
+    "5% of block target": 36.2,
+    "10% of block target": 18.1,
+    "25% of block target": 7.2
+   }
+  },
+  {
+   "gwei": 50,
+   "claimCostUsd": 7.43,
+   "recordsWorthClaiming": 104718,
+   "valueUsd": 24970473,
+   "hoursToSettleAll": {
+    "1% of block target": 116.4,
+    "5% of block target": 23.3,
+    "10% of block target": 11.6,
+    "25% of block target": 4.7
+   }
+  },
+  {
+   "gwei": 100,
+   "claimCostUsd": 14.86,
+   "recordsWorthClaiming": 72729,
+   "valueUsd": 24638866,
+   "hoursToSettleAll": {
+    "1% of block target": 80.8,
+    "5% of block target": 16.2,
+    "10% of block target": 8.1,
+    "25% of block target": 3.2
+   }
+  }
+ ],
+ "accountsOver100Usd": {
+  "accounts": 16566,
+  "gas": 1640646942,
+  "shareOfOneHourTarget": 18.2,
+  "hoursAt": {
+   "1%": 18.4,
+   "5%": 3.7,
+   "10%": 1.8,
+   "25%": 0.7
+  }
+ }
+}

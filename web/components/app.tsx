@@ -20,7 +20,7 @@ export function App() {
   const [money, setMoney] = useState<Awaited<ReturnType<typeof totals>> | null>(null);
   const [trust, setTrust] = useState<TrustLine[]>([]);
   const [net, setNet] = useState<ReturnType<typeof networkHosts>>({ hosts: [], blast: false });
-  const [nodes, setNodes] = useState({ x: "", e: "" });
+  const [nodes, setNodes] = useState({ x: "", e: "", m: "" });
   const [verify, setVerify] = useState<{ text: string; tone: "" | "ok" | "bad"; running: boolean }>({ text: "", tone: "", running: false });
   const started = useRef(false);
   const refreshNetwork = useCallback(() => setNet(networkHosts()), []);
@@ -34,7 +34,7 @@ export function App() {
     if (started.current) return;
     started.current = true;
     applyOwnNodes();
-    setNodes({ x: store("afterlight.xrpc") ?? "", e: store("afterlight.erpc") ?? "" });
+    setNodes({ x: store("afterlight.xrpc") ?? "", e: store("afterlight.erpc") ?? "", m: store("afterlight.mirror") ?? "" });
     const q = new URLSearchParams(location.search).get("address") ?? location.hash.slice(1);
     if (q) { setAddress(q); submit(q); }
     load().then((l) => {
@@ -77,6 +77,7 @@ export function App() {
     ev.preventDefault();
     store("afterlight.xrpc", nodes.x.trim());
     store("afterlight.erpc", nodes.e.trim());
+    store("afterlight.mirror", nodes.m.trim());
     location.reload();
   }
 
@@ -88,7 +89,7 @@ export function App() {
           <span className="size-3.5 rounded-full bg-[radial-gradient(circle_at_35%_35%,#ffd39a,var(--accent)_60%,transparent_70%)] shadow-[0_0_18px_var(--accent)]" aria-hidden="true" />
           Afterlight
         </span>
-        <span className="text-muted">Blast recovery package · independent, not affiliated with Blast</span>
+        <span className="text-muted">Blast recovery package · independent, not affiliated with Blast · <a className="underline" href="recover.html">lightweight version</a></span>
       </header>
       <main className="mx-auto max-w-[980px] px-4">
         <section className="pt-12 pb-6">
@@ -98,6 +99,17 @@ export function App() {
             Blast&apos;s recovery contracts on Ethereum still hold <b>{money?.eth ?? "…"} ETH</b> and <b>{money?.dai ?? "…"} DAI</b>, and they pay forever. Every claim needs a proof that only blast.io could produce. This page and the data behind all <b>{leaves.toLocaleString("en-US")}</b> proofs live on X Layer through TapeOut, so recovery keeps working after blast.io is gone.
           </p>
           <p className="text-sm text-muted">{money ? `live from Ethereum, block ${money.block.toLocaleString("en-US")}` : loadError ? "" : loaded ? "Reading Blast's contracts on Ethereum…" : "Loading the recovery package…"}</p>
+          <ol className="mt-6 grid list-none grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2.5 p-0 text-sm" aria-label="How recovery works">
+            {[
+              ["1 · Discover", "Paste your address. Only an Ethereum node sees it, for the status check."],
+              ["2 · Verify", "Your proof is rebuilt here and checked with Blast's contract."],
+              ["3 · Preserve", "Save a 2 KB capsule that works even if this page is gone."],
+              ["4 · Prepare", "See the exact transaction in plain words before anything is signed."],
+              ["5 · Recover", "Send it from your own wallet; Blast's contract pays you."],
+            ].map(([t, d]) => (
+              <li key={t} className="rounded-card border border-line bg-panel p-3"><b className="block">{t}</b><span className="text-muted">{d}</span></li>
+            ))}
+          </ol>
           <form id="form" className="mt-6 mb-2 flex flex-wrap gap-2.5" autoComplete="off" onSubmit={(ev) => { ev.preventDefault(); submit(address); }}>
             <label htmlFor="address" className="sr-only">Address that held funds on Blast (several can be separated by spaces or commas)</label>
             <input id="address" className={input} spellCheck={false} autoCapitalize="off" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="0x… address (or several, separated by spaces) that held funds on Blast" />
@@ -144,12 +156,14 @@ export function App() {
 
         <section className="my-7">
           <h2 className="mb-3 text-[22px] font-semibold">Use your own nodes</h2>
-          <p>If public nodes are busy or blocked, add your own X Layer or Ethereum RPC URL. It is used first, saved only in this browser, and everything it returns is still checked.</p>
+          <p>If public nodes are busy or blocked, add your own X Layer or Ethereum RPC URLs, or a mirror (any copy of the package folder). They are used first, saved only in this browser, and everything they return is still checked.</p>
           <form id="nodes-form" className="mt-6 mb-2 flex flex-wrap gap-2.5" autoComplete="off" onSubmit={saveNodes}>
             <label htmlFor="xrpc" className="sr-only">X Layer RPC URL</label>
             <input id="xrpc" className={input} spellCheck={false} autoCapitalize="off" value={nodes.x} onChange={(e) => setNodes({ ...nodes, x: e.target.value })} placeholder="X Layer RPC URL (optional)" />
             <label htmlFor="erpc" className="sr-only">Ethereum RPC URL</label>
             <input id="erpc" className={input} spellCheck={false} autoCapitalize="off" value={nodes.e} onChange={(e) => setNodes({ ...nodes, e: e.target.value })} placeholder="Ethereum RPC URL (optional)" />
+            <label htmlFor="mirror" className="sr-only">Mirror URLs (copies of the package folder), comma separated</label>
+            <input id="mirror" className={input} spellCheck={false} autoCapitalize="off" value={nodes.m} onChange={(e) => setNodes({ ...nodes, m: e.target.value })} placeholder="Mirror URL(s) (optional)" />
             <button className={ghost} type="submit">Save and reload</button>
           </form>
         </section>

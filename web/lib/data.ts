@@ -4,6 +4,7 @@ import {
 } from "@afterlight/core";
 import { assertCompleteBlastPackage, assertKnownBlastExit, blastLeafOf, blastTree, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
 import { recoverFile, type LifeboatEntry } from "@afterlight/engine/lifeboat";
+import { fromMirrors } from "@afterlight/engine/mirror";
 import type { RpcPool } from "@afterlight/engine/rpc";
 import { readSiteFile, type XLayerSource } from "./xlayer.ts";
 
@@ -63,6 +64,10 @@ async function fetchBytes(source: Source, path: string): Promise<Uint8Array> {
 
 const verified = new Map<string, Promise<Uint8Array>>();
 
+// Copies of the package folder elsewhere (URL parameter `mirror`, or saved in this browser); tried first, used only
+// for bytes that match the manifest.
+export const mirrors: string[] = [];
+
 // A persistent cache keyed by SHA-256, so an interrupted or repeated session does not download again. Cached bytes are
 // re-hashed before use; the cache is optional (private windows and file:// pages may not have one).
 const CACHE = "afterlight-verified-v1";
@@ -89,7 +94,12 @@ export function getFile(l: Loaded, path: string, sha: `0x${string}`): Promise<Ui
     const p = (async () => {
       const cached = await cacheGet(want);
       if (cached && sha256Hex(cached) === want) return cached;
-      let b: Uint8Array | null = await fetchBytes(l.source, path).catch(() => null);
+      let b: Uint8Array | null = mirrors.length ? await fromMirrors(mirrors, path, want) : null;
+      if (b) {
+        void cachePut(want, b);
+        return b;
+      }
+      b = await fetchBytes(l.source, path).catch(() => null);
       if (!b || sha256Hex(b) !== want) {
         if (!l.fallback) throw new Error(`${path} ${b ? "does not match the manifest" : "could not be retrieved"}`);
         b = await l.fallback(path, sha);

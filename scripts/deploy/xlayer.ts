@@ -41,9 +41,12 @@ async function firstLive(urls: readonly string[]): Promise<string> {
   throw new Error(`no X Layer RPC answered: ${urls.join(", ")}`);
 }
 const rpcUrl = opt("rpc") ?? (fork ? "http://127.0.0.1:8548" : await firstLive(XLAYER.rpcs));
-const network = fork ? "xlayer-fork" : "xlayer";
+// --fork --fork-of-mainnet: rehearse on a fork of mainnet starting from the mainnet state, acting as its publisher
+// (impersonated; no key is used).
+const ofMainnet = fork && flag("fork-of-mainnet");
+const network = ofMainnet ? "xlayer-mainnet-fork" : fork ? "xlayer-fork" : "xlayer";
 const stateFile = `deployments/${network}.json`;
-const state: Record<string, any> = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, "utf8")) : {};
+const state: Record<string, any> = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, "utf8")) : ofMainnet ? JSON.parse(readFileSync("deployments/xlayer.json", "utf8")) : {};
 const save = () => { mkdirSync("deployments", { recursive: true }); writeFileSync(stateFile, JSON.stringify(state, null, 1)); };
 
 const transport = http(rpcUrl, { timeout: 120_000 });
@@ -91,6 +94,12 @@ const factoryAbi = parseAbi([
 const bindingAbi = parseAbi(["function bind(string name, address container, uint256 months) payable", "function monthlyFee() view returns (uint256)", "function containerPaidUntil(address) view returns (uint40)"]);
 
 async function account(): Promise<Account | Hex> {
+  if (ofMainnet) {
+    const a = state.verified.holder as Hex;
+    await client.request({ method: "anvil_impersonateAccount" as never, params: [a] as never });
+    await client.request({ method: "anvil_setBalance" as never, params: [a, "0xDE0B6B3A7640000"] as never });
+    return a;
+  }
   if (fork) {
     const a = "0x00000000000000000000000000000000A17e4119" as Hex;
     await client.request({ method: "anvil_impersonateAccount" as never, params: [a] as never });
@@ -414,7 +423,7 @@ names or gateways, GitHub, or any Afterlight server.
 const steps: Record<string, (a: Account | Hex) => Promise<void>> = { processor, circuit, open, name, publish: publishStep, verify, lifeboat, seal, card };
 const run = steps[step ?? ""];
 if (!run) {
-  console.log("usage: xlayer.ts processor|circuit|open|name|publish|verify|lifeboat|seal|card [--fork] [--rpc URL] [--package DIR] [--i-approve-sealing]");
+  console.log("usage: xlayer.ts processor|circuit|open|name|publish|verify|lifeboat|seal|card [--fork [--fork-of-mainnet]] [--rpc URL] [--package DIR] [--i-approve-sealing]");
   process.exit(1);
 }
 await run(await account());

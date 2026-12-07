@@ -24,17 +24,22 @@ const ABI = [
   { type: "function", name: "readRange", stateMutability: "view", inputs: [{ type: "address" }, { type: "string" }, { type: "uint256" }, { type: "uint256" }], outputs: [{ type: "bytes" }] },
 ] as const;
 
-export async function rpcCall(urls: string[], method: string, params: unknown[]): Promise<any> {
+// `tries` > 1 retries the whole list with growing pauses, for a node that is busy (HTTP 429) rather than wrong.
+export async function rpcCall(urls: string[], method: string, params: unknown[], tries = 1): Promise<any> {
   let last: unknown;
-  for (const url of urls) {
-    try {
-      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-      const j: any = await r.json();
-      if (j.error) throw Object.assign(new Error(j.error.message), { data: j.error.data });
-      return j.result;
-    } catch (e) {
-      if ((e as { data?: unknown }).data) throw e;
-      last = e;
+  for (let t = 0; t < tries; t++) {
+    if (t) await new Promise((r) => setTimeout(r, 1_000 * 2 ** (t - 1) * (0.5 + Math.random())));
+    for (const url of urls) {
+      try {
+        const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(30_000) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const j: any = await r.json();
+        if (j.error) throw Object.assign(new Error(j.error.message), { data: j.error.data });
+        return j.result;
+      } catch (e) {
+        if ((e as { data?: unknown }).data) throw e;
+        last = e;
+      }
     }
   }
   throw new Error(`RPC failed (${urls.join(", ")}): ${String(last)}`);

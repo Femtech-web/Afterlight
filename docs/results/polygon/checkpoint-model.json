@@ -1,0 +1,165 @@
+{
+ "what": "subtree roots of the certificate part pinned by proofs inside L1 claims (model over observed claim indices)",
+ "evidence": "modeled",
+ "claimsObserved": 2084,
+ "claimTransactions": 2030,
+ "l1Blocks": [
+  25638275,
+  26566032
+ ],
+ "gap": "L1 blocks 26,024,360-26,539,999 were not fetched (Blockscout rate limit), so this undercounts claims",
+ "certificateLeaves": [
+  937167,
+  953550
+ ],
+ "coverageAtLowerBound": [
+  {
+   "level": 0,
+   "chunkLeaves": 1,
+   "chunks": 937167,
+   "rootsKnown": 3862,
+   "share": 0.004
+  },
+  {
+   "level": 1,
+   "chunkLeaves": 2,
+   "chunks": 468584,
+   "rootsKnown": 3702,
+   "share": 0.008
+  },
+  {
+   "level": 2,
+   "chunkLeaves": 4,
+   "chunks": 234293,
+   "rootsKnown": 3616,
+   "share": 0.015
+  },
+  {
+   "level": 3,
+   "chunkLeaves": 8,
+   "chunks": 117147,
+   "rootsKnown": 3546,
+   "share": 0.03
+  },
+  {
+   "level": 4,
+   "chunkLeaves": 16,
+   "chunks": 58574,
+   "rootsKnown": 3468,
+   "share": 0.059
+  },
+  {
+   "level": 5,
+   "chunkLeaves": 32,
+   "chunks": 29288,
+   "rootsKnown": 3366,
+   "share": 0.115
+  },
+  {
+   "level": 6,
+   "chunkLeaves": 64,
+   "chunks": 14645,
+   "rootsKnown": 3152,
+   "share": 0.215
+  },
+  {
+   "level": 7,
+   "chunkLeaves": 128,
+   "chunks": 7323,
+   "rootsKnown": 2788,
+   "share": 0.381
+  },
+  {
+   "level": 8,
+   "chunkLeaves": 256,
+   "chunks": 3662,
+   "rootsKnown": 2276,
+   "share": 0.622
+  },
+  {
+   "level": 9,
+   "chunkLeaves": 512,
+   "chunks": 1832,
+   "rootsKnown": 1556,
+   "share": 0.849
+  },
+  {
+   "level": 10,
+   "chunkLeaves": 1024,
+   "chunks": 917,
+   "rootsKnown": 900,
+   "share": 0.981
+  },
+  {
+   "level": 11,
+   "chunkLeaves": 2048,
+   "chunks": 459,
+   "rootsKnown": 458,
+   "share": 0.998
+  },
+  {
+   "level": 12,
+   "chunkLeaves": 4096,
+   "chunks": 230,
+   "rootsKnown": 229,
+   "share": 0.996
+  },
+  {
+   "level": 13,
+   "chunkLeaves": 8192,
+   "chunks": 116,
+   "rootsKnown": 115,
+   "share": 0.991
+  },
+  {
+   "level": 14,
+   "chunkLeaves": 16384,
+   "chunks": 59,
+   "rootsKnown": 59,
+   "share": 1
+  },
+  {
+   "level": 15,
+   "chunkLeaves": 32768,
+   "chunks": 30,
+   "rootsKnown": 30,
+   "share": 1
+  },
+  {
+   "level": 16,
+   "chunkLeaves": 65536,
+   "chunks": 16,
+   "rootsKnown": 16,
+   "share": 1
+  },
+  {
+   "level": 17,
+   "chunkLeaves": 131072,
+   "chunks": 8,
+   "rootsKnown": 8,
+   "share": 1
+  },
+  {
+   "level": 18,
+   "chunkLeaves": 262144,
+   "chunks": 4,
+   "rootsKnown": 4,
+   "share": 1
+  },
+  {
+   "level": 19,
+   "chunkLeaves": 524288,
+   "chunks": 2,
+   "rootsKnown": 2,
+   "share": 1
+  },
+  {
+   "level": 20,
+   "chunkLeaves": 1048576,
+   "chunks": 1,
+   "rootsKnown": 1,
+   "share": 1
+  }
+ ],
+ "toUse": "each claim's proof is in its claimAsset calldata: one transaction read per claim (or one warehouse query)"
+}

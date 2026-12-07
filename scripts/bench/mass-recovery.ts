@@ -3,9 +3,12 @@
 // limits, failures, lies and outages. Simulated users run the real recovery code in worker threads: open the Lifeboat
 // index, fetch the manifest and their own tree, rebuild it, take their proof, and check root, claim status and a
 // claim simulation with Ethereum. Old ("legacy": round-robin RPC, no integrity retry, JavaScript Merkle) and new
-// ("improved": adaptive RPC pool, integrity retry, WebAssembly Merkle) run under identical conditions.
+// ("improved": adaptive RPC pool, integrity retry, WebAssembly Merkle) run under identical conditions; "mirror" is
+// improved plus one mirror (a static copy of the package that is itself rate-limited and corrupts 5% of responses),
+// tried first and verified by SHA-256, with X Layer as the fallback.
 // Everything is local: no public provider is contacted and no transaction is sent.
 //   node --import tsx scripts/bench/mass-recovery.ts [--users 1,100,1000] [--scenarios healthy,liar,down,congested,combined]
+//     [--variants legacy,improved,mirror]
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createServer, type Server } from "node:http";
@@ -17,13 +20,14 @@ import {
   HEADER_BYTES, bytesToHex, concat, decodeBody, decodeHeader, findRecord, hexToBytes, sha256Hex, type PackageManifest,
 } from "@afterlight/core";
 import { blastTree, treeIndexOf } from "@afterlight/blast";
-import { createRpcPool, encodeHead, encodeIndex, openLifeboat, recoverFile, readDataContracts, splitParts, type LifeboatEntry } from "@afterlight/engine";
+import { createRpcPool, encodeHead, encodeIndex, fromMirrors, openLifeboat, recoverFile, readDataContracts, splitParts, type LifeboatEntry } from "@afterlight/engine";
 
 const DIR = "build/package";
 const addrOf = (s: string) => `0x${createHash("sha256").update(s).digest("hex").slice(0, 40)}` as `0x${string}`;
 
 type Behaviour = { latencyMs: number; jitterMs: number; capacity: number; ratePerSec: number; errorRate: number; lieRate: number; down: boolean };
 const base: Behaviour = { latencyMs: 40, jitterMs: 40, capacity: 64, ratePerSec: 2_000, errorRate: 0, lieRate: 0, down: false };
+const MIRROR: Behaviour = { ...base, latencyMs: 60, ratePerSec: 1_000, capacity: 64, lieRate: 0.05 };
 const SCENARIOS: Record<string, { xlayer: Partial<Behaviour>[]; eth: Partial<Behaviour>[] }> = {
   healthy: { xlayer: [{}, {}, {}], eth: [{}, {}] },
   liar: { xlayer: [{ lieRate: 1 }, {}, {}], eth: [{}, {}] },
@@ -92,19 +96,43 @@ if (isMainThread) {
     return new Promise((r) => server.listen(0, "127.0.0.1", () => r({ url: `http://127.0.0.1:${(server.address() as any).port}`, server })));
   }
 
+  // A mirror: the package folder over plain HTTP, rate-limited per request, sometimes corrupting a byte.
+  function mirror(b: Behaviour, counters: Record<string, number>): Promise<{ url: string; server: Server }> {
+    let tokens = b.ratePerSec, last = Date.now(), active = 0;
+    const files = new Map(paths.map((p) => [`/${p}`, new Uint8Array(readFileSync(join(DIR, p)))]));
+    const server = createServer(async (req, res) => {
+      const t = Date.now(); tokens = Math.min(b.ratePerSec, tokens + ((t - last) / 1000) * b.ratePerSec); last = t;
+      counters.mirrorRequests! += 1;
+      if (tokens < 1) { counters.mirror429! += 1; res.writeHead(429).end(); return; }
+      tokens -= 1;
+      if (active >= b.capacity) { counters.mirror503! += 1; res.writeHead(503).end(); return; }
+      active++;
+      await new Promise((r) => setTimeout(r, b.latencyMs + Math.random() * b.jitterMs));
+      active--;
+      const f = files.get(req.url ?? "");
+      if (!f) { res.writeHead(404).end(); return; }
+      let out = f;
+      if (Math.random() < b.lieRate) { out = f.slice(); out[out.length >> 1] = out[out.length >> 1]! ^ 1; counters.mirrorLies! += 1; }
+      counters.mirrorBytesOut! += out.length;
+      res.end(out);
+    });
+    return new Promise((r) => server.listen(0, "127.0.0.1", () => r({ url: `http://127.0.0.1:${(server.address() as any).port}`, server })));
+  }
+
   const results: unknown[] = [];
   const workers = Math.max(1, Math.min(8, availableParallelism() - 2));
   for (const scenario of scenarios) for (const n of sizes) for (const variant of variants) {
-    const counters = { requests: 0, calls: 0, rejected429: 0, rejected503: 0, errors: 0, lies: 0, bytesOut: 0 };
+    const counters = { requests: 0, calls: 0, rejected429: 0, rejected503: 0, errors: 0, lies: 0, bytesOut: 0, mirrorRequests: 0, mirror429: 0, mirror503: 0, mirrorLies: 0, mirrorBytesOut: 0 };
     const sc = SCENARIOS[scenario]!;
     const xs = await Promise.all(sc.xlayer.map((b) => provider("xlayer", { ...base, ...b }, counters)));
     const es = await Promise.all(sc.eth.map((b) => provider("eth", { ...base, ...b }, counters)));
+    const mi = variant === "mirror" ? await mirror(MIRROR, counters) : null;
     const users = Array.from({ length: n }, (_, i) => accounts[i % accounts.length]!);
     const t0 = Date.now();
     const per: any[] = [];
     let nextUser = 0;
     await Promise.all(Array.from({ length: Math.min(workers, n) }, () => new Promise<void>((resolve, reject) => {
-      const w = new Worker(new URL(import.meta.url), { execArgv: process.execArgv, workerData: { head, indexSha: sha256Hex(index), xlayer: xs.map((x) => x.url), eth: es.map((x) => x.url), variant } });
+      const w = new Worker(new URL(import.meta.url), { execArgv: process.execArgv, workerData: { head, indexSha: sha256Hex(index), manifestSha: sha256Hex(readFileSync(join(DIR, "afterlight.json"))), xlayer: xs.map((x) => x.url), eth: es.map((x) => x.url), mirror: mi?.url, variant } });
       const give = () => { if (nextUser < users.length) w.postMessage(users[nextUser++]); else { w.postMessage(null); } };
       w.on("message", (r) => { if (r.done) { resolve(); w.terminate(); return; } per.push(r); give(); });
       w.on("error", reject);
@@ -112,7 +140,7 @@ if (isMainThread) {
       for (let k = 0; k < 32; k++) give();
     })));
     const wall = (Date.now() - t0) / 1000;
-    for (const x of [...xs, ...es]) x.server.close();
+    for (const x of [...xs, ...es, ...(mi ? [mi] : [])]) x.server.close();
     const ok = per.filter((p) => p.ok);
     const lat = ok.map((p) => p.ms).sort((a, b) => a - b);
     const q = (f: number) => (lat.length ? Math.round(lat[Math.min(lat.length - 1, Math.floor(f * lat.length))]!) : null);
@@ -129,7 +157,7 @@ if (isMainThread) {
   mkdirSync("docs/results", { recursive: true });
   writeFileSync(`docs/results/mass-recovery-${new Date().toISOString().replace(/[:.]/g, "-")}.json`, JSON.stringify({ at: new Date().toISOString(), note: "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.", base, scenarios: SCENARIOS, results }, null, 1));
 } else {
-  const cfg = workerData as { head: `0x${string}`; indexSha: `0x${string}`; xlayer: string[]; eth: string[]; variant: "legacy" | "improved" };
+  const cfg = workerData as { head: `0x${string}`; indexSha: `0x${string}`; manifestSha: string; xlayer: string[]; eth: string[]; mirror?: string; variant: "legacy" | "improved" | "mirror" };
   const legacy = cfg.variant === "legacy";
   // The old recoverFile: no integrity retry.
   const recover = (pool: ReturnType<typeof createRpcPool>, e: LifeboatEntry) => legacy
@@ -141,17 +169,20 @@ if (isMainThread) {
     active++;
     const t0 = performance.now();
     let bytes = 0, requests = 0;
-    const counting = (async (url: string, init: any) => { requests++; const r = await fetch(url, init); const txt = await r.text(); bytes += txt.length; return new Response(txt, { status: r.status }); }) as typeof fetch;
+    const counting = (async (url: string, init: any) => { requests++; const r = await fetch(url, init); const b = new Uint8Array(await r.arrayBuffer()); bytes += b.length; return new Response(b, { status: r.status }); }) as typeof fetch;
     const strategy = legacy ? "legacy" : "adaptive";
     const x = createRpcPool(cfg.xlayer, { fetchImpl: counting, strategy, timeoutMs: 15_000, maxBatch: 8 });
     const eth = createRpcPool(cfg.eth, { fetchImpl: counting, strategy, timeoutMs: 15_000 });
     try {
-      const entries = await openLifeboat(x, cfg.head, cfg.indexSha);
-      const byPath = new Map(entries.map((e) => [e.path, e]));
-      const m = JSON.parse(new TextDecoder().decode(await recover(x, byPath.get("afterlight.json")!))) as PackageManifest;
+      // With a mirror, X Layer is read only if the mirror cannot give bytes that match the pinned hashes.
+      let byPath: Map<string, LifeboatEntry> | null = null;
+      const lifeboat = async () => (byPath ??= new Map((await openLifeboat(x, cfg.head, cfg.indexSha)).map((e) => [e.path, e])));
+      const get = async (path: string, sha: string) => (cfg.mirror ? await fromMirrors([cfg.mirror], path, sha, counting) : null) ?? recover(x, (await lifeboat()).get(path)!);
+      if (!cfg.mirror) await lifeboat();
+      const m = JSON.parse(new TextDecoder().decode(await get("afterlight.json", cfg.manifestSha))) as PackageManifest;
       const set = m.claimSets[0]!;
       const seg = set.segments.find((s) => s.tree === treeIndexOf(hexToBytes(account), set.partition.bits))!;
-      const f = await recover(x, byPath.get(seg.path)!);
+      const f = await get(seg.path, seg.sha256);
       const c1 = performance.now();
       const h = decodeHeader(f);
       const recs = decodeBody(new Uint8Array(gunzipSync(f.subarray(HEADER_BYTES))), h.leafCount, h.rawLength);

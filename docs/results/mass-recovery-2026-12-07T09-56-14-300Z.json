@@ -1,0 +1,213 @@
+{
+ "at": "2026-12-07T09:56:14.300Z",
+ "note": "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.",
+ "base": {
+  "latencyMs": 40,
+  "jitterMs": 40,
+  "capacity": 64,
+  "ratePerSec": 2000,
+  "errorRate": 0,
+  "lieRate": 0,
+  "down": false
+ },
+ "scenarios": {
+  "healthy": {
+   "xlayer": [
+    {},
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "liar": {
+   "xlayer": [
+    {
+     "lieRate": 1
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "down": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {
+     "down": true
+    },
+    {}
+   ]
+  },
+  "congested": {
+   "xlayer": [
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    }
+   ],
+   "eth": [
+    {
+     "ratePerSec": 100
+    },
+    {
+     "ratePerSec": 100
+    }
+   ]
+  },
+  "combined": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {
+     "lieRate": 1
+    },
+    {
+     "ratePerSec": 200,
+     "capacity": 16,
+     "errorRate": 0.05
+    }
+   ],
+   "eth": [
+    {
+     "errorRate": 0.2
+    },
+    {
+     "ratePerSec": 150
+    }
+   ]
+  }
+ },
+ "results": [
+  {
+   "scenario": "combined",
+   "users": 1000,
+   "variant": "legacy",
+   "successRate": 0,
+   "wallSeconds": 12.777,
+   "latencyMs": {
+    "p50": null,
+    "p95": null,
+    "p99": null
+   },
+   "perRecovery": {
+    "computeMs": 0,
+    "bytesIn": 0,
+    "rpcRequests": 0
+   },
+   "peakWorkerRssMB": 3327,
+   "providers": {
+    "requests": 5439,
+    "calls": 8532,
+    "rejected429": 1816,
+    "rejected503": 1452,
+    "errors": 28,
+    "lies": 1729,
+    "bytesOut": 71035004,
+    "mirrorRequests": 0,
+    "mirror429": 0,
+    "mirror503": 0,
+    "mirrorLies": 0,
+    "mirrorBytesOut": 0
+   },
+   "failures": [
+    "all RPC endpoints failed: Error: HTTP 503",
+    "all RPC endpoints failed: Error: HTTP 429",
+    "all RPC endpoints failed: Error: HTTP 500"
+   ]
+  },
+  {
+   "scenario": "combined",
+   "users": 1000,
+   "variant": "improved",
+   "successRate": 97.1,
+   "wallSeconds": 569.788,
+   "latencyMs": {
+    "p50": 110159,
+    "p95": 284149,
+    "p99": 344660
+   },
+   "perRecovery": {
+    "computeMs": 109,
+    "bytesIn": 8594587,
+    "rpcRequests": 319
+   },
+   "peakWorkerRssMB": 2697,
+   "providers": {
+    "requests": 292463,
+    "calls": 730615,
+    "rejected429": 177670,
+    "rejected503": 362,
+    "errors": 5158,
+    "lies": 81689,
+    "bytesOut": 8662364924,
+    "mirrorRequests": 0,
+    "mirror429": 0,
+    "mirror503": 0,
+    "mirrorLies": 0,
+    "mirrorBytesOut": 0
+   },
+   "failures": [
+    "lifeboat: data/blast/contract-1/t04.afs: SHA-256 does not match",
+    "lifeboat: data/blast/contract-1/t24.afs: SHA-256 does not match",
+    "lifeboat: data/blast/contract-1/t03.afs: SHA-256 does not match"
+   ]
+  },
+  {
+   "scenario": "combined",
+   "users": 1000,
+   "variant": "mirror",
+   "successRate": 100,
+   "wallSeconds": 38.937,
+   "latencyMs": {
+    "p50": 4815,
+    "p95": 16201,
+    "p99": 27407
+   },
+   "perRecovery": {
+    "computeMs": 183,
+    "bytesIn": 1150464,
+    "rpcRequests": 9
+   },
+   "peakWorkerRssMB": 3101,
+   "providers": {
+    "requests": 5419,
+    "calls": 11095,
+    "rejected429": 26,
+    "rejected503": 323,
+    "errors": 348,
+    "lies": 2518,
+    "bytesOut": 247751198,
+    "mirrorRequests": 1994,
+    "mirror429": 0,
+    "mirror503": 192,
+    "mirrorLies": 89,
+    "mirrorBytesOut": 902343462
+   },
+   "failures": []
+  }
+ ]
+}

@@ -87,6 +87,32 @@ What was built, what is proven, what is not, and what we decided against. Raw ev
 - **Format limits it exposed** (planned for 1.2): one tree layout and a free-text leaf, one record per account,
   platform-dependent gzip header bytes.
 
+## Release hardening (12-07)
+
+- **Combined failures (release-critical).** Built a local chain that holds the mainnet Lifeboat (every chunk computed
+  from a byte-verified copy of the package), the seal (deployed only on a fork) and the processor's `ownerOf` path,
+  then injected: SiteRegistry gone, a lying node first, a dead node, the only honest node slowed and rate-limited,
+  blast.io, TapeOut's gateway, GitHub and the public X Layer endpoints blocked, the page opened from a saved file.
+  Reader, CLI, page and emergency page recover; with no honest node, a deleted chunk or Ethereum unreachable, each
+  refuses, says why, and offers no claim ([results](results/lifeboat/)).
+- **Found by that test, fixed:** the CLI (and, by code review, the published page) trusted the first node's view of
+  the seal, so a liar made them refuse the genuine one (D25); the reader gave up when the honest node said "busy"
+  instead of waiting (now backs off; error replies count as busy, not as lies); a dead node held a refusal for the
+  whole five-minute budget (now two tries, D26). Also found: forking mainnet live made rpc.xlayer.tech's CDN refuse
+  459 requests, so later runs use the local chain (D30).
+- **Mass recovery.** Retrying longer had raised tolerance, not capacity: one honest provider at 200 calls/s and ~45
+  calls per user bound 1,000 users to minutes. Capacity comes from fewer X Layer reads per user and more independent
+  sources: verified mirrors (D27). Address-specific partial retrieval would cut a user's download from ~0.9 MB to tens
+  of KB, but needs a new package format and republishing 60 MB (~0.27 OKB); deferred to the next format version.
+- **Smaller and two interfaces.** WASM core 50.9 → 14.9 KB; main page 643 → 599 KB; an emergency page without a
+  framework (122 KB) over the same code (D28).
+- **Before signing.** `checkClaimTx` and `afterlight check-tx`; both pages check their own transaction before the
+  wallet sees it; a mock wallet test records exactly what each page hands over (D29).
+- **Discovery.** Redeemer-side discovery and `discover()` in the SDK (D21).
+- **Polygon.** Ordinary pre-certificate withdrawals rebuild from public bridge logs, checked by Ethereum (benchmarked on
+  a slice; the full pass is modeled at ~2.9 h); certificate exits need the set of addresses holding value at sunset
+  ([POLYGON-ZKEVM](POLYGON-ZKEVM.md)).
+
 ## 7. Rejected
 
 ZK archive-validity proofs (save seconds once, help no claim, add trust), erasure coding within one chain, Ethereum

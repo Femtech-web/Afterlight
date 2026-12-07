@@ -13,7 +13,10 @@ Afterlight preserves the complete, executable ability to recover those funds —
 | | |
 |---|---|
 | Recovery app on TapeOut | `tape://1.2.494.tape` · gateway [https://1-2-494.tapekit.org/](https://1-2-494.tapekit.org/) · processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` · container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` |
-| Check any address without a wallet | open the app, paste the address that held funds on Blast |
+| Check any address without a wallet | open the app, paste the address that held funds on Blast (several at once, separated by spaces) |
+| Old phone, slow link, or want to audit | `recover.html` in the same package: the emergency page, same checks, no framework (122 KB) |
+| Before signing | `node afterlight.mjs check-tx tx.json --from 0xYou`: refuses any change to destination, value, chain, function, amounts, redeemers or proof; both pages run the same check before your wallet sees the transaction |
+| Public nodes busy or blocked | `?xrpc=URL1,URL2&erpc=URL&mirror=URL` (or "Use your own nodes"): your own nodes and any copy of the package folder; everything is still checked |
 | Verify the whole archive yourself | `node afterlight.mjs verify --container 0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` (no install; downloaded from the package) |
 | The Walkaway Test | [docs/WALKAWAY.md](docs/WALKAWAY.md) |
 | If TapeOut's site store, names or gateway change or vanish | the **recovery card** *(after seal)*: one `curl` fetches the 10.2 KB reader from its own data contract on X Layer, `node lifeboat.mjs --processor … --manifest … --serve` rebuilds, checks and serves the whole app ([LIFEBOAT](docs/LIFEBOAT.md)) |

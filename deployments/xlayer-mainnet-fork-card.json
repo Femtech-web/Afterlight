@@ -1,0 +1,20 @@
+{
+ "format": "afterlight-recovery-card/1",
+ "chain": "X Layer (chainId 196)",
+ "name": "1.2.494.tape",
+ "processor": "0xeb8fd696dB3659713FDfcd582D676ecFac688fc1",
+ "circuitId": "1",
+ "seal": "0xbea4839e8c7e2451dadc7e3af7d13bbc0354bfea",
+ "container": "0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42",
+ "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170",
+ "lifeboat": "0xba8276b6df7f8cbf7ce65c81c07cc3f3e1d60b2c",
+ "lifeboatSha256": "0x4625c61276480a5a4b98cb9dfbbd0ecfb1c713dc94a3dba9105fbd3ed1f01ac1",
+ "reader": {
+  "dataContract": "0x69364d10b15034fd3a9111c31ea3719bed724605",
+  "sha256": "0xff17802c10e30a4da795abd79da1f726635167d7525badefcd5be9dba0f6d534",
+  "bytes": 10201
+ },
+ "rpcs": [
+  "http://127.0.0.1:8548"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "what": "bounded read of the zkEVM sequencer datastream, the only complete public copy of L2 blocks after 2025-12-03",
+ "evidence": "benchmarked",
+ "endpoint": "stream.zkevm-rpc.com:6900",
+ "header": {
+  "totalLengthBytes": 19273462112,
+  "totalEntries": 125095967
+ },
+ "sample": {
+  "fromEntry": 120000000,
+  "entries": 50000,
+  "bytes": 5170953,
+  "seconds": 67.36,
+  "mbPerSecond": 0.08,
+  "entryTypes": {
+   "batchStart": 87,
+   "l2Block": 16251,
+   "transaction": 985,
+   "batchEnd": 87,
+   "updateGer": 0,
+   "l2BlockEnd": 16252,
+   "bookmark": 16338
+  },
+  "l2Blocks": [
+   31856288,
+   31872538
+  ],
+  "transactions": 985,
+  "invalidTransactions": 0,
+  "undecodable": 0,
+  "transactionsToBridge": 4
+ },
+ "extrapolation": {
+  "model": "same throughput for the whole stream, one connection",
+  "fullDownloadHours": 69.75,
+  "note": "download only; executing the transactions (cdk-erigon) is a separate, unmeasured cost"
+ }
+}

@@ -25,6 +25,7 @@
     "scripts/**/*.ts",
     "web/lib/**/*.ts",
     "web/components/**/*.tsx",
-    "web/app/**/*.tsx"
+    "web/app/**/*.tsx",
+    "web/emergency/**/*.ts"
   ]
 }

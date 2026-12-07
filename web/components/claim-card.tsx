@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { Hex } from "viem";
 import { bytesToHex } from "@afterlight/core";
+import { checkClaimTx } from "@afterlight/blast";
 import type { Claim, Loaded } from "../lib/data.ts";
 import { claimCalldata, connectWallet, isClaimed, isRootAccepted, sendWithWallet, simulateClaim, waitForReceipt, type Simulation } from "../lib/eth.ts";
 import { capsuleOf, dai, eth, serial, short } from "../lib/app.ts";
@@ -74,6 +75,8 @@ export function ClaimCard({ c, owner, loaded }: { c: Claim; owner: Hex; loaded: 
     try {
       const from = await connectWallet();
       if (![account, ...redeemers.map((r) => r.toLowerCase())].includes(from)) throw new Error(`Your wallet ${short(from)} is not this account or one of its listed redeemers; nothing was sent.`);
+      const self = checkClaimTx({ chainId: 1, to: c.set.contract, value: 0, data }, from);
+      if (!self.ok) throw new Error(`This page built a transaction that fails its own check (${self.problems.join("; ")}); nothing was sent.`);
       const again = await simulateClaim(c.set.contract, from, data);
       if (!again.ok) throw new Error(`Ethereum would reject this claim from ${short(from)} (${again.error}); nothing was sent.`);
       const hash = await sendWithWallet(from, c.set.contract, data);

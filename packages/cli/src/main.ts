@@ -10,12 +10,12 @@ import {
   HEADER_BYTES, bytesToHex, decodeBody, decodeHeader, findRecord, hexToBytes, sha256Hex, type ClaimSet, type PackageManifest,
 } from "@afterlight/core";
 import {
-  BLAST_EXIT_ABI, CAPSULE_FORMAT, assertCompleteBlastPackage, assertKnownBlastExit, blastTree, checkBlastCapsule, decodeRedeemerBody, treeIndexOf,
+  BLAST_EXIT_ABI, CAPSULE_FORMAT, assertCompleteBlastPackage, assertKnownBlastExit, blastTree, checkBlastCapsule, checkClaimTx, decodeRedeemerBody, treeIndexOf,
   type BlastCapsule,
 } from "@afterlight/blast";
 import { createRpcPool } from "@afterlight/engine/rpc";
 import { gunzipOne } from "./gzip.ts";
-import { checkSeal, holderOf, readSeal } from "./seal.ts";
+import { checkSeal, sealCandidates } from "./seal.ts";
 import { crossCheckLifeboat, folderSource, lifeboatSource, loadManifest, rpcCall, xlayerSource, type PackageSource } from "./package-source.ts";
 import { ZKEVM, ZKEVM_ABI, buildClaim, preserve, type PreservedClaim } from "@afterlight/polygon-zkevm";
 
@@ -45,15 +45,18 @@ async function source(): Promise<PackageSource> {
   const container = arg("container") as `0x${string}` | undefined;
   if (container) return xlayerSource(container, XLAYER_RPCS, arg("block"));
   const processor = arg("processor");
-  const seal = arg("seal") ?? (processor ? await holderOf(XLAYER_RPCS, processor, BigInt(arg("circuit") ?? "1")) : undefined);
-  if (seal) {
-    const pins = await readSeal(XLAYER_RPCS, seal);
-    if (!pins) throw new Error(`${seal} is not an AfterlightSeal (runtime code differs); refusing its Lifeboat`);
-    if (processor && pins.processor !== processor.toLowerCase()) throw new Error("the seal does not belong to this processor");
-    if ((await holderOf(XLAYER_RPCS, pins.processor, pins.circuitId)) !== pins.seal) throw new Error(`${seal} has AfterlightSeal's code but does not hold circuit #${pins.circuitId}; refusing its Lifeboat`);
-    const src = await lifeboatSource(pins, XLAYER_RPCS);
-    crossCheckLifeboat(src.paths, (await loadManifest(src)).manifest);
-    return src;
+  if (arg("seal") || processor) {
+    const { pins, reasons } = await sealCandidates(XLAYER_RPCS, arg("seal"), processor, BigInt(arg("circuit") ?? "1"));
+    for (const p of pins) {
+      try {
+        const src = await lifeboatSource(p, XLAYER_RPCS);
+        crossCheckLifeboat(src.paths, (await loadManifest(src)).manifest);
+        return src;
+      } catch (e) {
+        reasons.push(`${p.seal}: ${(e as Error).message}`);
+      }
+    }
+    throw new Error(`no node showed a seal whose Lifeboat passes the checks; refusing (${reasons.join("; ")})`);
   }
   return folderSource(arg("dir") ?? ".");
 }
@@ -320,18 +323,29 @@ async function zkevmClaim() {
         simulation = `reverted: ${d ? decodeErrorResult({ abi: ZKEVM_ABI, data: d }).errorName : (e as Error).message}`;
       }
     }
-    console.log(JSON.stringify({ depositCount: p.depositCount, destination: p.destinationAddress, amount: p.amount, claimed: b.claimed,
+    console.log(JSON.stringify({ depositCount: p.depositCount, destination: p.destinationAddress, amount: p.amount, anchoredTo: b.anchoredTo, claimed: b.claimed,
       localExitRootOnEthereum: b.localExitRootOnEthereum, rollupExitRootRebuiltFromEthereum: b.rollupExitRoot, globalExitRootKnown: b.gerKnown, simulation,
       unsignedTransaction: { chainId: 1, to: b.to, value: "0", data: b.data } }, null, 1));
   }
 }
 
+// Before signing: the transaction a wallet is about to send, checked offline against Blast's roots.
+async function checkTx() {
+  const src = process.argv[3];
+  const text = !src || src === "-" ? await new Promise<string>((r) => { let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => r(s)); }) : (await import("node:fs")).readFileSync(src, "utf8");
+  const t = JSON.parse(text);
+  const r = checkClaimTx({ chainId: t.chainId ?? t.chain_id ?? 1, to: t.to, value: t.value ?? 0, data: t.data ?? t.input }, arg("from") ?? t.from);
+  console.log(JSON.stringify(r, null, 1));
+  if (!r.ok) process.exit(1);
+}
+
 const cmd = isMainThread ? process.argv[2] : "worker";
-const run = { verify, lookup, capsule, fetch: fetchPackage, "zkevm-preserve": zkevmPreserve, "zkevm-claim": zkevmClaim }[cmd as "verify"];
+const run = { verify, lookup, capsule, fetch: fetchPackage, "check-tx": checkTx, "zkevm-preserve": zkevmPreserve, "zkevm-claim": zkevmClaim }[cmd as "verify"];
 if (isMainThread && !run) {
   console.log(`afterlight verify [--dir D | --container 0x… [--block 0x…]] [--pinned 0x…] [--offline]
 afterlight lookup <0xaddress> [--dir D | --container 0x…] [--from 0xSENDER] [--capsule FILE]
 afterlight capsule <FILE> [--from 0xSENDER]          (a saved recovery capsule; Ethereum only, never X Layer)
+afterlight check-tx <FILE | -> [--from 0xSENDER]       (offline: a claim transaction before you sign it, as JSON {chainId, to, value, data})
 afterlight fetch --container 0x… --out DIR
 Lifeboat (no SiteRegistry, container, name or gateway): use --seal 0x… or --processor 0x… [--circuit 1] instead of --container
 afterlight zkevm-preserve <0xaddress> [--out FILE]   (asks Polygon's claimer API once, checks against Ethereum)

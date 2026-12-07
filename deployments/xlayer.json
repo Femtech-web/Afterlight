@@ -16,45 +16,45 @@
  "bindTx": "0xf075353e72de8b5e5cfd56e2f92a821af0ab1a4ad9e170acf4e0c390e398fee6",
  "paidUntil": 2105042745,
  "publish": {
-  "files": 87,
-  "skipped": 84,
+  "files": 88,
+  "skipped": 82,
   "resumed": 0,
-  "txs": 39,
-  "gasUsed": "205565622",
-  "feeWei": "4111312645565622",
-  "seconds": 180.837,
+  "txs": 44,
+  "gasUsed": "218580368",
+  "feeWei": "4371607578580368",
+  "seconds": 423.749,
   "replans": 0,
-  "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170",
-  "at": "2026-12-07T00:11:00.601Z"
+  "manifestSha256": "0x9fa286dbbab12541a88303608d8c25e4a9940b0465de21a0bf6500e3d947bcf0",
+  "at": "2026-12-07T10:37:54.809Z"
  },
  "verified": {
-  "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170",
-  "block": 77833603,
+  "manifestSha256": "0x9fa286dbbab12541a88303608d8c25e4a9940b0465de21a0bf6500e3d947bcf0",
+  "block": 77870844,
   "operators": [
    "https://rpc.xlayer.tech",
    "https://xlayer.drpc.org"
   ],
-  "files": 87,
+  "files": 88,
   "holder": "0x9702796836EE10DB9906eEcee673D90C1E76A877",
-  "at": "2026-12-07T00:21:25.560Z"
+  "at": "2026-12-07T10:45:18.680Z"
  },
  "lifeboat": {
-  "indexSha256": "0x4625c61276480a5a4b98cb9dfbbd0ecfb1c713dc94a3dba9105fbd3ed1f01ac1",
-  "indexBytes": 57931,
-  "chunks": 2595,
+  "indexSha256": "0x3641a7f1afc549bce64689d24f512b91a7a0f3382247b5be27a3494d15cc662e",
+  "indexBytes": 58043,
+  "chunks": 2598,
   "parts": [
-   "0x4d534e0b3376af9b6be5445a28048eb8be4c25d5",
-   "0x640f554c51c869fa9674f879d58bd7e0531783e8",
-   "0x352538619bf55d8f09718321a9159248e19ae791"
+   "0x00bff5d8c184b975e9d3c0b4a949c3ddd5e36da0",
+   "0xa4e5640b438a51d7f2088d5fb0c5989d41ef11f8",
+   "0xa0b4ca52e005db38ffec392b846c1d5119026214"
   ],
-  "head": "0xba8276b6df7f8cbf7ce65c81c07cc3f3e1d60b2c",
-  "deployGas": "12751686",
-  "readBackSeconds": 99.402,
+  "head": "0x7a6416b7f003bdcec686e9ebafd68b19946db4e0",
+  "deployGas": "12775884",
+  "readBackSeconds": 145.923,
   "verified": {
-   "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170",
-   "block": 77833850,
-   "files": 87,
-   "at": "2026-12-07T00:25:09.551Z"
+   "manifestSha256": "0x9fa286dbbab12541a88303608d8c25e4a9940b0465de21a0bf6500e3d947bcf0",
+   "block": 77871285,
+   "files": 88,
+   "at": "2026-12-07T10:51:23.598Z"
   }
  }
 }
