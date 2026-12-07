@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-06T16:17:41.168Z",
+ "container": "0x996907b94e58d33C469Fc6ac572C0a212D06b507",
+ "files": 143,
+ "recoveredWithoutSiteRegistry": 143,
+ "bytes": 3678794,
+ "seconds": 62.697,
+ "chunks": 258,
+ "indexBytes": 14576,
+ "indexDataContracts": 2,
+ "estimatedIndexDeployGas": 3021200,
+ "skipped": [],
+ "note": "Read-only. Nothing was deployed; pinning the index would be the site owner's choice."
+}

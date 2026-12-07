@@ -1,0 +1,91 @@
+{
+ "at": "2026-12-06T17:07:04.903Z",
+ "card": {
+  "seal": "0xc93f0796f0b3e08ff845554cc575a0ff61bace1f",
+  "processor": "0xFeAc623d23146f6b423d7dBF4F757D0699EF66Ba",
+  "manifestSha256": "0x9cd4e6d6237c1a062839352bd46564ba9d5c1478cef6e8752e964ce947f2fbea",
+  "reader": {
+   "dataContract": "0x20734b1b04381f4873fdc98ecbdc2ce25ba6faca",
+   "sha256": "0x761172ff591ac35f84bd8c552c502ce081b0ef1888aa95ce113b0449b5f3ba85",
+   "bytes": 8491
+  }
+ },
+ "folderAtStart": [],
+ "siteRegistryCodeBytes": 0,
+ "reader": {
+  "bytes": 8491,
+  "sha256": "0x761172ff591ac35f84bd8c552c502ce081b0ef1888aa95ce113b0449b5f3ba85",
+  "matchesCard": true
+ },
+ "rebuild": {
+  "seal": "0xc93f0796f0b3e08ff845554cc575a0ff61bace1f",
+  "head": "0xce46fc682039ac29886c5f17c8574023bd61f170",
+  "indexSha256": "0x7b11c44257cdbeeb843a6441ec77903858dfadc5eac997b5923ddccbffef6816",
+  "manifestSha256": "0x9cd4e6d6237c1a062839352bd46564ba9d5c1478cef6e8752e964ce947f2fbea",
+  "files": 87,
+  "bytes": 60413434,
+  "seconds": 0.485,
+  "out": "/private/tmp/claude-501/-Users-mac-work-web3/a85b4d67-02f9-4c6a-a45c-f5c162bbffce/scratchpad/fresh-user-tfkAUO/afterlight",
+  "hostsContacted": {
+   "127.0.0.1:8548": 355
+  },
+  "wallSeconds": 0.561,
+  "peakRssMB": 224
+ },
+ "verify": {
+  "ok": true,
+  "rootsRebuilt": 65,
+  "rootsAcceptedOnEthereum": 65,
+  "seal": {
+   "holder": "0xc93f0796f0b3e08ff845554cc575a0ff61bace1f",
+   "sealed": true,
+   "pinnedManifest": "0x9cd4e6d6237c1a062839352bd46564ba9d5c1478cef6e8752e964ce947f2fbea",
+   "pinMatches": true,
+   "lifeboat": "0xce46fc682039ac29886c5f17c8574023bd61f170",
+   "lifeboatSha256": "0x7b11c44257cdbeeb843a6441ec77903858dfadc5eac997b5923ddccbffef6816"
+  },
+  "seconds": 9.532,
+  "hosts": "{\"127.0.0.1:8548\":8,\"ethereum-rpc.publicnode.com\":65}; refused: github.com, githubusercontent.com, tapekit.org, blast.io, polygon.technology, vercel.app, localhost"
+ },
+ "claim": {
+  "account": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+  "claimed": false,
+  "simulation": "ok: Ethereum would pay 340328136697455319 wei ETH and 0 wei DAI to 0x007fee34d1095c8b6be44a9030bf6305ea366848",
+  "to": "0x9d31771458b421c7ea8a06cb8d12663e91617869",
+  "chainId": 1,
+  "value": "0",
+  "hosts": "{\"ethereum-rpc.publicnode.com\":3}; refused: github.com, githubusercontent.com, tapekit.org, blast.io, polygon.technology, vercel.app, localhost"
+ },
+ "fraud": {
+  "cases": [
+   {
+    "label": "tampered reader",
+    "refused": true,
+    "message": "its SHA-256 differs from the card, so it is never run"
+   },
+   {
+    "label": "card with a wrong manifest hash",
+    "refused": true,
+    "message": "lifeboat: the manifest does not match the recovery card (0x9cd4e6d6237c1a062839352bd46564ba9d5c1478cef6e8752e964ce947f2fbea)"
+   },
+   {
+    "label": "right processor, wrong seal",
+    "refused": true,
+    "message": "lifeboat: the processor says circuit 1 is held by 0xc93f0796f0b3e08ff845554cc575a0ff61bace1f, not 0xce46fc682039ac29886c5f17c8574023bd61f170"
+   },
+   {
+    "label": "decoy seal pinning a fraudulent package",
+    "refused": true,
+    "message": "lifeboat: the manifest does not match the recovery card (0x0cea1b59fc83004eb55c4fb6c2a367dfa1f15ad5b333886dfe1e11dfbee697c7)"
+   },
+   {
+    "label": "decoy seal offered with the right processor",
+    "refused": true,
+    "message": "lifeboat: the processor says circuit 1 is held by 0xc93f0796f0b3e08ff845554cc575a0ff61bace1f, not 0x3507a46495af40adc48473c9e49ed4a366c41a9a"
+   }
+  ],
+  "controlFraudulentPackageWithItsOwnHashIsInternallyConsistent": true
+ },
+ "served": "http://127.0.0.1:8799/",
+ "pass": true
+}

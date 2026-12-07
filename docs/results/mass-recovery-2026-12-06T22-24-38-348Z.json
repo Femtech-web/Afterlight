@@ -1,0 +1,340 @@
+{
+ "at": "2026-12-06T22:24:38.348Z",
+ "note": "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.",
+ "base": {
+  "latencyMs": 40,
+  "jitterMs": 40,
+  "capacity": 64,
+  "ratePerSec": 2000,
+  "errorRate": 0,
+  "lieRate": 0,
+  "down": false
+ },
+ "scenarios": {
+  "healthy": {
+   "xlayer": [
+    {},
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "liar": {
+   "xlayer": [
+    {
+     "lieRate": 1
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "down": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {
+     "down": true
+    },
+    {}
+   ]
+  },
+  "congested": {
+   "xlayer": [
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    }
+   ],
+   "eth": [
+    {
+     "ratePerSec": 100
+    },
+    {
+     "ratePerSec": 100
+    }
+   ]
+  },
+  "combined": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {
+     "lieRate": 1
+    },
+    {
+     "ratePerSec": 200,
+     "capacity": 16,
+     "errorRate": 0.05
+    }
+   ],
+   "eth": [
+    {
+     "errorRate": 0.2
+    },
+    {
+     "ratePerSec": 150
+    }
+   ]
+  }
+ },
+ "results": [
+  {
+   "scenario": "healthy",
+   "users": 1,
+   "variant": "legacy",
+   "successRate": 100,
+   "wallSeconds": 2.178,
+   "latencyMs": {
+    "p50": 1739,
+    "p95": 1739,
+    "p99": 1739
+   },
+   "perRecovery": {
+    "cpuMs": 1333,
+    "bytesIn": 2015081,
+    "rpcRequests": 10
+   },
+   "peakWorkerRssMB": 1923,
+   "providers": {
+    "requests": 10,
+    "calls": 47,
+    "rejected429": 0,
+    "rejected503": 0,
+    "errors": 0,
+    "lies": 0,
+    "bytesOut": 2013334
+   },
+   "failures": []
+  },
+  {
+   "scenario": "healthy",
+   "users": 1,
+   "variant": "improved",
+   "successRate": 100,
+   "wallSeconds": 1.266,
+   "latencyMs": {
+    "p50": 948,
+    "p95": 948,
+    "p99": 948
+   },
+   "perRecovery": {
+    "cpuMs": 409,
+    "bytesIn": 2015081,
+    "rpcRequests": 10
+   },
+   "peakWorkerRssMB": 1554,
+   "providers": {
+    "requests": 10,
+    "calls": 47,
+    "rejected429": 0,
+    "rejected503": 0,
+    "errors": 0,
+    "lies": 0,
+    "bytesOut": 2013334
+   },
+   "failures": []
+  },
+  {
+   "scenario": "healthy",
+   "users": 100,
+   "variant": "legacy",
+   "successRate": 100,
+   "wallSeconds": 35.554,
+   "latencyMs": {
+    "p50": 34655,
+    "p95": 34775,
+    "p99": 34841
+   },
+   "perRecovery": {
+    "cpuMs": 111814,
+    "bytesIn": 1940321,
+    "rpcRequests": 11
+   },
+   "peakWorkerRssMB": 1935,
+   "providers": {
+    "requests": 1021,
+    "calls": 4592,
+    "rejected429": 0,
+    "rejected503": 20,
+    "errors": 0,
+    "lies": 0,
+    "bytesOut": 193862298
+   },
+   "failures": []
+  },
+  {
+   "scenario": "healthy",
+   "users": 100,
+   "variant": "improved",
+   "successRate": 100,
+   "wallSeconds": 8.011,
+   "latencyMs": {
+    "p50": 7110,
+    "p95": 7188,
+    "p99": 7241
+   },
+   "perRecovery": {
+    "cpuMs": 25925,
+    "bytesIn": 1940321,
+    "rpcRequests": 10
+   },
+   "peakWorkerRssMB": 2460,
+   "providers": {
+    "requests": 1036,
+    "calls": 4606,
+    "rejected429": 0,
+    "rejected503": 36,
+    "errors": 0,
+    "lies": 0,
+    "bytesOut": 193862166
+   },
+   "failures": []
+  },
+  {
+   "scenario": "combined",
+   "users": 1,
+   "variant": "legacy",
+   "successRate": 0,
+   "wallSeconds": 0.496,
+   "latencyMs": {
+    "p50": null,
+    "p95": null,
+    "p99": null
+   },
+   "perRecovery": {
+    "cpuMs": 0,
+    "bytesIn": 0,
+    "rpcRequests": 0
+   },
+   "peakWorkerRssMB": 1028,
+   "providers": {
+    "requests": 2,
+    "calls": 4,
+    "rejected429": 0,
+    "rejected503": 0,
+    "errors": 0,
+    "lies": 1,
+    "bytesOut": 67206
+   },
+   "failures": [
+    "lifeboat: no code at 0xffcbba78ab23d11296b0e989882c49d956480cff (missing chunk)"
+   ]
+  },
+  {
+   "scenario": "combined",
+   "users": 1,
+   "variant": "improved",
+   "successRate": 0,
+   "wallSeconds": 0.522,
+   "latencyMs": {
+    "p50": null,
+    "p95": null,
+    "p99": null
+   },
+   "perRecovery": {
+    "cpuMs": 0,
+    "bytesIn": 0,
+    "rpcRequests": 0
+   },
+   "peakWorkerRssMB": 1029,
+   "providers": {
+    "requests": 2,
+    "calls": 4,
+    "rejected429": 0,
+    "rejected503": 0,
+    "errors": 0,
+    "lies": 3,
+    "bytesOut": 67206
+   },
+   "failures": [
+    "lifeboat: no code at 0xffcbba78ab23d11296b0e989882c49d956480cff (missing chunk)"
+   ]
+  },
+  {
+   "scenario": "combined",
+   "users": 100,
+   "variant": "legacy",
+   "successRate": 0,
+   "wallSeconds": 0.899,
+   "latencyMs": {
+    "p50": null,
+    "p95": null,
+    "p99": null
+   },
+   "perRecovery": {
+    "cpuMs": 0,
+    "bytesIn": 0,
+    "rpcRequests": 0
+   },
+   "peakWorkerRssMB": 1269,
+   "providers": {
+    "requests": 271,
+    "calls": 575,
+    "rejected429": 10,
+    "rejected503": 72,
+    "errors": 1,
+    "lies": 236,
+    "bytesOut": 6941390
+   },
+   "failures": [
+    "lifeboat: no code at 0xffcbba78ab23d11296b0e989882c49d956480cff (missing chunk)",
+    "all RPC endpoints failed: Error: HTTP 503",
+    "lifeboat: index SHA-256 0xae20ec29037f8e4373ba7a034e19fc2fcf4237b2d16b1fdbea58bc15d820bced does not match the pinned 0x4"
+   ]
+  },
+  {
+   "scenario": "combined",
+   "users": 100,
+   "variant": "improved",
+   "successRate": 18,
+   "wallSeconds": 15.021,
+   "latencyMs": {
+    "p50": 8543,
+    "p95": 14430,
+    "p99": 14430
+   },
+   "perRecovery": {
+    "cpuMs": 5087,
+    "bytesIn": 4549423,
+    "rpcRequests": 33
+   },
+   "peakWorkerRssMB": 1370,
+   "providers": {
+    "requests": 603,
+    "calls": 2363,
+    "rejected429": 14,
+    "rejected503": 52,
+    "errors": 16,
+    "lies": 1051,
+    "bytesOut": 87333220
+   },
+   "failures": [
+    "lifeboat: no code at 0xffcbba78ab23d11296b0e989882c49d956480cff (missing chunk)"
+   ]
+  }
+ ]
+}

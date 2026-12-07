@@ -16,12 +16,15 @@
     "noEmit": true,
     "types": [
       "node"
-    ]
+    ],
+    "jsx": "react-jsx"
   },
   "include": [
     "packages/*/src/**/*.ts",
     "packages/*/test/**/*.ts",
     "scripts/**/*.ts",
-    "web/src/**/*.ts"
+    "web/lib/**/*.ts",
+    "web/components/**/*.tsx",
+    "web/app/**/*.tsx"
   ]
 }

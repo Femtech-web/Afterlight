@@ -2,14 +2,19 @@
 // afterlight: verify a recovery package, look up a claim, build the unsigned transaction, fetch the package from X Layer
 // (through SiteRegistry, or through the seal's Lifeboat when SiteRegistry, the container, names or gateways fail).
 import { mkdirSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
+import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import { dirname, join } from "node:path";
-import { gunzipSync } from "node:zlib";
 import { decodeErrorResult, decodeFunctionResult, encodeFunctionData, type Hex } from "viem";
 import {
-  HEADER_BYTES, buildStandardTree, bytesToHex, decodeBody, decodeHeader, findRecord, hexToBytes, nodeIndexOf, proofFor,
-  rootFromProof, sha256Hex, type ClaimSet, type PackageManifest,
+  HEADER_BYTES, bytesToHex, decodeBody, decodeHeader, findRecord, hexToBytes, sha256Hex, type ClaimSet, type PackageManifest,
 } from "@afterlight/core";
-import { BLAST_EXIT_ABI, assertCompleteBlastPackage, assertKnownBlastExit, blastLeafOf, decodeRedeemerBody, treeIndexOf } from "@afterlight/blast";
+import {
+  BLAST_EXIT_ABI, CAPSULE_FORMAT, assertCompleteBlastPackage, assertKnownBlastExit, blastTree, checkBlastCapsule, decodeRedeemerBody, treeIndexOf,
+  type BlastCapsule,
+} from "@afterlight/blast";
+import { createRpcPool } from "@afterlight/engine/rpc";
+import { gunzipOne } from "./gzip.ts";
 import { checkSeal, holderOf, readSeal } from "./seal.ts";
 import { crossCheckLifeboat, folderSource, lifeboatSource, loadManifest, rpcCall, xlayerSource, type PackageSource } from "./package-source.ts";
 import { ZKEVM, ZKEVM_ABI, buildClaim, preserve, type PreservedClaim } from "@afterlight/polygon-zkevm";
@@ -25,11 +30,11 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   return realFetch(input, init);
 }) as typeof fetch;
 process.on("exit", () => {
-  if (process.argv.includes("--show-hosts")) console.error(`hosts contacted: ${JSON.stringify(Object.fromEntries(contacted))}${blocked.length ? `; refused: ${blocked.join(", ")}` : ""}`);
+  if (isMainThread && process.argv.includes("--show-hosts")) console.error(`hosts contacted: ${JSON.stringify(Object.fromEntries(contacted))}${blocked.length ? `; refused: ${blocked.join(", ")}` : ""}`);
 });
 
 const ETH_RPCS = (process.env.ETH_RPC ?? "https://ethereum-rpc.publicnode.com,https://eth.drpc.org,https://1rpc.io/eth").split(",");
-const XLAYER_RPCS = (process.env.XLAYER_RPC ?? "https://rpc.xlayer.tech,https://xlayerrpc.okx.com,https://xlayer.drpc.org").split(",");
+const XLAYER_RPCS = (process.env.XLAYER_RPC ?? "https://xlayerrpc.okx.com,https://rpc.xlayer.tech,https://xlayer.drpc.org").split(",");
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -73,7 +78,58 @@ async function readVerified(src: PackageSource, m: PackageManifest, path: string
 function segmentRecords(file: Uint8Array) {
   const h = decodeHeader(file);
   if (h.rawLength > 64 * 1024 * 1024) throw new Error("segment body larger than 64 MiB");
-  return { h, records: decodeBody(new Uint8Array(gunzipSync(file.subarray(HEADER_BYTES), { maxOutputLength: h.rawLength })), h.leafCount, h.rawLength) };
+  return { h, records: decodeBody(gunzipOne(file.subarray(HEADER_BYTES), h.rawLength), h.leafCount, h.rawLength) };
+}
+
+// Rebuilding a tree is CPU-bound, so `verify` checks segments on worker threads running this same file.
+interface TreeJob { file: Uint8Array; bits: number; tree: number; engine?: "js" }
+interface TreeResult { root: Hex; headerRoot: string; leaves: number; partitionOk: boolean; pairs: string[] }
+
+async function checkTree({ file, bits, tree, engine }: TreeJob): Promise<TreeResult> {
+  const { h, records } = segmentRecords(file);
+  const pairs: string[] = [];
+  for (const r of records) for (const x of r.list) pairs.push(`${bytesToHex(x)}:${bytesToHex(r.account)}`);
+  return {
+    root: (await blastTree(records, undefined, { engine })).root, headerRoot: h.root, leaves: records.length,
+    partitionOk: records.every((r) => treeIndexOf(r.account, bits) === tree), pairs,
+  };
+}
+
+if (!isMainThread) parentPort!.on("message", async (job: TreeJob) => parentPort!.postMessage(await checkTree(job)));
+
+function treePool(size: number) {
+  const idle = Array.from({ length: size }, () => new Worker(new URL(import.meta.url), { execArgv: process.execArgv }));
+  const all = [...idle];
+  const queue: [TreeJob, (r: TreeResult) => void, (e: Error) => void][] = [];
+  const pump = () => {
+    while (idle.length && queue.length) {
+      const w = idle.pop()!;
+      const [job, ok, bad] = queue.shift()!;
+      const onError = (e: Error) => bad(e);
+      w.once("error", onError);
+      w.once("message", (r: TreeResult) => { w.off("error", onError); idle.push(w); ok(r); pump(); });
+      w.postMessage(job, [job.file.buffer as ArrayBuffer]);
+    }
+  };
+  return {
+    run: (job: TreeJob) => new Promise<TreeResult>((ok, bad) => { queue.push([job, ok, bad]); pump(); }),
+    close: () => Promise.all(all.map((w) => w.terminate())),
+  };
+}
+
+function limiter(n: number) {
+  let active = 0;
+  const waiting: (() => void)[] = [];
+  return async <T>(fn: () => Promise<T>): Promise<T> => {
+    if (active >= n) await new Promise<void>((r) => waiting.push(r));
+    active++;
+    try {
+      return await fn();
+    } finally {
+      active--;
+      waiting.shift()?.();
+    }
+  };
 }
 
 async function verify() {
@@ -83,31 +139,54 @@ async function verify() {
   assertCompleteBlastPackage(m.claimSets);
   const pinned = arg("pinned");
   const report: Record<string, unknown> = { source: src.label, manifestSha256: sha256, completeAgainstBlastConstants: true, pinnedMatches: pinned ? pinned.toLowerCase() === sha256 : "not checked" };
-  if (m.home && !process.argv.includes("--offline")) report.seal = await checkSeal(m.home, sha256, XLAYER_RPCS);
+  // X Layer may be gone; a copy then stands on Ethereum alone, and --pinned (the card's manifest hash) replaces the seal.
+  if (m.home && !process.argv.includes("--offline")) report.seal = await checkSeal(m.home, sha256, XLAYER_RPCS).catch((e) => ({ unreachable: `X Layer not reachable (${String((e as Error).message).slice(0, 80)}); check --pinned against your recovery card instead` }));
   let files = 0, bytes = 0, roots = 0, accepted = 0, segs = 0;
+  const segPairs = new Set<string>();
   for (const f of m.files) {
     bytes += (await readVerified(src, m, f.path)).length;
     files++;
   }
-  for (const set of m.claimSets) {
-    for (const s of set.segments) {
-      const file = await readVerified(src, m, s.path);
-      bytes += file.length;
-      files++;
-      segs++;
-      const { h, records } = segmentRecords(file);
-      if (records.some((r) => treeIndexOf(r.account, set.partition.bits) !== s.tree)) throw new Error(`${s.path}: an account is in the wrong tree`);
-      const root = bytesToHex(buildStandardTree(records.map(blastLeafOf)).root);
-      if (root === s.root.toLowerCase() && h.root === root && records.length === s.leaves) roots++;
-      if (!process.argv.includes("--offline") && (await rootAccepted(set.contract, root as Hex))) accepted++;
-      process.stderr.write(`\r${segs} trees checked`);
+  const offline = process.argv.includes("--offline");
+  // --sequential reproduces the original one-at-a-time behaviour, for like-for-like timing.
+  const sequential = process.argv.includes("--sequential");
+  const pool = treePool(sequential ? 1 : Math.max(1, Math.min(8, availableParallelism() - 1)));
+  const reads = limiter(sequential ? 1 : 4);
+  const ethCalls = limiter(1);
+  const pending: { contract: Hex; root: Hex }[] = [];
+  try {
+    for (const set of m.claimSets) {
+      await Promise.all(set.segments.map(async (s) => {
+        const file = await reads(() => readVerified(src, m, s.path));
+        bytes += file.length;
+        files++;
+        const r = await pool.run({ file: file.slice(), bits: set.partition.bits, tree: s.tree, ...(process.argv.includes("--js-merkle") ? { engine: "js" as const } : {}) });
+        if (!r.partitionOk) throw new Error(`${s.path}: an account is in the wrong tree`);
+        for (const p of r.pairs) segPairs.add(p);
+        if (r.root === s.root.toLowerCase() && r.headerRoot === r.root && r.leaves === s.leaves) roots++;
+        if (!offline && sequential && (await ethCalls(() => rootAccepted(set.contract, r.root)))) accepted++;
+        if (!offline && !sequential) pending.push({ contract: set.contract as Hex, root: r.root });
+        process.stderr.write(`\r${++segs} trees checked`);
+      }));
+      // The redeemer index must list exactly the (redeemer, account) pairs in the segments, no more and no fewer.
+      const idxPairs = new Set<string>();
+      for (const r of set.redeemerIndex ?? []) {
+        const file = await readVerified(src, m, r.path);
+        bytes += file.length;
+        files++;
+        const map = decodeRedeemerBody(gunzipOne(file.subarray(8), 64 * 1024 * 1024), new DataView(file.buffer, file.byteOffset).getUint32(4));
+        for (const [red, accounts] of map) for (const a of accounts) idxPairs.add(`0x${red}:${bytesToHex(a)}`);
+      }
+      if (set.redeemerIndex && (idxPairs.size !== segPairs.size || [...segPairs].some((p) => !idxPairs.has(p)))) throw new Error(`${set.id}: redeemer index does not match the segments' redeemer lists`);
+      segPairs.clear();
     }
-    for (const r of set.redeemerIndex ?? []) {
-      const file = await readVerified(src, m, r.path);
-      bytes += file.length;
-      files++;
-      decodeRedeemerBody(new Uint8Array(gunzipSync(file.subarray(8), { maxOutputLength: 64 * 1024 * 1024 })), new DataView(file.buffer, file.byteOffset).getUint32(4));
-    }
+  } finally {
+    await pool.close();
+  }
+  // All 65 root checks as JSON-RPC batches (split automatically if a provider refuses large batches).
+  if (pending.length) {
+    const res = await createRpcPool(ETH_RPCS, { maxBatch: 20 }).batch(pending.map((x) => ({ to: x.contract, data: encodeFunctionData({ abi: BLAST_EXIT_ABI, functionName: "roots", args: [x.root] }) })));
+    accepted += res.filter((d) => decodeFunctionResult({ abi: BLAST_EXIT_ABI, functionName: "roots", data: d as Hex })).length;
   }
   process.stderr.write("\n");
   Object.assign(report, {
@@ -126,6 +205,7 @@ interface Found {
   redeemers: Hex[];
   proof: Hex[];
   root: Hex;
+  segment: { path: string; sha256: Hex };
 }
 
 async function find(src: PackageSource, m: PackageManifest, account: Hex): Promise<Found[]> {
@@ -137,43 +217,65 @@ async function find(src: PackageSource, m: PackageManifest, account: Hex): Promi
     const { records } = segmentRecords(await readVerified(src, m, seg.path));
     const r = findRecord(records, hexToBytes(account));
     if (!r) continue;
-    const tree = buildStandardTree(records.map(blastLeafOf));
-    const leaf = blastLeafOf(r);
-    const proof = proofFor(tree, nodeIndexOf(tree, leaf));
-    if (bytesToHex(rootFromProof(leaf, proof)) !== seg.root.toLowerCase()) throw new Error("proof does not reach the manifest root");
-    out.push({ set, account, eth: r.a, usd: r.b, redeemers: r.list.map(bytesToHex), proof: proof.map(bytesToHex), root: seg.root });
+    const { root, proof } = await blastTree(records, records.indexOf(r));
+    if (root !== seg.root.toLowerCase()) throw new Error("proof does not reach the manifest root");
+    out.push({ set, account, eth: r.a, usd: r.b, redeemers: r.list.map(bytesToHex), proof: proof as Hex[], root: seg.root, segment: { path: seg.path, sha256: seg.sha256 } });
   }
   return out;
 }
 
+// Status, root and simulation on Ethereum for one claim; used for package lookups and for capsules alike.
+async function onEthereum(contract: Hex, account: Hex, eth: bigint, usd: bigint, redeemers: Hex[], proof: Hex[], root: Hex, from: Hex) {
+  const data = encodeFunctionData({ abi: BLAST_EXIT_ABI, functionName: "claim", args: [account, eth, usd, redeemers, proof, root] });
+  const claimed = decodeFunctionResult({ abi: BLAST_EXIT_ABI, functionName: "claimed", data: await ethCall(contract, encodeFunctionData({ abi: BLAST_EXIT_ABI, functionName: "claimed", args: [account] })) });
+  let simulation = "skipped: already claimed";
+  if (!claimed) {
+    try {
+      await ethCall(contract, data, from);
+      simulation = `ok: Ethereum would pay ${eth} wei ETH and ${usd} wei DAI to ${from}`;
+    } catch (e) {
+      const d = (e as { data?: Hex }).data;
+      simulation = `reverted: ${d ? decodeErrorResult({ abi: BLAST_EXIT_ABI, data: d }).errorName : (e as Error).message}`;
+    }
+  }
+  return {
+    account, entitlement: { ethWei: eth.toString(), daiWei: usd.toString() }, claimed,
+    remaining: claimed ? { ethWei: "0", daiWei: "0" } : { ethWei: eth.toString(), daiWei: usd.toString() },
+    whoCanSend: [account, ...redeemers], root, rootAcceptedOnEthereum: await rootAccepted(contract, root), simulation,
+    unsignedTransaction: { chainId: 1, to: contract, value: "0", data },
+  };
+}
+
 async function lookup() {
   const account = (process.argv[3] ?? "").toLowerCase() as Hex;
-  if (!/^0x[0-9a-f]{40}$/.test(account)) throw new Error("usage: afterlight lookup <0xaddress> [--dir D | --container C] [--from SENDER]");
+  if (!/^0x[0-9a-f]{40}$/.test(account)) throw new Error("usage: afterlight lookup <0xaddress> [--dir D | --container C | --seal S] [--from SENDER] [--capsule FILE]");
   const src = await source();
-  const { manifest: m } = await loadManifest(src);
+  const { manifest: m, sha256 } = await loadManifest(src);
   assertCompleteBlastPackage(m.claimSets);
   const from = (arg("from") ?? account) as Hex;
   const found = await find(src, m, account);
   if (!found.length) console.log(`${account}: no entry in this package`);
-  for (const f of found) {
-    const data = encodeFunctionData({ abi: BLAST_EXIT_ABI, functionName: "claim", args: [f.account, f.eth, f.usd, f.redeemers, f.proof, f.root] });
-    const claimed = decodeFunctionResult({ abi: BLAST_EXIT_ABI, functionName: "claimed", data: await ethCall(f.set.contract, encodeFunctionData({ abi: BLAST_EXIT_ABI, functionName: "claimed", args: [account] })) });
-    let simulation = "skipped: already claimed";
-    if (!claimed) {
-      try {
-        await ethCall(f.set.contract, data, from);
-        simulation = `ok: Ethereum would pay ${f.eth} wei ETH and ${f.usd} wei DAI to ${from}`;
-      } catch (e) {
-        const d = (e as { data?: Hex }).data;
-        simulation = `reverted: ${d ? decodeErrorResult({ abi: BLAST_EXIT_ABI, data: d }).errorName : (e as Error).message}`;
-      }
-    }
-    console.log(JSON.stringify({
-      claimSet: f.set.label, account, entitlement: { ethWei: f.eth.toString(), daiWei: f.usd.toString() }, claimed,
-      remaining: claimed ? { ethWei: "0", daiWei: "0" } : { ethWei: f.eth.toString(), daiWei: f.usd.toString() },
-      whoCanSend: [account, ...f.redeemers], root: f.root, rootAcceptedOnEthereum: await rootAccepted(f.set.contract, f.root), simulation,
-      unsignedTransaction: { chainId: 1, to: f.set.contract, value: "0", data },
-    }, null, 1));
+  for (const f of found) console.log(JSON.stringify({ claimSet: f.set.label, ...(await onEthereum(f.set.contract as Hex, f.account, f.eth, f.usd, f.redeemers, f.proof, f.root, from)) }, null, 1));
+  const out = arg("capsule");
+  if (out && found.length) {
+    const capsules: BlastCapsule[] = found.map((f) => ({
+      format: CAPSULE_FORMAT, adapter: "blast-exit-v1", chainId: 1, contract: f.set.contract as Hex, account, ethWei: f.eth.toString(), daiWei: f.usd.toString(),
+      redeemers: f.redeemers, proof: f.proof, root: f.root, from: { manifestSha256: sha256, segment: f.segment.path, segmentSha256: f.segment.sha256 },
+    }));
+    capsules.forEach(checkBlastCapsule);
+    writeFileSync(out, JSON.stringify(capsules.length === 1 ? capsules[0] : capsules, null, 1));
+    console.error(`saved ${capsules.length} recovery capsule(s) to ${out}; check or claim later with: afterlight capsule ${out}`);
+  }
+}
+
+// A capsule needs only Ethereum: X Layer is never contacted.
+async function capsule() {
+  const raw = JSON.parse((await import("node:fs")).readFileSync(process.argv[3] ?? "", "utf8"));
+  for (const c of (Array.isArray(raw) ? raw : [raw]) as BlastCapsule[]) {
+    const { tree, setId } = checkBlastCapsule(c);
+    const from = (arg("from") ?? c.account).toLowerCase() as Hex;
+    console.log(JSON.stringify({ capsule: "valid offline (known BlastExit, Blast's root for this tree, proof reaches it)", claimSet: setId, tree,
+      ...(await onEthereum(c.contract, c.account, BigInt(c.ethWei), BigInt(c.daiWei), c.redeemers, c.proof, c.root, from)) }, null, 1));
   }
 }
 
@@ -224,11 +326,12 @@ async function zkevmClaim() {
   }
 }
 
-const cmd = process.argv[2];
-const run = { verify, lookup, fetch: fetchPackage, "zkevm-preserve": zkevmPreserve, "zkevm-claim": zkevmClaim }[cmd as "verify"];
-if (!run) {
+const cmd = isMainThread ? process.argv[2] : "worker";
+const run = { verify, lookup, capsule, fetch: fetchPackage, "zkevm-preserve": zkevmPreserve, "zkevm-claim": zkevmClaim }[cmd as "verify"];
+if (isMainThread && !run) {
   console.log(`afterlight verify [--dir D | --container 0x… [--block 0x…]] [--pinned 0x…] [--offline]
-afterlight lookup <0xaddress> [--dir D | --container 0x…] [--from 0xSENDER]
+afterlight lookup <0xaddress> [--dir D | --container 0x…] [--from 0xSENDER] [--capsule FILE]
+afterlight capsule <FILE> [--from 0xSENDER]          (a saved recovery capsule; Ethereum only, never X Layer)
 afterlight fetch --container 0x… --out DIR
 Lifeboat (no SiteRegistry, container, name or gateway): use --seal 0x… or --processor 0x… [--circuit 1] instead of --container
 afterlight zkevm-preserve <0xaddress> [--out FILE]   (asks Polygon's claimer API once, checks against Ethereum)
@@ -236,7 +339,7 @@ afterlight zkevm-claim <FILE>                          (Ethereum only; never con
 Add --show-hosts to print every host contacted. Env: ETH_RPC, XLAYER_RPC (comma-separated)`);
   process.exit(cmd ? 1 : 0);
 }
-run().catch((e) => {
+if (isMainThread) run().catch((e) => {
   console.error(String((e as Error).message ?? e));
   process.exit(1);
 });

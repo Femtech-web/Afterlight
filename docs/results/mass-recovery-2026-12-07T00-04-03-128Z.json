@@ -1,0 +1,170 @@
+{
+ "at": "2026-12-07T00:04:03.129Z",
+ "note": "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.",
+ "base": {
+  "latencyMs": 40,
+  "jitterMs": 40,
+  "capacity": 64,
+  "ratePerSec": 2000,
+  "errorRate": 0,
+  "lieRate": 0,
+  "down": false
+ },
+ "scenarios": {
+  "healthy": {
+   "xlayer": [
+    {},
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "liar": {
+   "xlayer": [
+    {
+     "lieRate": 1
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "down": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {
+     "down": true
+    },
+    {}
+   ]
+  },
+  "congested": {
+   "xlayer": [
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    }
+   ],
+   "eth": [
+    {
+     "ratePerSec": 100
+    },
+    {
+     "ratePerSec": 100
+    }
+   ]
+  },
+  "combined": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {
+     "lieRate": 1
+    },
+    {
+     "ratePerSec": 200,
+     "capacity": 16,
+     "errorRate": 0.05
+    }
+   ],
+   "eth": [
+    {
+     "errorRate": 0.2
+    },
+    {
+     "ratePerSec": 150
+    }
+   ]
+  }
+ },
+ "results": [
+  {
+   "scenario": "combined",
+   "users": 1000,
+   "variant": "legacy",
+   "successRate": 0,
+   "wallSeconds": 30.982,
+   "latencyMs": {
+    "p50": null,
+    "p95": null,
+    "p99": null
+   },
+   "perRecovery": {
+    "computeMs": 0,
+    "bytesIn": 0,
+    "rpcRequests": 0
+   },
+   "peakWorkerRssMB": 2637,
+   "providers": {
+    "requests": 5605,
+    "calls": 8832,
+    "rejected429": 1785,
+    "rejected503": 1427,
+    "errors": 43,
+    "lies": 1925,
+    "bytesOut": 79511352
+   },
+   "failures": [
+    "all RPC endpoints failed: Error: HTTP 503",
+    "all RPC endpoints failed: Error: HTTP 429",
+    "all RPC endpoints failed: Error: HTTP 500"
+   ]
+  },
+  {
+   "scenario": "combined",
+   "users": 1000,
+   "variant": "improved",
+   "successRate": 97.6,
+   "wallSeconds": 542.867,
+   "latencyMs": {
+    "p50": 103986,
+    "p95": 292926,
+    "p99": 349288
+   },
+   "perRecovery": {
+    "computeMs": 121,
+    "bytesIn": 8328994,
+    "rpcRequests": 311
+   },
+   "peakWorkerRssMB": 2630,
+   "providers": {
+    "requests": 267110,
+    "calls": 661558,
+    "rejected429": 158216,
+    "rejected503": 468,
+    "errors": 4972,
+    "lies": 81380,
+    "bytesOut": 8406082432
+   },
+   "failures": [
+    "lifeboat: data/blast/contract-1/t44.afs: SHA-256 does not match",
+    "lifeboat: data/blast/contract-1/t52.afs: SHA-256 does not match",
+    "lifeboat: data/blast/contract-1/t16.afs: SHA-256 does not match"
+   ]
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 {
  "chainId": 196,
- "name": "1.2.491.tape",
- "container": "0x7b4911d808e2Beb2D480e1DDF586B5bDf2f9CD91",
- "processor": "0x4FEF0Bf92732Fb3b8EcD87b6BeB786a8E9BD3155",
+ "name": "1.2.493.tape",
+ "container": "0xd80CbDa80E0dD45531a329416D87516a6592985f",
+ "processor": "0xFeAc623d23146f6b423d7dBF4F757D0699EF66Ba",
  "circuitId": "1",
  "registry": "0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6",
  "rpcs": [

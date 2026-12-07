@@ -23,6 +23,10 @@ Conventions:
 | paths listed in `claimSets[].redeemerIndex[].path` | Optional redeemer index files (section 4). |
 | paths listed in `files` | Everything else: app, tools, instructions, licence. |
 
+Every listed path is relative and made of `/`-separated segments of `[A-Za-z0-9._-]`, none of them `.` or `..`.
+No two paths may differ only in letter case, and `afterlight.json` itself is never listed. Readers must refuse a
+manifest that breaks these rules before reading any file.
+
 A conforming package contains exactly the manifest plus the listed files. Readers must ignore unlisted files and
 must never use their content.
 

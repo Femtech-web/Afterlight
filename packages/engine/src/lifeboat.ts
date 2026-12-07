@@ -6,7 +6,7 @@
 // Head data contract: "ALH1" | u8 partCount | partCount × address[20]; the parts concatenate to the index.
 // A data contract's runtime code is 0x00 (STOP) followed by its bytes, as in SiteRegistry's chunks, so it never executes.
 import { type Bytes, bytesToHex, concat, equal, hexToBytes, sha256Hex } from "@afterlight/core";
-import type { RpcPool } from "./rpc.ts";
+import { type RpcPool, withIntegrity } from "./rpc.ts";
 
 export const LIFEBOAT_FORMAT = "afterlight-lifeboat/1";
 export const DATA_CONTRACT_MAX = 24_000;
@@ -103,8 +103,8 @@ export function dataContractInitCode(data: Bytes): `0x${string}` {
 }
 
 // Reads data contracts by eth_getCode. Refuses missing code and code that does not start with STOP.
-export async function readDataContracts(rpc: RpcPool, addresses: string[], block = "latest"): Promise<Bytes[]> {
-  const codes = await rpc.batchMethod("eth_getCode", addresses.map((a) => [a, block]));
+export async function readDataContracts(rpc: RpcPool, addresses: readonly string[], block = "latest", only?: string): Promise<Bytes[]> {
+  const codes = await rpc.batchMethod("eth_getCode", addresses.map((a) => [a, block]), only ? { only } : undefined);
   return codes.map((c, i) => {
     const code = hexToBytes(c);
     if (code.length === 0) throw new Error(`lifeboat: no code at ${addresses[i]} (missing chunk)`);
@@ -113,17 +113,28 @@ export async function readDataContracts(rpc: RpcPool, addresses: string[], block
   });
 }
 
-export async function openLifeboat(rpc: RpcPool, head: string, indexSha256: `0x${string}`, block = "latest"): Promise<LifeboatEntry[]> {
-  const [h] = await readDataContracts(rpc, [head], block);
-  const parts = await readDataContracts(rpc, decodeHead(h!), block);
+async function openOnce(rpc: RpcPool, head: string, indexSha256: `0x${string}`, block: string, only?: string): Promise<LifeboatEntry[]> {
+  const [h] = await readDataContracts(rpc, [head], block, only);
+  const parts = await readDataContracts(rpc, decodeHead(h!), block, only);
   const index = concat(...parts);
   if (sha256Hex(index) !== indexSha256.toLowerCase()) throw new Error(`lifeboat: index SHA-256 ${sha256Hex(index)} does not match the pinned ${indexSha256}`);
   return decodeIndex(index);
 }
 
-export async function recoverFile(rpc: RpcPool, e: LifeboatEntry, block = "latest"): Promise<Bytes> {
-  const bytes = concat(...(await readDataContracts(rpc, e.chunks, block)));
+// As with files: a provider that corrupts the head or the index cannot stop the opening if another one is honest.
+export function openLifeboat(rpc: RpcPool, head: string, indexSha256: `0x${string}`, block = "latest"): Promise<LifeboatEntry[]> {
+  return withIntegrity(rpc, (only) => openOnce(rpc, head, indexSha256, block, only), lifeboatError);
+}
+
+async function recoverOnce(rpc: RpcPool, e: LifeboatEntry, block: string, only?: string): Promise<Bytes> {
+  const bytes = concat(...(await readDataContracts(rpc, e.chunks, block, only)));
   if (bytes.length !== e.size) throw new Error(`lifeboat: ${e.path}: ${bytes.length} bytes, expected ${e.size}`);
   if (sha256Hex(bytes) !== e.sha256.toLowerCase()) throw new Error(`lifeboat: ${e.path}: SHA-256 does not match`);
   return bytes;
+}
+
+// Wrong bytes from one provider must not stop a recovery that an honest provider can serve (see withIntegrity).
+const lifeboatError = (e: unknown) => /lifeboat:/.test(String((e as Error).message));
+export function recoverFile(rpc: RpcPool, e: LifeboatEntry, block = "latest"): Promise<Bytes> {
+  return withIntegrity(rpc, (only) => recoverOnce(rpc, e, block, only), lifeboatError);
 }

@@ -1,0 +1,33 @@
+{
+ "at": "2026-12-06T13:05:17.990Z",
+ "file": "0x7af0647557909b07E0D92C4a8F63396120F8BDB3/index.html",
+ "results": [
+  {
+   "rpc": "https://rpc.xlayer.tech",
+   "bytes": 164087,
+   "chunks": 7,
+   "storeMedianMs": 2081,
+   "lifeboatMedianMs": 1394,
+   "storeKBps": 79,
+   "lifeboatKBps": 118
+  },
+  {
+   "rpc": "https://xlayerrpc.okx.com",
+   "bytes": 164087,
+   "chunks": 7,
+   "storeMedianMs": 595,
+   "lifeboatMedianMs": 562,
+   "storeKBps": 276,
+   "lifeboatKBps": 292
+  },
+  {
+   "rpc": "https://xlayer.drpc.org",
+   "bytes": 164087,
+   "chunks": 7,
+   "storeMedianMs": 346,
+   "lifeboatMedianMs": 1121,
+   "storeKBps": 474,
+   "lifeboatKBps": 146
+  }
+ ]
+}

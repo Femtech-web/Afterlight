@@ -1,0 +1,24 @@
+{
+ "note": "X Layer mainnet fork; COIN-OP is an unrelated live TapeOut site. Its index was pinned on the fork only; nothing was deployed on mainnet.",
+ "card": {
+  "site": "0x996907b94e58d33C469Fc6ac572C0a212D06b507",
+  "chain": "X Layer (chainId 196)",
+  "head": "0x92e674dbdb96f795c72f5dd3966ca4009f1f9878",
+  "indexSha256": "0x7e866f461f234fb048d2d79fff0a98fecdc3742073a6e42657f1be49ed8228cf",
+  "files": 143,
+  "bytes": 3678794,
+  "indexBytes": 14576,
+  "deployGas": "3257412",
+  "atBlock": 77806574,
+  "readWith": "node lifeboat.mjs --head 0x92e674dbdb96f795c72f5dd3966ca4009f1f9878 --index-sha 0x7e866f461f234fb048d2d79fff0a98fecdc3742073a6e42657f1be49ed8228cf --out site --serve"
+ },
+ "rebuildFromCardInEmptyFolder": {
+  "files": 143,
+  "bytes": 3678794,
+  "seconds": 30.281,
+  "hostsContacted": {
+   "127.0.0.1:8548": 152
+  }
+ },
+ "renderedInBrowser": "coinop-rebuilt-from-chunks.png"
+}

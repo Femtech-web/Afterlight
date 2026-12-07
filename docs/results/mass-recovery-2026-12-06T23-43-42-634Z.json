@@ -1,0 +1,167 @@
+{
+ "at": "2026-12-06T23:43:42.634Z",
+ "note": "Local mock providers serving the real package; simulated users run the real recovery code. Observed on this machine; not a measurement of public providers.",
+ "base": {
+  "latencyMs": 40,
+  "jitterMs": 40,
+  "capacity": 64,
+  "ratePerSec": 2000,
+  "errorRate": 0,
+  "lieRate": 0,
+  "down": false
+ },
+ "scenarios": {
+  "healthy": {
+   "xlayer": [
+    {},
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "liar": {
+   "xlayer": [
+    {
+     "lieRate": 1
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {},
+    {}
+   ]
+  },
+  "down": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {},
+    {}
+   ],
+   "eth": [
+    {
+     "down": true
+    },
+    {}
+   ]
+  },
+  "congested": {
+   "xlayer": [
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    },
+    {
+     "ratePerSec": 150,
+     "capacity": 16,
+     "latencyMs": 120
+    }
+   ],
+   "eth": [
+    {
+     "ratePerSec": 100
+    },
+    {
+     "ratePerSec": 100
+    }
+   ]
+  },
+  "combined": {
+   "xlayer": [
+    {
+     "down": true
+    },
+    {
+     "lieRate": 1
+    },
+    {
+     "ratePerSec": 200,
+     "capacity": 16,
+     "errorRate": 0.05
+    }
+   ],
+   "eth": [
+    {
+     "errorRate": 0.2
+    },
+    {
+     "ratePerSec": 150
+    }
+   ]
+  }
+ },
+ "results": [
+  {
+   "scenario": "congested",
+   "users": 1000,
+   "variant": "legacy",
+   "successRate": 3.3,
+   "wallSeconds": 13.078,
+   "latencyMs": {
+    "p50": 8090,
+    "p95": 12097,
+    "p99": 12128
+   },
+   "perRecovery": {
+    "computeMs": 1076,
+    "bytesIn": 1942938,
+    "rpcRequests": 45
+   },
+   "peakWorkerRssMB": 1827,
+   "providers": {
+    "requests": 4900,
+    "calls": 9705,
+    "rejected429": 3725,
+    "rejected503": 488,
+    "errors": 0,
+    "lies": 0,
+    "bytesOut": 68263418
+   },
+   "failures": [
+    "all RPC endpoints failed: Error: HTTP 503",
+    "all RPC endpoints failed: Error: HTTP 429"
+   ]
+  },
+  {
+   "scenario": "congested",
+   "users": 1000,
+   "variant": "improved",
+   "successRate": 99.9,
+   "wallSeconds": 98.759,
+   "latencyMs": {
+    "p50": 23644,
+    "p95": 29836,
+    "p99": 32298
+   },
+   "perRecovery": {
+    "computeMs": 136,
+    "bytesIn": 1950348,
+    "rpcRequests": 132
+   },
+   "peakWorkerRssMB": 3155,
+   "providers": {
+    "requests": 131985,
+    "calls": 608880,
+    "rejected429": 111863,
+    "rejected503": 568,
+    "errors": 0,
+    "lies": 0,
+    "bytesOut": 1946683120
+   },
+   "failures": [
+    "all RPC endpoints failed: Error: HTTP 429"
+   ]
+  }
+ ]
+}

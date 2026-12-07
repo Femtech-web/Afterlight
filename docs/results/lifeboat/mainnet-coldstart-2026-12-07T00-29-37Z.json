@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-07T00:29:37Z",
+ "network": "X Layer mainnet (196) + Ethereum mainnet",
+ "sealed": false,
+ "what": "Final published version. From the Lifeboat head and index hash alone, the standalone reader (tools/lifeboat.mjs, 10,201 bytes; identical to the copy inside the rebuilt package) rebuilt the package with eth_getCode only; the package's own CLI then verified every tree against Blast's contract on Ethereum",
+ "lifeboat": { "head": "0xba8276b6df7f8cbf7ce65c81c07cc3f3e1d60b2c", "indexSha256": "0x4625c61276480a5a4b98cb9dfbbd0ecfb1c713dc94a3dba9105fbd3ed1f01ac1", "indexBytes": 57931, "chunks": 2595, "deployGas": "12751686", "stepReadBackSeconds": 99.402 },
+ "rebuild": { "rpcs": ["https://rpc.xlayer.tech", "https://xlayer.drpc.org"], "seconds": 72, "allFilesMatchIndex": true, "manifestSha256": "0xa6571c296e20de6d616f560748fa5b0751efb49243d268db58f3873d2c65a170" },
+ "verify": { "command": "node pkg/afterlight.mjs verify --dir pkg", "trees": 65, "rootsRebuilt": 65, "rootsAcceptedOnEthereum": 65, "seconds": 46, "ok": true },
+ "publication": { "processor": "0xeb8fd696dB3659713FDfcd582D676ecFac688fc1", "processorNumber": 494, "container": "0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42", "name": "1.2.494.tape", "verifiedAtBlock": 77833603, "operators": ["https://rpc.xlayer.tech", "https://xlayer.drpc.org"] },
+ "walkaway": "docs/results/walkaway/mainnet-final-2026-12-07T00-27-26-400Z",
+ "evidenceClass": "observed (one run)"
+}

@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-06T22:07:32.342Z",
+ "node": "v22.23.1",
+ "samples": 20,
+ "medianMs": {
+  "1 sha256 of segment": 5.92,
+  "2 gunzip": 3.94,
+  "3 decode records": 26.65,
+  "4 find record": 0.01,
+  "5 leaf hashes (2 keccak each)": 427.96,
+  "6 sort leaves": 10.73,
+  "7 internal nodes (1 keccak each)": 144.5,
+  "8 proof": 0.03,
+  "9 proof check": 0.07,
+  "bytes fetched (KB)": 869.78,
+  "leaves in tree": 34290
+ },
+ "localTotalMs": 620,
+ "keccak64BytesPerSecond": 252965
+}

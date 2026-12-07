@@ -1,18 +1,62 @@
 {
- "processor": "0x4FEF0Bf92732Fb3b8EcD87b6BeB786a8E9BD3155",
- "processorNumber": 491,
- "transistors": "0x089b9724339af8A3b1441ab9459D9449011fa892",
- "processorTx": "0x1d96a58562034212b58413d24d5ac49c695ec593821ae88868876a5e85135a07",
+ "processor": "0xFeAc623d23146f6b423d7dBF4F757D0699EF66Ba",
+ "processorNumber": 493,
+ "transistors": "0xCfE99146590A98fCF86b91CC2bdb2ba9881C2FEC",
+ "processorTx": "0x2416eb7133420a8121ccdc3135ed06cc482d049cdc328d2bc3df05cd43aa5109",
  "bemFees": {
   "createCpu": "10000000",
   "nand": "1000000"
  },
- "mintTx": "0x78510ce6201a228068cd8ce58a7041013f4643b43797e49fe355a7df47aa7f4c",
+ "mintTx": "0x17c828fab9bff1f6f1841df4be314719dca1390529a2b33bef1881b72aa236b3",
  "circuitId": "1",
- "tapeoutTx": "0x555a9d399832bbeb279ec5baf3a4c6ada8a6a04dc171f366f3e38e0d996410e6",
- "openTx": "0x39f9d6d97a47bfe4fda7c34b0f2663104bfda2f06a41ff7f02ede00702b7bafb",
- "container": "0x7b4911d808e2Beb2D480e1DDF586B5bDf2f9CD91",
- "name": "1.2.491.tape",
- "bindTx": "0x683c28e295833be9011b1d5899740c765773eefc513b8ffdc0d167577a765500",
- "paidUntil": 2104969041
+ "tapeoutTx": "0x92fed7b3426cd3bf8918be40c49d1022539abf284affaac2579d50f7a08fb3c1",
+ "openTx": "0x0e5a6f16f08915bb1eb1472392aa9f97c0942f62273b55faddac569922d8c346",
+ "container": "0xd80CbDa80E0dD45531a329416D87516a6592985f",
+ "name": "1.2.493.tape",
+ "bindTx": "0x445d54287af9e50e5c2693a015ff7d256f6630fdbd9142d7a44ca42091e3f712",
+ "paidUntil": 2105021933,
+ "publish": {
+  "files": 87,
+  "skipped": 83,
+  "resumed": 0,
+  "txs": 14,
+  "gasUsed": "68114644",
+  "feeWei": "613031796",
+  "seconds": 10.66,
+  "replans": 0,
+  "manifestSha256": "0x9cd4e6d6237c1a062839352bd46564ba9d5c1478cef6e8752e964ce947f2fbea",
+  "at": "2026-12-06T17:06:40.722Z"
+ },
+ "verified": {
+  "manifestSha256": "0x9cd4e6d6237c1a062839352bd46564ba9d5c1478cef6e8752e964ce947f2fbea",
+  "block": 77807439,
+  "operators": [
+   "http://127.0.0.1:8548"
+  ],
+  "files": 87,
+  "holder": "0x00000000000000000000000000000000A17e4119",
+  "at": "2026-12-06T17:06:45.768Z"
+ },
+ "lifeboat": {
+  "indexSha256": "0x7b11c44257cdbeeb843a6441ec77903858dfadc5eac997b5923ddccbffef6816",
+  "indexBytes": 57411,
+  "chunks": 2569,
+  "parts": [
+   "0xc29db6d9332447f6eaad5ffe69e560ce7a8e5d08",
+   "0xb571c66f1ec1751db0d6497c546d855466f08171",
+   "0xe0df98827d2f7c62d688ae613b550a1bc660691b"
+  ],
+  "head": "0xce46fc682039ac29886c5f17c8574023bd61f170",
+  "deployGas": "12639159",
+  "readBackSeconds": 3.176,
+  "verified": {
+   "manifestSha256": "0x9cd4e6d6237c1a062839352bd46564ba9d5c1478cef6e8752e964ce947f2fbea",
+   "block": 77807439,
+   "files": 87,
+   "at": "2026-12-06T17:06:54.530Z"
+  }
+ },
+ "seal": "0xc93f0796f0b3e08ff845554cc575a0ff61bace1f",
+ "sealDeployTx": "0x8fbc42c35347741e9fcded8204dc3781d49cc334ad2994287d07968b8ee46d26",
+ "sealTransferTx": "0x33a5f9de39006a0269c0d4e9db204f806d58f49a3c84ccba5cf1288f209b9ee2"
 }

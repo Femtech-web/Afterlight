@@ -9,7 +9,8 @@
 //                   impostor seal; each must be refused
 //   decoy seal      a genuine AfterlightSeal deployed by someone else, same container and circuit, other pins: refused
 // Usage: node --import tsx scripts/lifeboat/fork-demo.ts [--package build/fork-package] [--account 0x…]
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
@@ -31,10 +32,11 @@ async function rpc(method: string, params: unknown[], url = fork): Promise<any> 
   return j.result;
 }
 
-function run(cmd: string[], xlayer: string): { ok: boolean; out: string; seconds: number } {
+// Asynchronous on purpose: the tampering RPC below runs in this process and must keep answering while the CLI runs.
+async function run(cmd: string[], xlayer: string): Promise<{ ok: boolean; out: string; seconds: number }> {
   const t0 = Date.now();
   try {
-    const out = execFileSync("node", [cli, ...cmd, "--show-hosts"], { env: { ...process.env, XLAYER_RPC: xlayer }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 << 20 });
+    const { stdout: out } = await promisify(execFile)("node", [cli, ...cmd, "--show-hosts"], { env: { ...process.env, XLAYER_RPC: xlayer }, encoding: "utf8", maxBuffer: 64 << 20 });
     return { ok: true, out, seconds: (Date.now() - t0) / 1000 };
   } catch (e) {
     const x = e as { stdout?: string; stderr?: string };
@@ -60,18 +62,18 @@ const snapshot = async () => rpc("evm_snapshot", []);
 const revert = async (id: string) => rpc("evm_revert", [id]);
 
 console.log("normal");
-results.normal = { store: summary(verifyStore()), lifeboat: summary(verifyLifeboat()), claimViaLifeboat: summary(lookupLifeboat()) };
+results.normal = { store: summary(await verifyStore()), lifeboat: summary(await verifyLifeboat()), claimViaLifeboat: summary(await lookupLifeboat()) };
 
 let snap = await snapshot();
 console.log("store-upgraded");
 await rpc("anvil_setStorageAt", [REGISTRY, IMPL_SLOT, `0x${"0".repeat(24)}${"1".repeat(40)}`]);
-results.storeUpgraded = { store: summary(verifyStore()), lifeboat: summary(verifyLifeboat()), claimViaLifeboat: summary(lookupLifeboat()) };
+results.storeUpgraded = { store: summary(await verifyStore()), lifeboat: summary(await verifyLifeboat()), claimViaLifeboat: summary(await lookupLifeboat()) };
 await revert(snap);
 
 snap = await snapshot();
 console.log("store-gone");
 await rpc("anvil_setCode", [REGISTRY, "0x"]);
-results.storeGone = { store: summary(verifyStore()), lifeboat: summary(verifyLifeboat()) };
+results.storeGone = { store: summary(await verifyStore()), lifeboat: summary(await verifyLifeboat()) };
 await revert(snap);
 
 snap = await snapshot();
@@ -87,11 +89,11 @@ const putFile = encodeFunctionData({
 });
 const tx = await rpc("eth_sendTransaction", [{ from: state.container, to: REGISTRY, data: putFile }]);
 mkdirSync("build/lifeboat-demo", { recursive: true });
-const viaLifeboat = run(["fetch", "--seal", state.seal, "--out", join("build/lifeboat-demo", "recovered")], fork);
+const viaLifeboat = await run(["fetch", "--seal", state.seal, "--out", join("build/lifeboat-demo", "recovered")], fork);
 const recovered = viaLifeboat.ok ? readFileSync(join("build/lifeboat-demo", "recovered", "index.html")) : Buffer.alloc(0);
 results.rewritten = {
   rewriteTx: tx,
-  store: summary(verifyStore()),
+  store: summary(await verifyStore()),
   lifeboatFetch: { ok: viaLifeboat.ok, seconds: viaLifeboat.seconds, out: viaLifeboat.out.trim().split("\n").slice(-2).join(" | ") },
   recoveredIndexHtmlIsOriginal: recovered.equals(readFileSync(join(pkg, "index.html"))),
 };
@@ -122,20 +124,24 @@ const proxy = createServer(async (req, res) => {
 await new Promise<void>((r) => proxy.listen(8790, "127.0.0.1", r));
 const liar = "http://127.0.0.1:8790";
 const target = pageChunks[1]!;
-const cases: [string, Rule][] = [
-  ["missing chunk", (a, c) => (a === target ? "0x" : c)],
-  ["unexpected code (not STOP-prefixed)", (a, c) => (a === target ? `0x60${c.slice(4)}` : c)],
-  ["corrupted chunk (one bit)", (a, c) => (a === target ? `${c.slice(0, 1000)}${(parseInt(c[1000]!, 16) ^ 1).toString(16)}${c.slice(1001)}` : c)],
-  ["wrong entry (another file's chunk served instead)", (a, c) => (a === target ? otherFilesChunk : c)],
-  ["altered index part", (a, c) => (a === String(index.parts[0]).toLowerCase() ? `${c.slice(0, 200)}${c[200] === "0" ? "1" : "0"}${c.slice(201)}` : c)],
-  ["impostor seal (different code)", (a, c) => (a === String(state.seal).toLowerCase() ? `${c.slice(0, 300)}${c[300] === "0" ? "1" : "0"}${c.slice(301)}` : c)],
+// Each case counts only if it is refused for its own reason, not because something else failed.
+const cases: [string, Rule, RegExp][] = [
+  ["control (honest proxy)", (_a, c) => c, /^$/],
+  ["missing chunk", (a, c) => (a === target ? "0x" : c), /missing chunk/],
+  ["unexpected code (not STOP-prefixed)", (a, c) => (a === target ? `0x60${c.slice(4)}` : c), /not a STOP-prefixed data contract/],
+  ["corrupted chunk (one bit)", (a, c) => (a === target ? `${c.slice(0, 1000)}${(parseInt(c[1000]!, 16) ^ 1).toString(16)}${c.slice(1001)}` : c), /SHA-256 does not match/],
+  ["wrong entry (another file's chunk served instead)", (a, c) => (a === target ? otherFilesChunk : c), /SHA-256 does not match|bytes, expected/],
+  ["altered index part", (a, c) => (a === String(index.parts[0]).toLowerCase() ? `${c.slice(0, 200)}${c[200] === "0" ? "1" : "0"}${c.slice(201)}` : c), /does not match the pinned/],
+  ["impostor seal (different code)", (a, c) => (a === String(state.seal).toLowerCase() ? `${c.slice(0, 300)}${c[300] === "0" ? "1" : "0"}${c.slice(301)}` : c), /not an AfterlightSeal/],
 ];
 const negatives: Record<string, unknown> = {};
-for (const [name, r] of cases) {
+for (const [name, r, why] of cases) {
   rule = r;
-  const v = run(["fetch", "--seal", state.seal, "--out", join("build/lifeboat-demo", "liar")], liar);
-  negatives[name] = { refused: !v.ok, message: v.out.slice(0, 300) };
-  console.log(`${name}: ${v.ok ? "NOT REFUSED" : "refused"}`);
+  const v = await run(["fetch", "--seal", state.seal, "--out", join("build/lifeboat-demo", "liar")], liar);
+  const control = why.source === "^$";
+  const pass = control ? v.ok : !v.ok && why.test(v.out);
+  negatives[name] = { pass, refused: !v.ok, message: v.out.slice(0, 300) };
+  console.log(`${name}: ${pass ? (control ? "recovered through the proxy" : "refused for the right reason") : `FAILED (${v.out.slice(0, 120)})`}`);
 }
 proxy.close();
 results.tamperingRpc = negatives;
@@ -149,16 +155,22 @@ await rpc("anvil_impersonateAccount", [deployer]);
 await rpc("anvil_setBalance", [deployer, "0xDE0B6B3A7640000"]);
 const dtx = await rpc("eth_sendTransaction", [{ from: deployer, data: encodeDeployData({ abi: art.abi, bytecode: art.bytecode.object,
   args: ["0x68809Fd2fb343aA57D0aeB7f33Defe477c9666f9", state.processor, BigInt(state.circuitId), state.container, state.name, `0x${"11".repeat(32)}`, state.lifeboat.parts[0], `0x${"22".repeat(32)}`] }) }]);
-const decoy = (await rpc("eth_getTransactionReceipt", [dtx])).contractAddress;
-const d = run(["verify", "--seal", decoy], fork);
-results.decoySeal = { address: decoy, refused: !d.ok, message: d.out.slice(0, 300) };
-console.log(`decoy seal: ${d.ok ? "NOT REFUSED" : "refused"}`);
+let receipt: { contractAddress: string } | null = null;
+for (let i = 0; i < 60 && !receipt; i++) {
+  receipt = await rpc("eth_getTransactionReceipt", [dtx]);
+  if (!receipt) await new Promise((r) => setTimeout(r, 1000));
+}
+const decoy = receipt!.contractAddress;
+const d = await run(["verify", "--seal", decoy], fork);
+results.decoySeal = { address: decoy, refused: !d.ok && /does not hold circuit/.test(d.out), message: d.out.slice(0, 300) };
+console.log(`decoy seal: ${(results.decoySeal as { refused: boolean }).refused ? "refused for the right reason" : "FAILED"}`);
 
-const pass = (results.normal as any).store.ok && (results.normal as any).lifeboat.ok && (results.normal as any).lifeboat.rootsAcceptedOnEthereum === 65
-  && !(results.storeUpgraded as any).store.ok && (results.storeUpgraded as any).lifeboat.ok
-  && !(results.storeGone as any).store.ok && (results.storeGone as any).lifeboat.ok
-  && !(results.rewritten as any).store.ok && (results.rewritten as any).recoveredIndexHtmlIsOriginal
-  && Object.values(negatives).every((n: any) => n.refused) && (results.decoySeal as any).refused;
+const r = results as any;
+const pass = r.normal.store.ok && r.normal.lifeboat.ok && r.normal.lifeboat.rootsAcceptedOnEthereum === 65 && r.normal.claimViaLifeboat.ok
+  && !r.storeUpgraded.store.ok && /implementation/.test(r.storeUpgraded.store.error) && r.storeUpgraded.lifeboat.ok && r.storeUpgraded.lifeboat.rootsAcceptedOnEthereum === 65
+  && !r.storeGone.store.ok && r.storeGone.lifeboat.ok && r.storeGone.lifeboat.rootsAcceptedOnEthereum === 65
+  && !r.rewritten.store.ok && /does not match the manifest/.test(r.rewritten.store.error) && r.rewritten.recoveredIndexHtmlIsOriginal
+  && Object.values(negatives).every((n: any) => n.pass) && r.decoySeal.refused;
 results.pass = pass;
 const dir = "docs/results/lifeboat";
 mkdirSync(dir, { recursive: true });

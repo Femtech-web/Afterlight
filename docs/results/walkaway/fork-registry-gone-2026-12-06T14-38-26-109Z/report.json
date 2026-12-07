@@ -1,0 +1,65 @@
+{
+ "label": "fork-registry-gone",
+ "url": "http://127.0.0.1:8791/",
+ "address": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+ "session": "walkaway-fork-registry-gone-1796567906109",
+ "startedAt": "2026-12-06T14:38:26.110Z",
+ "blocked": [
+  "blast.io",
+  "www.blast.io",
+  "rpc.blast.io",
+  "api.blast.io",
+  "github.com",
+  "raw.githubusercontent.com",
+  "objects.githubusercontent.com",
+  "vercel.app",
+  "zkevm-claims.polygon.technology"
+ ],
+ "blockProbes": {
+  "blast.io": "blocked",
+  "www.blast.io": "blocked",
+  "rpc.blast.io": "blocked",
+  "api.blast.io": "blocked",
+  "github.com": "blocked",
+  "raw.githubusercontent.com": "blocked",
+  "objects.githubusercontent.com": "blocked",
+  "zkevm-claims.polygon.technology": "blocked"
+ },
+ "controlProbe": {
+  "example.org": "reachable"
+ },
+ "recovered": true,
+ "secondsToRecovery": 13.972,
+ "claimText": "Blast balances (ETH, WETH, USDB)\ntree 0 · 35,853 accounts\nEntitlement\n0.340328 ETH\n0 DAI\nStatus\nUnclaimed\nRemaining: 0.340328 ETH + 0 DAI\n\nCan be claimed by this account or by 0x0a65…f784, 0xaadc…a264, 0xf319…cead (approved in Blast's data; Blast may also have approved others on chain before giving up control). ETH and DAI go to whichever of them sends the claim.\n\n✓\nData matches the package manifest (SHA-256)\n✓\nProof rebuilt on this device from the archive\n0xfd54…aa7c\n✓\nRoot accepted by Blast's contract on Ethereum\nroots(0xfd54…aa7c) = true\n✓\nEthereum would pay 0.340328 ETH + 0 DAI\neth_call from 0x007f…6848, nothing sent\nClaim with my wallet\nShow unsigned transaction\nSave recovery capsule\nTry a forged claim",
+ "pageFromNetwork": true,
+ "preparedTransaction": {
+  "to": "0x9d31771458b421c7ea8a06cb8d12663e91617869",
+  "value": "0",
+  "function": "claim",
+  "toIsBlastExit": true,
+  "senderRule": "address is the account or a listed redeemer",
+  "independentSimulation": "ok (rpc.mevblocker.io)"
+ },
+ "forgedClaims": [
+  "✓ Amount raised by 1 wei rejected: InvalidProof",
+  "✓ One bit of the proof flipped rejected: InvalidProof",
+  "✓ Proof aimed at another tree's root rejected: InvalidProof",
+  "✓ A root Blast never accepted rejected: InvalidRoot",
+  "✓ Sent by a wallet that is not approved rejected: InvalidRedeemer"
+ ],
+ "allForgedRejected": true,
+ "trust": "Package manifest SHA-256 0x47bd…d0bd · files recovered from X Layer through the seal's Lifeboat (immutable chunk contracts; the site store was not used because: Cannot decode zero data (\"0x\") with ABI parameters. Version: viem@2.58.3)\nSealed: seal 0xec86…4370 pins this exact manifest and a Lifeboat index, so the publisher can no longer change these files. If TapeOut's site store or container logic were ever changed, the original bytes would still be recoverable from their immutable chunk contracts (open with ?source=lifeboat, or `afterlight verify --seal`).",
+ "pageNetworkPanel": "What this page depends on\n\nHosts contacted so far, read from your browser's own network log: blast.io: never contacted\n\n127.0.0.1:8548 22 requests\nethereum-rpc.publicnode.com 9 requests\neth.drpc.org 5 requests\n127.0.0.1:8791 1 request\n1rpc.io 1 request\n\nX Layer nodes (or a TapeKit gateway) supply the package. An Ethereum node answers claim status and simulations. Nothing else.",
+ "hostsContacted": {
+  "127.0.0.1:8791": 4,
+  "127.0.0.1:8548": 46,
+  "ethereum-rpc.publicnode.com": 40,
+  "eth.drpc.org": 24,
+  "1rpc.io": 14
+ },
+ "blockedHostsInLog": [],
+ "localFilesInLog": [],
+ "pass": true,
+ "finishedAt": "2026-12-06T14:39:10.527Z",
+ "agentBrowser": "agent-browser 0.27.0"
+}

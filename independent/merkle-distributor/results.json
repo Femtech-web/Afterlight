@@ -1,0 +1,308 @@
+{
+  "adapter": "merkle-distributor-v1",
+  "allPassed": true,
+  "chain": {
+    "rpc": "http://127.0.0.1:8560",
+    "chainId": 31337,
+    "anvil": true
+  },
+  "claims": {
+    "count": 20000,
+    "seed": "20261206",
+    "total": "100051500402553557245975538",
+    "rawChecksumsSha256": "0xc6a4c718c4217bf5e9f211a5fd7380e8751a0af1dff0384c3da6863f05652708"
+  },
+  "contracts": {
+    "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "distributor": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "merkleRoot": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32"
+  },
+  "package": {
+    "dir": "afterlight-package",
+    "manifestSha256": "0x70af7c4ca177c4db62c3f4f989949b812ded8fb67ddac7291bf779178adfcc3d",
+    "segment": {
+      "path": "data/merkle-distributor/local-distributor/t00.afs",
+      "tree": 0,
+      "root": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32",
+      "leaves": 20000,
+      "bytes": 631979,
+      "sha256": "0x298b105078d2567a9a1a49d4648f707626d405d89201b083bbca894d4fa7ebc9"
+    }
+  },
+  "checks": [
+    {
+      "name": "package written and reopened from the folder with openPackage (canonical manifest, segment SHA-256 checked)",
+      "pass": true,
+      "detail": {
+        "manifestSha256": "0x70af7c4ca177c4db62c3f4f989949b812ded8fb67ddac7291bf779178adfcc3d",
+        "segment": {
+          "path": "data/merkle-distributor/local-distributor/t00.afs",
+          "tree": 0,
+          "root": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32",
+          "leaves": 20000,
+          "bytes": 631979,
+          "sha256": "0x298b105078d2567a9a1a49d4648f707626d405d89201b083bbca894d4fa7ebc9"
+        }
+      }
+    },
+    {
+      "name": "package root equals the deployed merkleRoot()",
+      "pass": true,
+      "detail": {
+        "onchainRoot": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32",
+        "packageRoot": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32"
+      }
+    },
+    {
+      "name": "verify(): every check on the archive and the contract passes",
+      "pass": true,
+      "detail": {
+        "leaves": 20000,
+        "root": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32",
+        "onchainRoot": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32",
+        "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "symbol": "TST",
+        "decimals": 18,
+        "totalListed": "100051500402553557245975538",
+        "distributorBalance": "100051500402553557245975538",
+        "checks": {
+          "chain": true,
+          "root": true,
+          "token": true,
+          "symbol": true,
+          "decimals": true,
+          "funded": true
+        },
+        "fundedForEveryListedClaim": true
+      }
+    },
+    {
+      "name": "find: listed account has exactly one entitlement with its index and amount",
+      "pass": true,
+      "detail": {
+        "account": "0xa11b0410157009ee6b3cf7b1a039514a3c3b09e7",
+        "index": "4242",
+        "amount": "7061322731109330447265",
+        "proofLength": 15,
+        "findColdMs": 559,
+        "findWarmMs": 0
+      }
+    },
+    {
+      "name": "recover from the account: claimable, simulation ok",
+      "pass": true,
+      "detail": {
+        "status": {
+          "claimed": false,
+          "claimable": true
+        },
+        "simulation": {
+          "ok": true
+        },
+        "sender": "0xa11b0410157009ee6b3cf7b1a039514a3c3b09e7"
+      }
+    },
+    {
+      "name": "recover from an unrelated third party: claimable, simulation ok",
+      "pass": true,
+      "detail": {
+        "simulation": {
+          "ok": true
+        },
+        "sender": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+      }
+    },
+    {
+      "name": "recover for an address not in the list: no entitlements",
+      "pass": true,
+      "detail": {
+        "outsider": "0x4078e8579c6fdde73fdba909d6082f57d8c80725"
+      }
+    },
+    {
+      "name": "forged claim (amount + 1) reverts in simulation",
+      "pass": true,
+      "detail": {
+        "status": {
+          "claimed": false,
+          "claimable": true
+        },
+        "reason": "reverted: Execution reverted with reason: MerkleDistributor: Invalid proof.."
+      }
+    },
+    {
+      "name": "forged claim (amount + 1) is refused offline by fromCapsule",
+      "pass": true,
+      "detail": {
+        "refused": "capsule proof does not reach its root"
+      }
+    },
+    {
+      "name": "forged claim (wrong index) reverts in simulation",
+      "pass": true,
+      "detail": {
+        "status": {
+          "claimed": false,
+          "claimable": true
+        },
+        "reason": "reverted: Execution reverted with reason: MerkleDistributor: Invalid proof.."
+      }
+    },
+    {
+      "name": "forged claim (wrong index) is refused offline by fromCapsule",
+      "pass": true,
+      "detail": {
+        "refused": "capsule proof does not reach its root"
+      }
+    },
+    {
+      "name": "forged claim (flipped proof bit) reverts in simulation",
+      "pass": true,
+      "detail": {
+        "status": {
+          "claimed": false,
+          "claimable": true
+        },
+        "reason": "reverted: Execution reverted with reason: MerkleDistributor: Invalid proof.."
+      }
+    },
+    {
+      "name": "forged claim (flipped proof bit) is refused offline by fromCapsule",
+      "pass": true,
+      "detail": {
+        "refused": "capsule proof does not reach its root"
+      }
+    },
+    {
+      "name": "real claim sent by a third party: account balance rose by exactly amount, distributor fell by amount, sender got nothing",
+      "pass": true,
+      "detail": {
+        "txHash": "0xc6315fc5361dc6d009507404e595e9fcef09f64fa24f0c73cf47ac4d20ccca7b",
+        "gasUsed": "92121",
+        "sender": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "before": "0",
+        "after": "7061322731109330447265",
+        "delta": "7061322731109330447265",
+        "amount": "7061322731109330447265"
+      }
+    },
+    {
+      "name": "after the claim: recover shows claimed, not claimable, no simulation",
+      "pass": true,
+      "detail": {
+        "status": {
+          "claimed": true,
+          "claimable": false,
+          "reason": "already claimed"
+        },
+        "simulation": {
+          "ok": false,
+          "reason": "already claimed"
+        }
+      }
+    },
+    {
+      "name": "after the claim: the same calldata reverts on chain (already claimed)",
+      "pass": true,
+      "detail": {
+        "replay": "Execution reverted with reason: MerkleDistributor: Drop already claimed.."
+      }
+    },
+    {
+      "name": "capsule round trip: toCapsule -> JSON -> fromCapsule -> assess is claimable and simulates",
+      "pass": true,
+      "detail": {
+        "capsuleBytes": 1419,
+        "account": "0x94703721937c294fe0877ae8c5f7997715c68c15"
+      }
+    },
+    {
+      "name": "tampered capsules are refused by fromCapsule",
+      "pass": true,
+      "detail": {
+        "amount": "capsule proof does not reach its root",
+        "index": "capsule proof does not reach its root",
+        "account": "capsule proof does not reach its root",
+        "proof bit": "capsule proof does not reach its root",
+        "proof dropped": "capsule proof does not reach its root",
+        "root": "capsule proof does not reach its root",
+        "contract": "capsule is not for 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512 on chain 31337",
+        "chainId": "capsule is not for 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512 on chain 31337",
+        "extra field": "capsule must have exactly the fields account, amount, chainId, contract, format, index, proof, root, symbol, token"
+      }
+    },
+    {
+      "name": "capsule with a tampered symbol passes fromCapsule (not committed by the leaf) but status refuses it",
+      "pass": true,
+      "detail": {
+        "claimed": false,
+        "claimable": false,
+        "reason": "the token's symbol is TST, not USDC"
+      }
+    },
+    {
+      "name": "trust: adapter pinned to the on-chain root finds the same entitlement",
+      "pass": true
+    },
+    {
+      "name": "trust: adapter pinned to another root refuses the package",
+      "pass": true,
+      "detail": {
+        "wrongPin": "data/merkle-distributor/local-distributor/t00.afs: root 0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32 is not the configured root 0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d33"
+      }
+    },
+    {
+      "name": "trust: doctored package (amount x1000, re-rooted, self-consistent) is caught: status refuses, raw call reverts, pinned find refuses",
+      "pass": true,
+      "detail": {
+        "status": {
+          "claimed": false,
+          "claimable": false,
+          "reason": "on-chain merkleRoot 0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32 is not the root this entitlement was proven against (0x8966b894f9b7edfbfb6ffc63663c2089e94eb558a09ccfdf5655e9ba04a1e210)"
+        },
+        "rawCall": "Execution reverted with reason: MerkleDistributor: Invalid proof..",
+        "pinnedFind": "data/merkle-distributor/local-distributor/t00.afs: root 0x8966b894f9b7edfbfb6ffc63663c2089e94eb558a09ccfdf5655e9ba04a1e210 is not the configured root 0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32"
+      }
+    },
+    {
+      "name": "format: a two-member gzip segment (FORMAT.md says reject) is accepted with node's gunzip, refused with the strict inflate",
+      "pass": true,
+      "detail": {
+        "lenientGunzip": "accepted",
+        "strictGunzip": "gzip: trailing bytes or a second member"
+      }
+    },
+    {
+      "name": "assess refuses an entitlement naming a contract outside adapter.contracts (real adapter and an unguarded one)",
+      "pass": true,
+      "detail": {
+        "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "viaAdapter": "0x5fbdb2315678afecb367f032d93f642f64180aa3 on chain 31337 is not a payout contract merkle-distributor-v1 trusts",
+        "viaUnguarded": "0x5fbdb2315678afecb367f032d93f642f64180aa3 on chain 31337 is not a payout contract merkle-distributor-v1 trusts"
+      }
+    },
+    {
+      "name": "assess refuses a destination with no code (even when the adapter lists it)",
+      "pass": true,
+      "detail": {
+        "to": "0xdededededededededededededededededededede",
+        "refused": "0xdededededededededededededededededededede has no code on chain 31337"
+      }
+    },
+    {
+      "name": "openPackage refuses a manifest with a ../ path",
+      "pass": true,
+      "detail": {
+        "refused": "unsafe path in manifest: ../outside/t00.afs"
+      }
+    },
+    {
+      "name": "evidence: Uniswap's own tree layout gives a different root for the same leaves",
+      "pass": true,
+      "detail": {
+        "openzeppelinStandard": "0x760ce8c470facae5ff676758d1c379ce43d69c7a1e712d513030ded01e318d32",
+        "uniswapBalanceTree": "0x19265229bff958a5e682ea8178db4ce521e267dbe3fdaa79ae75d201bc7a66ff"
+      }
+    }
+  ]
+}

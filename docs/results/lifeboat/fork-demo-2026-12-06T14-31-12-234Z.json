@@ -1,0 +1,174 @@
+{
+ "at": "2026-12-06T14:30:10.069Z",
+ "container": "0x7b4911d808e2Beb2D480e1DDF586B5bDf2f9CD91",
+ "seal": "0xec863a46d8c0199aa350ab54331856f699ca4370",
+ "lifeboat": {
+  "indexSha256": "0xa99b84becfc321f761ede8cc420cd84f312075d1bb36783faf94f954b8183cc0",
+  "indexBytes": 57339,
+  "chunks": 2568,
+  "parts": [
+   "0x253e141c2783d6d8398c99fa944747814f744b84",
+   "0xb2c51b93b4cc3d10abd20d2addd93ce5929e5c3b",
+   "0xb8d3b531a90084aa5e4c1613a4f231c28e216ec2"
+  ],
+  "head": "0x437fde6bd4b205ad5807f70deed584184fb44959",
+  "deployGas": "12623606",
+  "readBackSeconds": 3.238,
+  "verified": {
+   "manifestSha256": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+   "block": 77754548,
+   "files": 86,
+   "at": "2026-12-06T13:25:01.788Z"
+  }
+ },
+ "account": "0x007fee34d1095c8b6be44a9030bf6305ea366848",
+ "normal": {
+  "store": {
+   "ok": true,
+   "source": "X Layer container 0x7b4911d808e2Beb2D480e1DDF586B5bDf2f9CD91 via http://127.0.0.1:8548",
+   "rootsRebuilt": 65,
+   "rootsAcceptedOnEthereum": 65,
+   "files": 85,
+   "bytes": 60384062,
+   "seal": {
+    "holder": "0xec863a46d8c0199aa350ab54331856f699ca4370",
+    "sealed": true,
+    "pinnedManifest": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+    "pinMatches": true,
+    "lifeboat": "0x437fde6bd4b205ad5807f70deed584184fb44959",
+    "lifeboatSha256": "0xa99b84becfc321f761ede8cc420cd84f312075d1bb36783faf94f954b8183cc0"
+   },
+   "seconds": 10.701
+  },
+  "lifeboat": {
+   "ok": true,
+   "source": "Lifeboat of seal 0xec863a46d8c0199aa350ab54331856f699ca4370: 86 files from immutable chunk contracts via eth_getCode (SiteRegistry not used)",
+   "rootsRebuilt": 65,
+   "rootsAcceptedOnEthereum": 65,
+   "files": 85,
+   "bytes": 60384062,
+   "seal": {
+    "holder": "0xec863a46d8c0199aa350ab54331856f699ca4370",
+    "sealed": true,
+    "pinnedManifest": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+    "pinMatches": true,
+    "lifeboat": "0x437fde6bd4b205ad5807f70deed584184fb44959",
+    "lifeboatSha256": "0xa99b84becfc321f761ede8cc420cd84f312075d1bb36783faf94f954b8183cc0"
+   },
+   "seconds": 9.239
+  },
+  "claimViaLifeboat": {
+   "ok": true,
+   "seconds": 2.566
+  }
+ },
+ "storeUpgraded": {
+  "store": {
+   "ok": false,
+   "error": "SiteRegistry implementation is 0x1111111111111111111111111111111111111111, not the accepted 0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f; refusing to read | hosts contacted: {\"127.0.0.1:8548\":1}",
+   "seconds": 0.06
+  },
+  "lifeboat": {
+   "ok": true,
+   "source": "Lifeboat of seal 0xec863a46d8c0199aa350ab54331856f699ca4370: 86 files from immutable chunk contracts via eth_getCode (SiteRegistry not used)",
+   "rootsRebuilt": 65,
+   "rootsAcceptedOnEthereum": 65,
+   "files": 85,
+   "bytes": 60384062,
+   "seal": {
+    "holder": "0xec863a46d8c0199aa350ab54331856f699ca4370",
+    "sealed": true,
+    "pinnedManifest": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+    "pinMatches": true,
+    "lifeboat": "0x437fde6bd4b205ad5807f70deed584184fb44959",
+    "lifeboatSha256": "0xa99b84becfc321f761ede8cc420cd84f312075d1bb36783faf94f954b8183cc0"
+   },
+   "seconds": 9.564
+  },
+  "claimViaLifeboat": {
+   "ok": true,
+   "seconds": 2.28
+  }
+ },
+ "storeGone": {
+  "store": {
+   "ok": false,
+   "error": " | Version: viem@2.58.3 | hosts contacted: {\"127.0.0.1:8548\":2}",
+   "seconds": 0.078
+  },
+  "lifeboat": {
+   "ok": true,
+   "source": "Lifeboat of seal 0xec863a46d8c0199aa350ab54331856f699ca4370: 86 files from immutable chunk contracts via eth_getCode (SiteRegistry not used)",
+   "rootsRebuilt": 65,
+   "rootsAcceptedOnEthereum": 65,
+   "files": 85,
+   "bytes": 60384062,
+   "seal": {
+    "holder": "0xec863a46d8c0199aa350ab54331856f699ca4370",
+    "sealed": true,
+    "pinnedManifest": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+    "pinMatches": true,
+    "lifeboat": "0x437fde6bd4b205ad5807f70deed584184fb44959",
+    "lifeboatSha256": "0xa99b84becfc321f761ede8cc420cd84f312075d1bb36783faf94f954b8183cc0"
+   },
+   "seconds": 10.385
+  }
+ },
+ "rewritten": {
+  "rewriteTx": "0xaa74fea164e33468a30a5b0c8370ffdeb86fbf6a64306236079575e40dafda06",
+  "store": {
+   "ok": false,
+   "error": "index.html: SHA-256 does not match the manifest | hosts contacted: {\"127.0.0.1:8548\":13}",
+   "seconds": 0.101
+  },
+  "lifeboatFetch": {
+   "ok": true,
+   "seconds": 4.697,
+   "out": "saved 86 verified files to build/lifeboat-demo/recovered (manifest 0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd)"
+  },
+  "recoveredIndexHtmlIsOriginal": true
+ },
+ "tamperingRpc": {
+  "control (honest proxy)": {
+   "pass": true,
+   "refused": false,
+   "message": "saved 86 verified files to build/lifeboat-demo/liar (manifest 0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd)\n"
+  },
+  "missing chunk": {
+   "pass": true,
+   "refused": true,
+   "message": "lifeboat: no code at 0xdc7000ac7437a13641f5969626f906baa03f45dd (missing chunk) | hosts contacted: {\"127.0.0.1:8790\":14}"
+  },
+  "unexpected code (not STOP-prefixed)": {
+   "pass": true,
+   "refused": true,
+   "message": "lifeboat: unexpected code at 0xdc7000ac7437a13641f5969626f906baa03f45dd (not a STOP-prefixed data contract) | hosts contacted: {\"127.0.0.1:8790\":14}"
+  },
+  "corrupted chunk (one bit)": {
+   "pass": true,
+   "refused": true,
+   "message": "lifeboat: index.html: SHA-256 does not match | hosts contacted: {\"127.0.0.1:8790\":14}"
+  },
+  "wrong entry (another file's chunk served instead)": {
+   "pass": true,
+   "refused": true,
+   "message": "lifeboat: index.html: SHA-256 does not match | hosts contacted: {\"127.0.0.1:8790\":14}"
+  },
+  "altered index part": {
+   "pass": true,
+   "refused": true,
+   "message": "lifeboat: index SHA-256 0xfa32176083e79e1dc11c93195258c326db409b7e3ebce31a407b3f366378b651 does not match the pinned 0xa99b84becfc321f761ede8cc420cd84f312075d1bb36783faf94f954b8183cc0 | hosts contacted: {\"127.0.0.1:8790\":10}"
+  },
+  "impostor seal (different code)": {
+   "pass": true,
+   "refused": true,
+   "message": "0xec863a46d8c0199aa350ab54331856f699ca4370 is not an AfterlightSeal (runtime code differs); refusing its Lifeboat | hosts contacted: {\"127.0.0.1:8790\":1}"
+  }
+ },
+ "decoySeal": {
+  "address": "0x63573ec12ca83dfe4f1987437bcc56f67e267b31",
+  "refused": true,
+  "message": "0x63573ec12ca83dfe4f1987437bcc56f67e267b31 has AfterlightSeal's code but does not hold circuit #1; refusing its Lifeboat | hosts contacted: {\"127.0.0.1:8548\":8}"
+ },
+ "pass": true
+}

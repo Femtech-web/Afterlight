@@ -1,0 +1,9 @@
+[profile.default]
+src = "contracts"
+out = "out"
+cache_path = "cache"
+libs = []
+solc_version = "0.8.24"
+offline = true
+optimizer = true
+optimizer_runs = 200

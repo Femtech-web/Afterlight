@@ -1,0 +1,6 @@
+{
+ "address": "0x9702796836EE10DB9906eEcee673D90C1E76A877",
+ "message": "Afterlight publisher control check, 2026-12-06T16:23:09.525Z: this key publishes the Afterlight Blast recovery package on X Layer.",
+ "signature": "0xe57686e5a2c5d2dc0d6a5f3085d5f86d799285acf5ee68b2b72ec0a9deb6018635aacd782a3fdb46733d06e1c555ef83e878abf77a058bb090ebff5544847c751c",
+ "verifies": true
+}

@@ -8,6 +8,20 @@ other than Blast's own BlastExit is involved.
 - Any Ethereum node or wallet, to send one transaction to Blast's contract on Ethereum mainnet.
 - This package: open `index.html` through TapeKit, or run `node afterlight.mjs` (Node 22, no install).
 
+## Three ways back, depending on what still works
+
+| What still works | What you need | How |
+|---|---|---|
+| X Layer and TapeOut (normal) | the package's `.tape` name or TapeKit link | open the app; or `node afterlight.mjs lookup 0x… --container <container>` |
+| X Layer, but TapeOut's site store, container logic, names or gateways have changed or gone | the processor address and circuit number (or the seal address), and any X Layer RPC | the **Lifeboat**: `node afterlight.mjs fetch --processor <processor> --out pkg` reads every file from the immutable chunk contracts the seal's pinned index lists (only `eth_getCode`), checks each against the pinned manifest, and writes this package; then use `--dir pkg` |
+| Nothing on X Layer | a **recovery capsule** saved earlier (about 2 KB per account; app: "Save recovery capsule", or `lookup … --capsule FILE`) | `node afterlight.mjs capsule FILE` checks it against Blast's roots and Ethereum alone and prints the transaction |
+
+The Lifeboat and the app's own fallback refuse a seal whose code is not AfterlightSeal's, a seal that does not hold
+the circuit, an index that does not match the seal's pin, a missing chunk, code that is not a STOP-prefixed data
+contract, and any file whose bytes do not match. A capsule holds no secret: its contents are already public in
+Blast's data. It cannot be used by anyone else to take your funds, because Blast's contract pays only the account or
+its approved redeemers.
+
 ## With the included tool
 ```
 node afterlight.mjs lookup 0xYourAddress --dir .

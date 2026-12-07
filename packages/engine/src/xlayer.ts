@@ -4,7 +4,7 @@ export const XLAYER = {
   domainBinding: "0x68809Fd2fb343aA57D0aeB7f33Defe477c9666f9",
   opener: "0x536adD8F30f03b69f6fbF29d425A816A0dC50106",
   factory: "0x1f09DAeFA827f02CBb40967cc91b259763760761",
-  rpcs: ["https://rpc.xlayer.tech", "https://xlayerrpc.okx.com", "https://xlayer.drpc.org"],
+  rpcs: ["https://xlayerrpc.okx.com", "https://rpc.xlayer.tech", "https://xlayer.drpc.org"],
 } as const;
 
 export const CHUNK_BYTES = 24_000;

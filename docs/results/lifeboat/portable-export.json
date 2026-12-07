@@ -1,0 +1,25 @@
+{
+ "at": "2026-12-06T16:23:59.933Z",
+ "archiveSha256": "0x01aecce353295eb7ebf31adcda6c4dff3a0d656c3899d7e06d500322330a06f3",
+ "archiveBytes": 60487680,
+ "manifestSha256FromCard": "0x6ddddaf454ccdbd2b5acd9efeb57612b3803b3270a7dfb99d23e7e89f08827dd",
+ "verify": {
+  "ok": true,
+  "pinnedMatches": true,
+  "rootsRebuilt": 65,
+  "rootsAcceptedOnEthereum": 65,
+  "seal": {
+   "unreachable": "X Layer not reachable (RPC failed (https://xlayer.invalid): TypeError: fetch failed); check --pinned against your recovery card instead"
+  },
+  "seconds": 9.975
+ },
+ "claim": {
+  "simulation": "ok: Ethereum would pay 340328136697455319 wei ETH and 0 wei DAI to 0x007fee34d1095c8b6be44a9030bf6305ea366848",
+  "to": "0x9d31771458b421c7ea8a06cb8d12663e91617869"
+ },
+ "hosts": {
+  "verify": "{\"xlayer.invalid\":1,\"ethereum-rpc.publicnode.com\":65}; refused: xlayer.tech, okx.com, drpc.org, tapekit.org, github.com, githubusercontent.com, blast.io",
+  "lookup": "{\"ethereum-rpc.publicnode.com\":3}; refused: xlayer.tech, okx.com, drpc.org, tapekit.org, github.com, githubusercontent.com, blast.io"
+ },
+ "pass": true
+}

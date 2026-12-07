@@ -1,0 +1,62 @@
+{
+ "processor": "0x4FEF0Bf92732Fb3b8EcD87b6BeB786a8E9BD3155",
+ "processorNumber": 491,
+ "transistors": "0x089b9724339af8A3b1441ab9459D9449011fa892",
+ "processorTx": "0x1d96a58562034212b58413d24d5ac49c695ec593821ae88868876a5e85135a07",
+ "bemFees": {
+  "createCpu": "10000000",
+  "nand": "1000000"
+ },
+ "mintTx": "0x78510ce6201a228068cd8ce58a7041013f4643b43797e49fe355a7df47aa7f4c",
+ "circuitId": "1",
+ "tapeoutTx": "0x555a9d399832bbeb279ec5baf3a4c6ada8a6a04dc171f366f3e38e0d996410e6",
+ "openTx": "0x39f9d6d97a47bfe4fda7c34b0f2663104bfda2f06a41ff7f02ede00702b7bafb",
+ "container": "0x7b4911d808e2Beb2D480e1DDF586B5bDf2f9CD91",
+ "name": "1.2.491.tape",
+ "bindTx": "0x683c28e295833be9011b1d5899740c765773eefc513b8ffdc0d167577a765500",
+ "paidUntil": 2104969041,
+ "publish": {
+  "files": 86,
+  "skipped": 83,
+  "resumed": 0,
+  "txs": 13,
+  "gasUsed": "65978220",
+  "feeWei": "527825760",
+  "seconds": 21.444,
+  "replans": 0,
+  "manifestSha256": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+  "at": "2026-12-06T13:24:33.120Z"
+ },
+ "verified": {
+  "manifestSha256": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+  "block": 77754548,
+  "operators": [
+   "http://127.0.0.1:8548"
+  ],
+  "files": 86,
+  "holder": "0x00000000000000000000000000000000A17e4119",
+  "at": "2026-12-06T13:24:42.467Z"
+ },
+ "lifeboat": {
+  "indexSha256": "0xa99b84becfc321f761ede8cc420cd84f312075d1bb36783faf94f954b8183cc0",
+  "indexBytes": 57339,
+  "chunks": 2568,
+  "parts": [
+   "0x253e141c2783d6d8398c99fa944747814f744b84",
+   "0xb2c51b93b4cc3d10abd20d2addd93ce5929e5c3b",
+   "0xb8d3b531a90084aa5e4c1613a4f231c28e216ec2"
+  ],
+  "head": "0x437fde6bd4b205ad5807f70deed584184fb44959",
+  "deployGas": "12623606",
+  "readBackSeconds": 3.238,
+  "verified": {
+   "manifestSha256": "0x47bdc0ad957f53c4f4e8331ffc687d24c9c8f3de7346176fdc34e3961d03d0bd",
+   "block": 77754548,
+   "files": 86,
+   "at": "2026-12-06T13:25:01.788Z"
+  }
+ },
+ "seal": "0xec863a46d8c0199aa350ab54331856f699ca4370",
+ "sealDeployTx": "0xd80845905c192e2bdef270d8f19a9120694426241b012c639de35cee2c9b230c",
+ "sealTransferTx": "0x042cca20489758513075974eff2440df9647e3b1a7c818982d2947d1738d54d1"
+}

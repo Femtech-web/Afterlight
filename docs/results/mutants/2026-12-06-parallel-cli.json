@@ -1,0 +1,225 @@
+{
+ "at": "2026-12-06T16:16:58.851Z",
+ "package": "build/package",
+ "results": [
+  {
+   "mutant": "leaf-single-hash",
+   "bug": "leaf.ts hashes the leaf once instead of twice",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=35853 root=0xfd54b8b1fb031b073538015b2f34432395cd2ec4051d1e6daf3862aab57caa7c hdr=False man=False"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "pair-unsorted",
+   "bug": "merkle.ts hashes pairs in position order instead of sorted order",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=35853 root=0xfd54b8b1fb031b073538015b2f34432395cd2ec4051d1e6daf3862aab57caa7c hdr=False man=False"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "drop-record",
+   "bug": "ingest drops one record (off-by-one)",
+   "independentOffline": {
+    "caught": false,
+    "why": "passed (warning only: warnings (0):)"
+   },
+   "independentWithEthereum": {
+    "caught": true,
+    "why": "claimSet blast-balances: index pairs 96814 (raw 96814), segment list pairs 96814; index-pairs not backed by a segment list: 0; segment pairs missing from index: 0"
+   },
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "amount-plus-one-wei",
+   "bug": "amount parsing adds 1 wei to one record",
+   "independentOffline": {
+    "caught": false,
+    "why": "passed (warning only: warnings (0):)"
+   },
+   "independentWithEthereum": {
+    "caught": true,
+    "why": "claimSet blast-balances: index pairs 96814 (raw 96814), segment list pairs 96814; index-pairs not backed by a segment list: 0; segment pairs missing from index: 0"
+   },
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "redeemers-reordered",
+   "bug": "redeemer lists are sorted instead of kept in Blast's order",
+   "independentOffline": {
+    "caught": false,
+    "why": "passed (warning only: warnings (1):)"
+   },
+   "independentWithEthereum": {
+    "caught": true,
+    "why": "claimSet blast-balances: index pairs 96814 (raw 96814), segment list pairs 96814; index-pairs not backed by a segment list: 0; segment pairs missing from index: 0"
+   },
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "partition-wrong-tree",
+   "bug": "one account is filed under the neighbouring tree",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=35854 root=0x1d4caf6e12be85b47967e670f9e429953fb9a93ba80342b7eaaf19d3b605d41b hdr=True man=True"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "prefix-not-longest",
+   "bug": "the address encoder stores a shorter shared prefix than the longest",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=35853 root=0xfd54b8b1fb031b073538015b2f34432395cd2ec4051d1e6daf3862aab57caa7c hdr=True man=True"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "prefix length is not the longest shared prefix"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "varint-non-minimal",
+   "bug": "the varint writer pads a value with an extra zero group",
+   "independentOffline": {
+    "caught": false,
+    "why": "passed (warning only: warnings (0):)"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "non-minimal uvarint"
+   },
+   "independentCaught": false
+  },
+  {
+   "mutant": "duplicate-record",
+   "bug": "a record is written twice",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=None root=None hdr=None man=None ERR data/blast/contract-1/t00.afs: prefix length 20 > 19 at record 2"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "header-leafcount",
+   "bug": "the header counts one leaf too many",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=None root=None hdr=None man=None ERR data/blast/contract-1/t00.afs: prefix length 218 > 19 at record 35853"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "blast-balances tree 0: root or size differs from Blast's"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "gzip-trailing-bytes",
+   "bug": "the segment writer appends stray bytes after the gzip stream",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=None root=None hdr=None man=None ERR data/blast/contract-1/t00.afs: 4 bytes after the gzip member"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "trailing bytes or a second gzip member after the gzip stream"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "gzip-second-member",
+   "bug": "the segment writer flushes the body as two gzip members",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=None root=None hdr=None man=None ERR data/blast/contract-1/t00.afs: 418719 bytes after the gzip member"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "trailing bytes or a second gzip member after the gzip stream"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "redeemer-index-missing-pair",
+   "bug": "the redeemer index builder drops one account of one redeemer",
+   "independentOffline": {
+    "caught": false,
+    "why": "passed (warning only: warnings (1):)"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "1 trees checked\r2 trees checked\r3 trees checked\r4 trees checked\r5 trees checked\r6 trees checked\r7 trees checked\r8 trees checked\r9 trees checked\r10 trees checked\r11 trees checked\r12 trees checked\r13 tr"
+   },
+   "independentCaught": false
+  },
+  {
+   "mutant": "stale-manifest-hash",
+   "bug": "a segment is rewritten after the manifest was hashed",
+   "independentOffline": {
+    "caught": true,
+    "why": "seg FAIL data/blast/contract-1/t00.afs tree=0 leaves=None root=None hdr=None man=None ERR data/blast/contract-1/t00.afs: sha256 0x548853e4fdb4840cfb7cd2fbe24e24284f59462105fae5d779e3c66ab6ab6043 != ma"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "data/blast/contract-1/t00.afs: SHA-256 does not match the manifest"
+   },
+   "independentCaught": true
+  },
+  {
+   "mutant": "manifest-non-canonical",
+   "bug": "canonicalJson stops sorting keys",
+   "independentOffline": {
+    "caught": false,
+    "why": "passed (warning only: manifest canonical form: NO)"
+   },
+   "independentWithEthereum": null,
+   "ours": {
+    "caught": true,
+    "why": "manifest is not in canonical form"
+   },
+   "independentCaught": false
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{"machine": "Apple M1 Pro, 10 cores", "node": "v22.23.1", "package": "build/package", "runs": [
+{"round": 1, "mode": "--sequential --offline", "result": {"ok":true,"seconds":46.771,"roots":65,"accepted":"skipped (--offline)"}}
+,
+{"round": 1, "mode": "--offline", "result": {"ok":true,"seconds":9.418,"roots":65,"accepted":"skipped (--offline)"}}
+,
+{"round": 1, "mode": "--sequential", "result": {"ok":true,"seconds":46.537,"roots":65,"accepted":65}}
+,
+{"round": 1, "mode": "parallel online", "result": {"ok":true,"seconds":9.981,"roots":65,"accepted":65}}
+,
+{"round": 2, "mode": "--sequential --offline", "result": {"ok":true,"seconds":46.633,"roots":65,"accepted":"skipped (--offline)"}}
+,
+{"round": 2, "mode": "--offline", "result": {"ok":true,"seconds":9.523,"roots":65,"accepted":"skipped (--offline)"}}
+,
+{"round": 2, "mode": "--sequential", "result": {"ok":true,"seconds":46.555,"roots":65,"accepted":65}}
+,
+{"round": 2, "mode": "parallel online", "result": {"ok":true,"seconds":8.928,"roots":65,"accepted":65}}
+,
+{"round": 3, "mode": "--sequential --offline", "result": {"ok":true,"seconds":46.025,"roots":65,"accepted":"skipped (--offline)"}}
+,
+{"round": 3, "mode": "--offline", "result": {"ok":true,"seconds":8.492,"roots":65,"accepted":"skipped (--offline)"}}
+,
+{"round": 3, "mode": "--sequential", "result": {"ok":true,"seconds":46.876,"roots":65,"accepted":65}}
+,
+{"round": 3, "mode": "parallel online", "result": {"ok":true,"seconds":9.36,"roots":65,"accepted":65}}
+]}

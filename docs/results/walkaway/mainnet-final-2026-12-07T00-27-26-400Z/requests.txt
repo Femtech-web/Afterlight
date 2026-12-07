@@ -1,0 +1,61 @@
+[835C722D743C10EFF3385104C55444B2] GET https://1-2-494.tapekit.org/?address=0x007fee34d1095c8b6be44a9030bf6305ea366848 (Document) 200
+[70643.2] GET https://1-2-494.tapekit.org/.tape/boot.js (Script) 200
+[70643.3] GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 (Script)
+[70643.4] GET https://1-2-494.tapekit.org/.tape/kernel/name.js (Script) 200
+[70643.5] GET https://1-2-494.tapekit.org/.tape/serve.js (Script) 200
+[70643.6] GET https://1-2-494.tapekit.org/.tape/kernel/config.js (Script) 200
+[70643.7] GET https://1-2-494.tapekit.org/.tape/kernel/i18n.js (Script) 200
+[10D37635CFA56117946C55B4E020AD6C] GET https://1-2-494.tapekit.org/?address=0x007fee34d1095c8b6be44a9030bf6305ea366848 (Document) 200
+[70643.54] GET https://1-2-494.tapekit.org/afterlight.json (Fetch) 200
+[70643.57] GET https://1-2-494.tapekit.org/favicon.ico (Other) 404
+[70643.61] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.62] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.63] POST https://eth.drpc.org/ (Fetch) 429
+[70643.64] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.65] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[31456AD00D85509970784823A2548FB6] OPTIONS https://ethereum-rpc.publicnode.com/ (Other) 204
+[70643.66] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.67] POST https://eth.drpc.org/ (Fetch) 429
+[70643.68] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.69] POST https://xlayerrpc.okx.com/ (Fetch)
+[12C757D636D7A65258B92E501238511A] OPTIONS https://ethereum-rpc.publicnode.com/ (Other) 204
+[BB4233BE1C584135C2469AF305EAFC62] OPTIONS https://eth.drpc.org/ (Other) 204
+[3B5B376CF1472BDE7853AFD26B52DC9E] OPTIONS https://ethereum-rpc.publicnode.com/ (Other) 204
+[15A5858A8A01FF31CE90E79619DDD22D] OPTIONS https://ethereum-rpc.publicnode.com/ (Other) 204
+[0C26EA13B312740EA91680925F6474A6] OPTIONS https://ethereum-rpc.publicnode.com/ (Other) 204
+[4280AEF017852889AB37DB5F2D7FBC1F] OPTIONS https://eth.drpc.org/ (Other) 204
+[FA6DBA2D2B98D25445A0D70B962C9714] OPTIONS https://ethereum-rpc.publicnode.com/ (Other) 204
+[B32784767E9B9DAC12A56746A5A8AB8B] OPTIONS https://xlayerrpc.okx.com/ (Other)
+[70643.70] GET https://1-2-494.tapekit.org/data/blast/contract-1/t00.afs (Fetch) 200
+[70643.71] GET https://1-2-494.tapekit.org/data/blast/contract-1/redeemers-0.afi (Fetch) 200
+[70643.83] POST https://rpc.xlayer.tech/ (Fetch) 200
+[70643.85] POST https://xlayerrpc.okx.com/ (Fetch)
+[70643.86] POST https://rpc.xlayer.tech/ (Fetch) 200
+[70643.87] POST https://xlayer.drpc.org/ (Fetch) 200
+[6D61BF99FEDFDE3AA3425DE91D0B55BC] OPTIONS https://xlayerrpc.okx.com/ (Other)
+[70643.92] POST https://rpc.xlayer.tech/ (Fetch) 200
+[70643.93] GET https://1-2-494.tapekit.org/data/blast/contract-2/t00.afs (Fetch) 200
+[70643.100] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.101] POST https://eth.drpc.org/ (Fetch) 429
+[70643.102] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.103] POST https://eth.drpc.org/ (Fetch) 429
+[70643.104] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.105] POST https://1rpc.io/eth (Fetch)
+[CE2B7E8270EDAC8BD24557DEDD6D11CA] OPTIONS https://1rpc.io/eth (Other)
+[70643.106] POST https://eth.drpc.org/ (Fetch) 429
+[CD8DBE5A18B57ABF9A266219275DC567] OPTIONS https://1rpc.io/eth (Other)
+[70643.107] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.108] POST https://1rpc.io/eth (Fetch)
+[70643.109] POST https://eth.drpc.org/ (Fetch) 429
+[70643.110] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.111] POST https://1rpc.io/eth (Fetch)
+[70643.112] POST https://eth.drpc.org/ (Fetch) 200
+[70643.113] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.114] POST https://1rpc.io/eth (Fetch)
+[70643.115] POST https://eth.drpc.org/ (Fetch) 200
+[70643.116] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.117] POST https://1rpc.io/eth (Fetch)
+[70643.118] POST https://eth.drpc.org/ (Fetch) 200
+[70643.119] POST https://ethereum-rpc.publicnode.com/ (Fetch) 200
+[70643.120] POST https://1rpc.io/eth (Fetch)
+[70643.121] POST https://eth.drpc.org/ (Fetch) 200
