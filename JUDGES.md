@@ -21,8 +21,10 @@ live checks*. Every result is labelled live on mainnet, simulated in your browse
 - a fresh browser with blast.io and every Afterlight host blocked recovered a real claim through TapeOut (observed);
 - several failures at once (registry gone, lying and dead nodes, throttled honest node): reader, CLI and both pages
   recover; impossible cases refuse (fork-based fault injection);
-- 1,000 simulated users under combined failures: 0% (original) → 97.1% → 100% with a verified mirror (simulated providers);
-- an archive copy recovers with X Layer blocked, and a corrupted copy is refused (local experiment);
+- 1,000 simulated users under combined failures: 0% (original) → 97.1% → 100% with a verified mirror (simulated
+  providers; no public mirror is deployed);
+- the portable archive on the GitHub Release, downloaded by a stranger and authenticated against the card read from
+  Ethereum, recovers a real claim with X Layer unreachable (observed); a corrupted copy is refused (local experiment);
 - an independent MerkleDistributor adapter built from the spec alone: 27/27; all 62,258 Polygon zkEVM pre-certificate
   withdrawals rebuilt from public logs, root identical to Ethereum's (observed).
 
@@ -41,4 +43,5 @@ publication. The live page's trust line and the card are authoritative.
 **Honest limits:** Polygon zkEVM is partial (pre-certificate withdrawals rebuilt but not yet searchable in the app;
 certificate payouts need Polygon's list). Capacity was measured against simulated providers. TapeOut's admin upgrades
 are detected and recoverable through the Lifeboat, not prevented. The package lives on X Layer; capsules and copies
-cover X Layer being unavailable.
+cover X Layer being unavailable: the tested off-X-Layer copy is the portable archive on the GitHub Release. No Arweave
+copy or public mirror is deployed; both are supported for later. The publisher holds no funds (all returned).

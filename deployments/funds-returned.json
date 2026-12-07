@@ -1,0 +1,51 @@
+{
+ "at": "2026-12-07T20:28:42.741Z",
+ "from": "0x9702796836EE10DB9906eEcee673D90C1E76A877",
+ "to": "0x2b10CDeD26F15B85039D07C85D5A259b9aEa5fD4",
+ "sent": true,
+ "results": [
+  {
+   "chain": "X Layer",
+   "txs": [
+    {
+     "what": "BEM",
+     "hash": "0xf643525a925aa79e419e85241ccc450bdc6cd56230ce01107eb7e89d08be104c",
+     "amount": "0.002435000 BEM"
+    },
+    {
+     "what": "OKB",
+     "hash": "0x982fbbe0249835328be2fb77761ed73b560ed6f0570165a6938f7d9582aa027a",
+     "amount": "0.009430831 OKB"
+    }
+   ],
+   "left": "0.000000000 OKB"
+  },
+  {
+   "chain": "BSC",
+   "txs": [
+    {
+     "what": "BEM",
+     "hash": "0x6b546f41bb08699d5af3fcc3d55d60331637e31d6b1d654f94232c350c3a59f3",
+     "amount": "0.002769980 BEM"
+    },
+    {
+     "what": "BNB",
+     "hash": "0xcb142fa3958bfe72810535a93df61e64b5028d7c3bbbcd604d85ea2c5c8a232a",
+     "amount": "0.000886374 BNB"
+    }
+   ],
+   "left": "0.000000000 BNB"
+  },
+  {
+   "chain": "Ethereum",
+   "txs": [
+    {
+     "what": "ETH",
+     "hash": "0xf93143173e720687f8eef41c88ff3613cb1058ae5b671823ba546db071f17bfb",
+     "amount": "0.000268699 ETH"
+    }
+   ],
+   "left": "0.000000000 ETH"
+  }
+ ]
+}

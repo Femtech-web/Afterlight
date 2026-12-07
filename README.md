@@ -26,6 +26,16 @@ mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 > bundled in `afterlight-sdk@1.0.0` on npm says "not yet published"; that line predates publication. The live page's
 > trust line, `afterlight verify` (its `seal` section) and the card below are always authoritative.
 
+## How it works
+
+![Afterlight system design: the package lives on X Layer through TapeOut, your device checks every file and rebuilds the proof, and Blast's contracts on Ethereum accept the root and pay the claim](docs/images/system-design.png)
+
+The package (every Blast record, the app, CLI and SDK) lives on X Layer through TapeOut, sealed so the files cannot
+be changed through TapeOut's normal path, with a Lifeboat index for rebuilding it without the registry or gateway.
+Your device checks every file against the manifest, rebuilds the proof and asks Blast's own contract on Ethereum,
+which pays the claim. The recovery card, anchored on Ethereum, says which package to trust; a saved capsule or the
+archive on the GitHub Release works if X Layer is down.
+
 ## Use it
 
 | You are | Start here |
@@ -49,7 +59,7 @@ against Ethereum.
 | A stranger can rebuild it from two values | The 11 KB reader rebuilt the whole release from the card values in 163 s; its CLI rebuilt all 65 trees and Ethereum accepted every root | observed, mainnet |
 | Real claims still work with Blast's site gone | A fresh browser, blast.io and every Afterlight host blocked, recovered a real claim through TapeOut's gateway in 27 s; forged claims rejected by Blast's own contract | observed, mainnet |
 | Several failures at once | SiteRegistry gone, a lying node first, a dead node, the only honest node slow and rate-limited, page from a saved file: reader, CLI, app and emergency page recover; no honest data / missing chunk / no Ethereum → refused, with a reason | fork-based fault injection |
-| Recovery at scale | 1,000 users under combined failures: original reader 0%, current 97.1%, with one verified mirror 100% (median 4.8 s); 10,000 users with a mirror 100% | simulated providers |
+| Recovery at scale | 1,000 users under combined failures: original reader 0%, current 97.1%, with one verified mirror 100% (median 4.8 s); 10,000 users with a mirror 100%. No public mirror is deployed, so this is capacity the design allows, not capacity in service | simulated providers |
 | Ethereum settlement | By value, unlikely to bottleneck; by count it can under congestion ([model](docs/results/settlement-model.json)) | modeled |
 | Altered data never pays | Five forged claims rejected by Ethereum; tampered files and transactions refused offline; mutation tests catch 15/15 emulated implementation defects | observed |
 | It generalises | An independent MerkleDistributor adapter, built from the spec alone, 27/27 end-to-end checks; all 62,258 Polygon zkEVM pre-certificate withdrawals rebuilt from public bridge logs, root identical to the one Ethereum recorded (13,271 unclaimed) | local chain; observed, mainnet reads |
@@ -70,12 +80,13 @@ Raw results: [`docs/results/`](docs/results). How each class is produced: [Bench
 
 Why not only conventional hosting, IPFS or Arweave: [COMPARISON](docs/COMPARISON.md). In short, TapeOut gives an
 executable package retrievable with nothing but EVM JSON-RPC, under an on-chain name and a seal nobody controls;
-Arweave is a good second copy ([PRESERVATION](docs/PRESERVATION.md)).
+Arweave would be a good second copy; it is supported but not deployed ([PRESERVATION](docs/PRESERVATION.md)).
 
 ## Limits, plainly
 
-- The package lives on X Layer. If X Layer stops, use a saved capsule or a copy elsewhere (mirrors, Arweave); both
-  verify against Ethereum the same way.
+- The package lives on X Layer. If X Layer stops, use a saved capsule or the portable archive on the GitHub Release
+  (tested with X Layer unreachable); both verify against Ethereum. Mirrors and Arweave are supported, but none is
+  deployed today.
 - TapeOut's admin keys can upgrade SiteRegistry, the container logic and the factory. The seal does not stop that;
   it stops anyone changing files through the normal path. Such a change is detected (pinned manifest) and the original
   bytes stay recoverable through the Lifeboat ([UPGRADEABILITY](docs/UPGRADEABILITY.md)).
@@ -97,10 +108,13 @@ Arweave is a good second copy ([PRESERVATION](docs/PRESERVATION.md)).
 | Seal | `0x335663164dadcf6fe79b1df78936d09bcbe3b48e` (AfterlightSeal) holds circuit #1 and pins container, processor, circuit, manifest and Lifeboat. Deployed in [`0x1893a3a4…a04d7d450`](https://web3.okx.com/explorer/xlayer/tx/0x1893a3a47990c4b4d01edf5507e6c13e48b75e45436fdd0798e4965a04d7d450) (block 77,903,588), circuit transferred in [`0xd6168f57…aecacbf38a6`](https://web3.okx.com/explorer/xlayer/tx/0xd6168f57abdd8509b2ceb69eaf0d6b6a3ce1522265a627798722aaecacbf38a6) (block 77,903,596); 0.0000117 OKB in total. Checked through two operators: the seal holds the circuit, its code is AfterlightSeal, every pin matches; the publisher's overwrite and delete of `index.html` and transfer of the circuit all succeeded in simulation one block before the seal and revert now ([evidence](docs/results/seal-mainnet.json), `scripts/verify/post-seal.ts`). What the seal does not stop: TapeOut's admin upgrades ([UPGRADEABILITY](docs/UPGRADEABILITY.md)) |
 | Recovery card | [`deployments/xlayer-card.md`](deployments/xlayer-card.md) ([JSON](deployments/xlayer-card.json)): processor, manifest, seal, Lifeboat head and index SHA-256, reader data contract `0x1a873716755d6a6f56ea30d92989a6f46b3398bd` (SHA-256 `0x8865b0cb…a7570e550`). From an empty folder, its printed commands rebuilt all 114 files in 64 s and Ethereum accepted all 65 roots ([evidence](docs/results/lifeboat/release-1.0.1-sealed-checks.json)) |
 | Card anchor on Ethereum | [`0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85`](https://etherscan.io/tx/0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85) (Ethereum block 26,580,654; 0.0000089 ETH): a 0-value transaction from the publisher `0x9702796836EE10DB9906eEcee673D90C1E76A877` to itself whose calldata is the card's canonical JSON (755 bytes, SHA-256 `0x5294bc4f…903e1907`). Checked through two Ethereum nodes and two X Layer operators: calldata equals the card; the same address created processor #494, minted circuit #1 and deployed and handed over the seal; the seal's pins and the reader match the card ([evidence](docs/results/card-anchor.json), `scripts/verify/card-anchor.ts`) |
-| Arweave copy | prepared, not uploaded: the package folder under a path manifest (usable as `?mirror=`) and the deterministic archive (61,562,880 bytes, SHA-256 `0x76b90f96…2a92719ce`, restored and verified with X Layer blocked), about 0.70 AR each |
+| Portable archive | `afterlight-package.tar` on the [GitHub Release v1.0.1](https://github.com/Femtech-web/Afterlight/releases/tag/v1.0.1) (61,562,880 bytes, SHA-256 `0x76b90f96da6687e6651c743a734d060c0f753b4b32e3924843fa5255a92719ce`), the whole sealed package in one deterministic file. Tested as a stranger: public download into an empty folder, card read from Ethereum, `afterlight.json` matches it; then with X Layer, TapeKit, GitHub and blast.io unreachable, the archive's own CLI rebuilt all 65 roots (Ethereum accepted every one) and its app recovered a real claim ([evidence](docs/results/lifeboat/archive-from-github-release-1.0.1.json)) |
+| Arweave | **not deployed.** Arweave is a supported future distribution option: `scripts/deploy/arweave.sh` and `scripts/verify/arweave-copy.ts` are prepared but have never run, so no Arweave copy and no public mirror exist |
 | Checked against 1.0.1 | after sealing: fresh browser through TapeKit shows *Sealed*, the Lifeboat page rebuilds from the seal's pins, *Run all live checks* 7/7; before: mainnet walkaway (20.0 s, forged claims rejected); `/?lite` first visit (22 s); stranger's cold start and combined failures (see `docs/results/lifeboat/`). Against 1.0.0 (same code): phone, wallet hand-off, SDK example from npm, from the GitHub Release and from the rebuilt package, archive copy with X Layer blocked |
 | Publication | 1.0.1: 36 transactions, 0.00335 OKB. Superseded Lifeboat heads (genuine but older builds) include `0xadf6d6d4…6bae90b7` (release 1.0.0); only the card above identifies the sealed release. `docs/*.md` in this repository are kept byte-identical to the sealed package, so they still describe the seal as pending (a package cannot contain its own seal); the live page reads the seal from X Layer |
-| Public artifacts | npm [`afterlight-sdk`](https://www.npmjs.com/package/afterlight-sdk) 1.0.0; GitHub Releases [v1.0.0](https://github.com/Femtech-web/Afterlight/releases/tag/v1.0.0) and v1.0.1 (`scripts/release/build.mjs`, with `SHA256SUMS`) |
+| Public artifacts | npm [`afterlight-sdk`](https://www.npmjs.com/package/afterlight-sdk) 1.0.0; GitHub Releases [v1.0.0](https://github.com/Femtech-web/Afterlight/releases/tag/v1.0.0) and [v1.0.1](https://github.com/Femtech-web/Afterlight/releases/tag/v1.0.1) (app, emergency page, CLI, reader, manifest, SDK, example, recovery card, portable archive; `SHA256SUMS`) |
+| Source | tag `v1.0.1-source`: the first commit that includes the package build scripts (`scripts/build/`, previously excluded by a too-broad ignore rule). The `v1.0.1` tag (`7edea83`) is kept as published; it lacks those scripts and an older `docs/RUNBOOK.md`, so it cannot rebuild the package. See *Reproduce* |
+| Publisher | holds nothing: after the seal and the anchor, every remaining balance (OKB and BEM on X Layer, BNB and BEM on BSC, ETH on Ethereum) was returned to the owner ([transactions](deployments/funds-returned.json)) |
 
 **Authenticate a card you were given.** Read the anchored card from Ethereum with any node and compare it with yours
 (same values, key order aside); the sender must be `0x9702796836EE10DB9906eEcee673D90C1E76A877`, the address that
@@ -112,10 +126,28 @@ curl -s -X POST https://ethereum-rpc.publicnode.com -H 'content-type: applicatio
 
 ## Reproduce
 
+**The sealed package from source** (tag `v1.0.1-source`). Inputs not in git come from public files: the claim-set list
+from the release's `afterlight.json`, and the raw-mirror checksums committed in `docs/results/`.
+
+```
+git clone --recursive https://github.com/Femtech-web/Afterlight && cd Afterlight && git checkout v1.0.1-source
+npm ci --ignore-scripts && (cd contracts/evm && forge build)
+mkdir -p build archive/raw/blast-2026-12-05 && cp docs/results/blast-raw-SHA256SUMS archive/raw/blast-2026-12-05/SHA256SUMS
+curl -sL https://github.com/Femtech-web/Afterlight/releases/download/v1.0.1/afterlight.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>require("fs").writeFileSync("build/claimsets.json",JSON.stringify(JSON.parse(s).claimSets)))'
+AFTERLIGHT_BUILD_ID=ARaMWCbz44O1gAUYtGc-t node --import tsx scripts/build/package.ts build/repro
+```
+
+From a fresh clone, every code and document file (`afterlight.mjs`, `recover.html`, `lifeboat.mjs`, the SDK, the
+example, all docs) is byte-identical to the sealed package. `index.html` differs only in one webpack module ID and one
+chunk name, which Next.js derives from the absolute build folder. Built in the original folder, it is identical too,
+and so is the manifest (`0x32d018f3…31b9`). The data segments are not rebuilt this way; their correctness comes from
+`verify` below: every root rebuilt and accepted by Ethereum.
+
+**Everything else:**
+
 ```
 npm ci --ignore-scripts
 npm test                                                 # format, Lifeboat, RPC, capsule, SDK and transaction tests
-AFTERLIGHT_BUILD_ID=ARaMWCbz44O1gAUYtGc-t node --import tsx scripts/build/package.ts   # the sealed package: manifest 0x32d018f3…31b9 (from main at f1b412c or later; the v1.0.1 tag predates the doc restore)
 node build/package/afterlight.mjs verify --dir build/package   # 65/65 roots rebuilt and accepted by Ethereum
 node --import tsx scripts/verify/rebuild-raw.ts          # 65/65 from raw blast.io files
 node --import tsx scripts/verify/mutants.ts              # mutation tests against both verifiers
