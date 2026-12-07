@@ -31,11 +31,15 @@ publisher funded; **publication and sealing are separate approval decisions.**
 
 **Mainnet run, 2026-12-06** (processor #494, circuit 1, container `0xC3A9…5a42`, name `1.2.494.tape`): the first publish of the 60 MB package took 2,569 transactions across several resumed runs (a lost network, a session restart, and once "unsettled top-level await" with no error; each resume replanned from chain state and resent nothing already confirmed). OKX's endpoint was unreachable from the operator machine that evening, so `--rpc https://rpc.xlayer.tech` and `--operators https://rpc.xlayer.tech,https://xlayer.drpc.org` were used. Later republishes changed only what was rebuilt: twice `index.html` (28 transactions, 0.00297 OKB each), then `index.html` and `afterlight.mjs` (39 transactions, 0.00411 OKB). The verify step's dRPC pass was rate-limited once (HTTP 429) after a day of full reads; with 8 retry rounds per provider it passed. Then, after the 12-07 release hardening, the final republish: 44 transactions, 0.00437 OKB (changed: both pages, the CLI, the reader, `RECOVER.md`, the manifest). **Final release: manifest `0x9fa286db…3d947bcf0`, 88 files, verified through rpc.xlayer.tech and dRPC at block 77,870,844; Lifeboat head `0x7a6416b7f003bdcec686e9ebafd68b19946db4e0`, index `0x3641a7f1…15cc662e` (2,598 chunks).** Standalone-reader cold start (163 s, 65/65 roots on Ethereum) and the mainnet walkaway (27 s, all forged claims rejected) pass ([evidence](results/lifeboat/)). Not sealed.
 
+**Release 1.0.0 (2026-12-07):** manifest `0xac0c2b5d…b8863cec`, 114 files (adds the emergency page's fix, the
+developer kit and the docs), 77 transactions, 0.00617 OKB; verified through rpc.xlayer.tech and dRPC at block
+77,881,340; Lifeboat head `0xadf6d6d4842b30ca1e61fed3ded4422d6bae90b7`, index `0xc1ddb768…0452cd`. Not sealed.
+
 **Provisional builds stay readable; only the seal and the card define the release.** Earlier Lifeboat indexes are
 immutable data contracts and remain on X Layer: heads `0x075a7250…19d03` (manifest `0x5dd14216…`) and
-`0xba8276b6…d1e60b2c` (manifest `0xa6571c29…`). Each still rebuilds a genuine but superseded build, and readers verify
-each against its own hashes. The canonical package is the one the seal pins after sealing (`0x9fa286db…3d947bcf0`
-unless it changes again), and the recovery card printed from that seal is the only identifier to share.
+`0xba8276b6…d1e60b2c` (manifest `0xa6571c29…`), `0x7a6416b7…946db4e0` (manifest `0x9fa286db…`). Each still rebuilds a genuine but superseded build, and readers verify
+each against its own hashes. The canonical package is the one the seal pins after sealing (`0xac0c2b5d…b8863cec`,
+release 1.0.0, unless it changes again), and the recovery card printed from that seal is the only identifier to share.
 
 ## 2. Independent verification (anyone, after publication)
 

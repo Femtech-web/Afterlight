@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-07T13:51:14Z",
+ "release": "1.0.0",
+ "manifestSha256": "0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec",
+ "sealed": false,
+ "publication": { "files": 114, "txs": 77, "feeWei": "6166777528338861", "verifiedAtBlock": 77881340, "operators": ["https://rpc.xlayer.tech", "https://xlayer.drpc.org"] },
+ "lifeboat": { "head": "0xadf6d6d4842b30ca1e61fed3ded4422d6bae90b7", "indexSha256": "0xc1ddb768c6cc5691ee63586b1bdb36d42192034f33696dbfb137137fe00452cd", "indexBytes": 60247, "chunks": 2632, "deployGas": "13251322", "readBackSeconds": 73.728 },
+ "coldStart": { "evidence": "observed", "rebuildSeconds": 77, "manifestMatches": true, "readerIdentical": true, "verify": { "trees": 65, "rootsAcceptedOnEthereum": 65, "seconds": 27 }, "cliVersion": "afterlight 1.0.0", "sdkExampleFromRebuiltPackage": "simulation ok, checkBeforeSigning ok, capsule 1717 bytes" },
+ "walkaway": { "evidence": "observed", "dir": "docs/results/walkaway/mainnet-release-1.0.0-2026-12-07T13-42-11-580Z", "secondsToRecovery": 20.71, "allForgedRejected": true, "blockedHostsInLog": [] },
+ "liteFirstVisit": { "evidence": "observed", "url": "https://1-2-494.tapekit.org/?lite&address=0x007f…6848", "seconds": 33, "landedOn": "/recover.html", "result": "Ethereum would pay 0.340328 ETH" },
+ "gatewayViews": { "evidence": "observed", "lifeboatRebuildSeconds": 4.0, "sameManifest": true, "sdkPlaygroundSteps": 5, "proofChecks": "all pass; Lifeboat check waits for the seal" },
+ "phone": { "evidence": "observed", "device": "iPhone 14 emulation", "freshVisitToEthereumAnswerSeconds": 36, "horizontalOverflow": false },
+ "combinedFailure": { "evidence": "fork-based fault injection", "pass": "8/8", "file": "docs/results/lifeboat/" }
+}

@@ -15,8 +15,8 @@ mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 
 > **Release 1.0.0 on X Layer mainnet:** `tape://1.2.494.tape` · [https://1-2-494.tapekit.org/](https://1-2-494.tapekit.org/)
 > (lightweight page: `/?lite`). Processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` (Afterlight's own, #494),
-> container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42`. Release identity (manifest, Lifeboat, seal): see
-> [Release](#release). The live page always says whether it is sealed.
+> container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42`. Manifest `0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec`
+> (114 files, verified through two operators at block 77,881,340). The live page always says whether it is sealed.
 
 ## Use it
 
@@ -84,7 +84,10 @@ Arweave is a good second copy ([PRESERVATION](docs/PRESERVATION.md)).
 | | |
 |---|---|
 | Version | 1.0.0 (app, emergency page, CLI `afterlight --version`, SDK `afterlight-sdk@1.0.0`) |
-| Manifest SHA-256 | see the live page or `docs/RUNBOOK.md` (updated at each publication) |
+| Manifest SHA-256 | `0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec` (114 files; every file identical through rpc.xlayer.tech and dRPC at X Layer block 77,881,340) |
+| Lifeboat | head `0xadf6d6d4842b30ca1e61fed3ded4422d6bae90b7`, index SHA-256 `0xc1ddb768c6cc5691ee63586b1bdb36d42192034f33696dbfb137137fe00452cd` (2,632 chunk contracts) |
+| Seal | not yet; once sealed, the seal address and the recovery card are added here and anchored on Ethereum |
+| Checked against this exact release | stranger's cold start (77 s rebuild, 65/65 roots on Ethereum); mainnet walkaway (20.7 s, forged claims rejected); combined failures 8/8; `/?lite` first visit; phone; wallet handoff; SDK example from the rebuilt package and from the npm tarball |
 | GitHub Release assets | `scripts/release/build.mjs` builds them with `SHA256SUMS`: app, emergency page, CLI, reader, manifest, SDK bundle and tarball |
 
 ## Reproduce
