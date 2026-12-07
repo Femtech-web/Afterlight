@@ -5,6 +5,7 @@ The recovery card is the root of trust; everything below can be checked against 
 | | |
 |---|---|
 | App | https://1-2-494.tapekit.org/ (`tape://1.2.494.tape`) · lightweight page `/?lite` |
+| Demo video | https://youtu.be/A1fL_-MC0to |
 | Processor | `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` (Afterlight, #494, supply cap 1) · circuit `1` |
 | Container | `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` |
 | Manifest SHA-256 | `0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9` (114 files) |

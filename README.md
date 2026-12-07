@@ -14,6 +14,8 @@ claim deadline, but every claim needs a Merkle proof built from 2,212,140 record
 preserved every record, checked all 65 trees against the roots Blast's contract accepts, and published them on X Layer
 mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 
+**▶ Demo video:** [youtu.be/A1fL_-MC0to](https://youtu.be/A1fL_-MC0to)
+
 > **Release 1.0.1 on X Layer mainnet:** `tape://1.2.494.tape` · [https://1-2-494.tapekit.org/](https://1-2-494.tapekit.org/)
 > (lightweight page: `/?lite`). Processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` (Afterlight's own, #494),
 > container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42`. Manifest `0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9`

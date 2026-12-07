@@ -9,7 +9,7 @@ live checks*. Every result is labelled live on mainnet, simulated in your browse
 | **Innovation** | Recovery that outlives the app: data, proof logic and the app itself in one TapeOut package; the **Lifeboat** rebuilds a TapeOut site from its immutable chunk contracts without the registry or gateway; a seal that removes the publisher's write access | Lifeboat page (live on mainnet, incl. COIN-OP); Check our claims |
 | **Ecosystem integration** | Afterlight's own processor (#494, supply cap 1), DeWEB container, SiteRegistry chunk storage, TapeKit delivery, DomainBinding name, AfterlightSeal; Lifeboat is a reusable TapeOut developer tool | README "Why TapeOut is central"; Lifeboat page |
 | **Product readiness and UX** | Live on X Layer mainnet; recovery in four plain steps with no wallet needed to check; a 123 KB emergency page (`/?lite`); SDK on npm (`afterlight-sdk`); CLI and 11 KB reader in the package and the GitHub Release; docs inside the app | Recover, Developers, Docs |
-| **Demo video** | Human-narrated: a real Blast claim recovered and verified, the Walkaway Test, forged claims rejected by Ethereum, the Lifeboat, the SDK | *(link)* |
+| **Demo video** | Human-narrated: a real Blast claim checked and simulated by Ethereum, the Walkaway Test, forged claims rejected by Ethereum, the seal and the Lifeboat, a cold start from the recovery card, the SDK | [youtu.be/A1fL_-MC0to](https://youtu.be/A1fL_-MC0to) |
 
 **Independently verifiable** (raw results in [`docs/results/`](docs/results)):
 - all 65 Blast trees rebuilt five ways and accepted by Blast's contract on Ethereum;
