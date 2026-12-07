@@ -6,6 +6,7 @@
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { encodeDeployData, type Hex } from "viem";
@@ -20,7 +21,7 @@ const BLOCK = "github.com,githubusercontent.com,tapekit.org,blast.io,polygon.tec
 const exec = promisify(execFile);
 const rpcCall = async (method: string, params: unknown[]) => (await (await fetch(rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json()).result;
 
-const home = mkdtempSync("/private/tmp/claude-501/-Users-mac-work-web3/a85b4d67-02f9-4c6a-a45c-f5c162bbffce/scratchpad/fresh-user-");
+const home = mkdtempSync(join(tmpdir(), "fresh-user-"));
 const results: Record<string, unknown> = { at: new Date().toISOString(), card: { seal: card.seal, processor: card.processor, manifestSha256: card.manifestSha256, reader: card.reader }, folderAtStart: readdirSync(home) };
 const snap = await rpcCall("evm_snapshot", []);
 await rpcCall("anvil_setCode", ["0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6", "0x"]);

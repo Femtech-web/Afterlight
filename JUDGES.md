@@ -6,7 +6,7 @@ live checks*. Every result is labelled live on mainnet, simulated in your browse
 | Criterion | What Afterlight brings | See it |
 |---|---|---|
 | **User value and commercial potential** | Blast's recovery contracts still hold about 9,250 ETH and 8.8M DAI, payable only with proofs from 2.2M records blast.io served; Afterlight keeps them recoverable without blast.io. Users pay nothing. Proposed model: protocols and ecosystems pay to have their recovery path preserved (or fund it through grants); wallets integrate the free SDK. No commercial traction or recovered funds are claimed: we demonstrate entitlements and Ethereum's simulation of real claims | Home, Recover; [OUTREACH](docs/OUTREACH.md) on who is unclaimed and why |
-| **Innovation** | Recovery that outlives the app: data, proof logic and the app itself in one TapeOut package; the **Lifeboat** rebuilds any TapeOut site from its immutable chunk contracts without the registry or gateway; a seal nobody controls | Lifeboat page (live on mainnet, incl. COIN-OP); Check our claims |
+| **Innovation** | Recovery that outlives the app: data, proof logic and the app itself in one TapeOut package; the **Lifeboat** rebuilds a TapeOut site from its immutable chunk contracts without the registry or gateway; a seal that removes the publisher's write access | Lifeboat page (live on mainnet, incl. COIN-OP); Check our claims |
 | **Ecosystem integration** | Afterlight's own processor (#494, supply cap 1), DeWEB container, SiteRegistry chunk storage, TapeKit delivery, DomainBinding name, AfterlightSeal; Lifeboat is a reusable TapeOut developer tool | README "Why TapeOut is central"; Lifeboat page |
 | **Product readiness and UX** | Live on X Layer mainnet; recovery in four plain steps with no wallet needed to check; a 123 KB emergency page (`/?lite`); SDK on npm (`afterlight-sdk`); CLI and 11 KB reader in the package and the GitHub Release; docs inside the app | Recover, Developers, Docs |
 | **Demo video** | Human-narrated: a real Blast claim recovered and verified, the Walkaway Test, forged claims rejected by Ethereum, the Lifeboat, the SDK | *(link)* |
@@ -36,7 +36,7 @@ container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` · name `1.2.494.tape` ·
 `0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85` by the same publisher address that created the
 processor and the seal ([check](docs/results/card-anchor.json)) · SDK `afterlight-sdk@1.0.0` on npm.
 
-**Reading the docs:** documents inside the sealed package were written before sealing and cannot change, so some say
+**Reading the docs:** documents inside the sealed package were written before sealing and are fixed by the seal, so some say
 "not sealed" or name release 1.0.0; the seal pins 1.0.1. The npm package's bundled README predates its own
 publication. The live page's trust line and the card are authoritative.
 

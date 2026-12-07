@@ -5,11 +5,12 @@
 When a blockchain or app shuts down, its users' money is often still claimable from a contract on Ethereum, but only
 with data and a website that the operator stops running. Afterlight is reusable recovery infrastructure that outlives
 the app: it preserves the claim data, the logic that rebuilds proofs and the recovery app itself on **X Layer through
-TapeOut**, so anyone can still check and claim, with no server and nobody's permission.
+TapeOut**, so anyone can still check what is claimable, and the account (or a wallet it approved) can claim, with no
+server and no one's permission.
 
 **Blast is the first complete, independently verified case.** Blast's L2 shut down on 4 November 2026. Its BlastExit
-contracts on Ethereum still hold about 9,260 ETH and 8.8 million DAI (live figure in the app) and pay any valid claim
-forever, but every claim needs a Merkle proof built from 2,212,140 records that only blast.io served. Afterlight
+contracts on Ethereum still hold about 9,250 ETH and 8.8 million DAI (live figure in the app) and have no programmed
+claim deadline, but every claim needs a Merkle proof built from 2,212,140 records that only blast.io served. Afterlight
 preserved every record, checked all 65 trees against the roots Blast's contract accepts, and published them on X Layer
 mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 
@@ -21,7 +22,7 @@ mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 
 > **Current status (2026-12-07):** release 1.0.1 is **sealed** (seal `0x3356…b48e`) and its recovery card is
 > **anchored on Ethereum** (tx [`0xdebcf82d…aaa5dd85`](https://etherscan.io/tx/0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85)).
-> The docs inside the sealed package were written before sealing and cannot change: where they say "not sealed" or name
+> The docs inside the sealed package were written before sealing and are fixed by the seal: where they say "not sealed" or name
 > release 1.0.0 (`0xac0c…3cec`) as the package the seal would pin, the seal in fact pins 1.0.1 (`0x32d0…31b9`). The README
 > bundled in `afterlight-sdk@1.0.0` on npm says "not yet published"; that line predates publication. The live page's
 > trust line, `afterlight verify` (its `seal` section) and the card below are always authoritative.
@@ -43,7 +44,7 @@ archive on the GitHub Release works if X Layer is down.
 | **Someone with funds on Blast** | Open the app → *Recover* → paste your address. You see what you can claim, a proof rebuilt on your device, Ethereum's own simulation and the exact transaction in plain words; save a 2 KB recovery capsule; claim from your own wallet. No seed phrase, no fee, no Afterlight server. *Try it with a real Blast account (read-only)* needs no wallet at all. |
 | **A wallet or app developer** | The app's *Developers* page runs the SDK live. Install: `npm install afterlight-sdk` or `sdk/afterlight-sdk.mjs` from the package on X Layer; runnable example `examples/wallet-integration.mjs`. [SDK guide](docs/SDK.md) |
 | **A protocol or ecosystem team** | [Protocol onboarding](docs/PROTOCOLS.md): data → adapter → package → validation against your contract → TapeOut → Lifeboat, seal, card. An adapter for a protocol we never saw was built independently from the spec alone (27/27 checks). |
-| **A TapeOut developer** | The app's *Lifeboat* page inspects any TapeOut site live (COIN-OP pre-filled) and rebuilds its files from their chunk contracts. [Lifeboat guide](docs/LIFEBOAT.md) |
+| **A TapeOut developer** | The app's *Lifeboat* page inspects a TapeOut site live (COIN-OP pre-filled) and rebuilds its files from their chunk contracts. [Lifeboat guide](docs/LIFEBOAT.md) |
 | **A reviewer or judge** | The app's *Check our claims* page runs the Walkaway Test in your browser, each check labelled live, simulated-in-browser or recorded. [Guarantees and evidence](docs/GUARANTEES.md) |
 
 Everything above also works from the package itself, with no GitHub and no Afterlight host: the 11 KB reader
@@ -75,11 +76,11 @@ Raw results: [`docs/results/`](docs/results). How each class is produced: [Bench
 | **SiteRegistry and chunk contracts** | Every file stored on X Layer in 24 KB immutable chunk contracts with its SHA-256 |
 | **TapeKit** | Serves the package to ordinary browsers, checking every byte against its on-chain hash |
 | **Own processor** | "Afterlight" (#494), supply cap 1: it can only ever have circuit #1, so nobody can publish a look-alike under it |
-| **AfterlightSeal** | Takes the circuit for good, so nobody (us included) can change files; pins the manifest and the Lifeboat |
-| **Lifeboat** | An index of every file's chunk contracts, so the package can be rebuilt even if SiteRegistry, names or gateways change or disappear. Reusable for any TapeOut site |
+| **AfterlightSeal** | Takes the circuit for good, so the publisher (us included) can no longer change the files; pins the manifest and the Lifeboat. TapeOut's own contracts stay upgradeable by its admins; see *Limits* |
+| **Lifeboat** | An index of every file's chunk contracts, so the package can be rebuilt even if SiteRegistry, names or gateways change or disappear. Reusable for other TapeOut DeWEB sites whose files sit in SiteRegistry chunk contracts, if the index is built while SiteRegistry still lists them (tried read-only on COIN-OP) |
 
 Why not only conventional hosting, IPFS or Arweave: [COMPARISON](docs/COMPARISON.md). In short, TapeOut gives an
-executable package retrievable with nothing but EVM JSON-RPC, under an on-chain name and a seal nobody controls;
+executable package retrievable with nothing but EVM JSON-RPC, under an on-chain name and a seal that removes the publisher's write access;
 Arweave would be a good second copy; it is supported but not deployed ([PRESERVATION](docs/PRESERVATION.md)).
 
 ## Limits, plainly
@@ -91,6 +92,11 @@ Arweave would be a good second copy; it is supported but not deployed ([PRESERVA
   it stops anyone changing files through the normal path. Such a change is detected (pinned manifest) and the original
   bytes stay recoverable through the Lifeboat ([UPGRADEABILITY](docs/UPGRADEABILITY.md)).
 - Claims need an Ethereum node and gas; what is claimable is decided by each protocol's contract, never by Afterlight.
+- Privacy: finding entitlements happens on your device. Your address goes only to the Ethereum node you use, for the
+  status check and the claim simulation. X Layer nodes, the gateway or a mirror see which data segment is fetched
+  (one of about 65 trees, each covering tens of thousands of accounts), not the address. Every provider sees your IP
+  address, as with any website. The app's shorter wording ("only an Ethereum node sees the address") predates this
+  note.
 - Polygon zkEVM is partial: ordinary pre-certificate withdrawals are fully rebuilt and verified but not yet searchable in
   the app; shutdown-certificate payouts need the list of addresses holding value at shutdown, which only a chain replay
   or Polygon can provide ([POLYGON-ZKEVM](docs/POLYGON-ZKEVM.md)).

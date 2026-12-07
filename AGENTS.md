@@ -22,11 +22,10 @@ published through TapeOut DeWEB on X Layer. Reference case: Blast's BlastExit cl
 - `archive/` (git-ignored): the raw blast.io mirror and tarball. `build/` (git-ignored): built packages.
 
 ## Rules
-- Never spend mainnet funds, publish or seal without the user's explicit approval. Sealing is irreversible.
-- Never print or commit keys; `.secrets/` and `private-notes/` stay git-ignored.
-- Never send anything to external parties (Blast, Polygon, TapeOut) without approval.
+- Mainnet spending, publishing and sealing are deliberate maintainer operations. Sealing is irreversible.
+- Never print or commit keys; `.secrets/` stays git-ignored.
 - No bulk crawling of third-party APIs.
-- Lean comments; no "Co-Authored-By" trailer in commits.
+- Lean comments.
 - Claims in docs must match `docs/results/`. Re-measure rather than repeat old numbers.
 
 ## Commands
