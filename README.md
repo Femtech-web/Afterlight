@@ -19,6 +19,13 @@ mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 > (114 files, verified through two operators at block 77,902,095). **Sealed** by `0x335663164dadcf6fe79b1df78936d09bcbe3b48e`;
 > recovery card: [`deployments/xlayer-card.md`](deployments/xlayer-card.md).
 
+> **Current status (2026-12-07):** release 1.0.1 is **sealed** (seal `0x3356…b48e`) and its recovery card is
+> **anchored on Ethereum** (tx [`0xdebcf82d…aaa5dd85`](https://etherscan.io/tx/0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85)).
+> The docs inside the sealed package were written before sealing and cannot change: where they say "not sealed" or name
+> release 1.0.0 (`0xac0c…3cec`) as the package the seal would pin, the seal in fact pins 1.0.1 (`0x32d0…31b9`). The README
+> bundled in `afterlight-sdk@1.0.0` on npm says "not yet published"; that line predates publication. The live page's
+> trust line, `afterlight verify` (its `seal` section) and the card below are always authoritative.
+
 ## Use it
 
 | You are | Start here |
@@ -89,18 +96,26 @@ Arweave is a good second copy ([PRESERVATION](docs/PRESERVATION.md)).
 | Lifeboat | head `0x183196be172dc4dd36e62d337d5a947654a0fcc5`, index SHA-256 `0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75` (2,632 chunk contracts) |
 | Seal | `0x335663164dadcf6fe79b1df78936d09bcbe3b48e` (AfterlightSeal) holds circuit #1 and pins container, processor, circuit, manifest and Lifeboat. Deployed in [`0x1893a3a4…a04d7d450`](https://web3.okx.com/explorer/xlayer/tx/0x1893a3a47990c4b4d01edf5507e6c13e48b75e45436fdd0798e4965a04d7d450) (block 77,903,588), circuit transferred in [`0xd6168f57…aecacbf38a6`](https://web3.okx.com/explorer/xlayer/tx/0xd6168f57abdd8509b2ceb69eaf0d6b6a3ce1522265a627798722aaecacbf38a6) (block 77,903,596); 0.0000117 OKB in total. Checked through two operators: the seal holds the circuit, its code is AfterlightSeal, every pin matches; the publisher's overwrite and delete of `index.html` and transfer of the circuit all succeeded in simulation one block before the seal and revert now ([evidence](docs/results/seal-mainnet.json), `scripts/verify/post-seal.ts`). What the seal does not stop: TapeOut's admin upgrades ([UPGRADEABILITY](docs/UPGRADEABILITY.md)) |
 | Recovery card | [`deployments/xlayer-card.md`](deployments/xlayer-card.md) ([JSON](deployments/xlayer-card.json)): processor, manifest, seal, Lifeboat head and index SHA-256, reader data contract `0x1a873716755d6a6f56ea30d92989a6f46b3398bd` (SHA-256 `0x8865b0cb…a7570e550`). From an empty folder, its printed commands rebuilt all 114 files in 64 s and Ethereum accepted all 65 roots ([evidence](docs/results/lifeboat/release-1.0.1-sealed-checks.json)) |
-| Card anchor on Ethereum | prepared and simulated, not sent: one 0-value self-transaction carrying the 755-byte card, 51,592 gas, at most 0.0000092 ETH at the quoted fee |
+| Card anchor on Ethereum | [`0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85`](https://etherscan.io/tx/0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85) (Ethereum block 26,580,654; 0.0000089 ETH): a 0-value transaction from the publisher `0x9702796836EE10DB9906eEcee673D90C1E76A877` to itself whose calldata is the card's canonical JSON (755 bytes, SHA-256 `0x5294bc4f…903e1907`). Checked through two Ethereum nodes and two X Layer operators: calldata equals the card; the same address created processor #494, minted circuit #1 and deployed and handed over the seal; the seal's pins and the reader match the card ([evidence](docs/results/card-anchor.json), `scripts/verify/card-anchor.ts`) |
 | Arweave copy | prepared, not uploaded: the package folder under a path manifest (usable as `?mirror=`) and the deterministic archive (61,562,880 bytes, SHA-256 `0x76b90f96…2a92719ce`, restored and verified with X Layer blocked), about 0.70 AR each |
 | Checked against 1.0.1 | after sealing: fresh browser through TapeKit shows *Sealed*, the Lifeboat page rebuilds from the seal's pins, *Run all live checks* 7/7; before: mainnet walkaway (20.0 s, forged claims rejected); `/?lite` first visit (22 s); stranger's cold start and combined failures (see `docs/results/lifeboat/`). Against 1.0.0 (same code): phone, wallet hand-off, SDK example from npm, from the GitHub Release and from the rebuilt package, archive copy with X Layer blocked |
 | Publication | 1.0.1: 36 transactions, 0.00335 OKB. Superseded Lifeboat heads (genuine but older builds) include `0xadf6d6d4…6bae90b7` (release 1.0.0); only the card above identifies the sealed release. `docs/*.md` in this repository are kept byte-identical to the sealed package, so they still describe the seal as pending (a package cannot contain its own seal); the live page reads the seal from X Layer |
 | Public artifacts | npm [`afterlight-sdk`](https://www.npmjs.com/package/afterlight-sdk) 1.0.0; GitHub Releases [v1.0.0](https://github.com/Femtech-web/Afterlight/releases/tag/v1.0.0) and v1.0.1 (`scripts/release/build.mjs`, with `SHA256SUMS`) |
+
+**Authenticate a card you were given.** Read the anchored card from Ethereum with any node and compare it with yours
+(same values, key order aside); the sender must be `0x9702796836EE10DB9906eEcee673D90C1E76A877`, the address that
+created processor #494 and the seal on X Layer:
+
+```
+curl -s -X POST https://ethereum-rpc.publicnode.com -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_getTransactionByHash","params":["0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85"]}' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const t=JSON.parse(s).result;console.error("from",t.from);console.log(JSON.stringify(JSON.parse(Buffer.from(t.input.slice(2),"hex")),null,1))})'
+```
 
 ## Reproduce
 
 ```
 npm ci --ignore-scripts
 npm test                                                 # format, Lifeboat, RPC, capsule, SDK and transaction tests
-AFTERLIGHT_BUILD_ID=ARaMWCbz44O1gAUYtGc-t node --import tsx scripts/build/package.ts   # the sealed package: manifest 0x32d018f3…31b9
+AFTERLIGHT_BUILD_ID=ARaMWCbz44O1gAUYtGc-t node --import tsx scripts/build/package.ts   # the sealed package: manifest 0x32d018f3…31b9 (from main at f1b412c or later; the v1.0.1 tag predates the doc restore)
 node build/package/afterlight.mjs verify --dir build/package   # 65/65 roots rebuilt and accepted by Ethereum
 node --import tsx scripts/verify/rebuild-raw.ts          # 65/65 from raw blast.io files
 node --import tsx scripts/verify/mutants.ts              # mutation tests against both verifiers

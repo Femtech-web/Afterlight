@@ -1,0 +1,55 @@
+{
+ "anchorTx": "0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85",
+ "cardSha256": "0x5294bc4fb8dd69f18354d8e80b1f0c202f4caf0498f677220214ccda903e1907",
+ "cardBytes": 755,
+ "publisher": "0x9702796836ee10db9906eecee673d90c1e76a877",
+ "ethereum": {
+  "https://ethereum-rpc.publicnode.com": {
+   "block": 26580654,
+   "status": "success",
+   "from": "0x9702796836ee10db9906eecee673d90c1e76a877",
+   "selfTransaction": true,
+   "value": "0",
+   "calldataIsCanonicalCard": true,
+   "calldataSha256": "0x5294bc4fb8dd69f18354d8e80b1f0c202f4caf0498f677220214ccda903e1907",
+   "feeEth": 0.0000089130232832
+  },
+  "https://eth.drpc.org": {
+   "block": 26580654,
+   "status": "success",
+   "from": "0x9702796836ee10db9906eecee673d90c1e76a877",
+   "selfTransaction": true,
+   "value": "0",
+   "calldataIsCanonicalCard": true,
+   "calldataSha256": "0x5294bc4fb8dd69f18354d8e80b1f0c202f4caf0498f677220214ccda903e1907",
+   "feeEth": 0.0000089130232832
+  }
+ },
+ "xlayer": {
+  "https://rpc.xlayer.tech": {
+   "senders": {
+    "processorTx": "0x9702796836ee10db9906eecee673d90c1e76a877",
+    "mintTx": "0x9702796836ee10db9906eecee673d90c1e76a877",
+    "sealDeployTx": "0x9702796836ee10db9906eecee673d90c1e76a877",
+    "sealTransferTx": "0x9702796836ee10db9906eecee673d90c1e76a877"
+   },
+   "anchorSenderCreatedProcessorAndSeal": true,
+   "holderIsSeal": true,
+   "sealPinsCard": true,
+   "readerMatchesCard": true
+  },
+  "https://xlayer.drpc.org": {
+   "senders": {
+    "processorTx": "0x9702796836ee10db9906eecee673d90c1e76a877",
+    "mintTx": "0x9702796836ee10db9906eecee673d90c1e76a877",
+    "sealDeployTx": "0x9702796836ee10db9906eecee673d90c1e76a877",
+    "sealTransferTx": "0x9702796836ee10db9906eecee673d90c1e76a877"
+   },
+   "anchorSenderCreatedProcessorAndSeal": true,
+   "holderIsSeal": true,
+   "sealPinsCard": true,
+   "readerMatchesCard": true
+  }
+ },
+ "ok": true
+}

@@ -30,7 +30,13 @@ live checks*. Every result is labelled live on mainnet, simulated in your browse
 container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` · name `1.2.494.tape` · release 1.0.1, manifest
 `0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9` · seal `0x335663164dadcf6fe79b1df78936d09bcbe3b48e`
 (tx `0xd6168f57abdd8509b2ceb69eaf0d6b6a3ce1522265a627798722aaecacbf38a6`) · recovery card
-[`deployments/xlayer-card.md`](deployments/xlayer-card.md) · SDK `afterlight-sdk@1.0.0` on npm.
+[`deployments/xlayer-card.md`](deployments/xlayer-card.md), anchored on Ethereum in tx
+`0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85` by the same publisher address that created the
+processor and the seal ([check](docs/results/card-anchor.json)) · SDK `afterlight-sdk@1.0.0` on npm.
+
+**Reading the docs:** documents inside the sealed package were written before sealing and cannot change, so some say
+"not sealed" or name release 1.0.0; the seal pins 1.0.1. The npm package's bundled README predates its own
+publication. The live page's trust line and the card are authoritative.
 
 **Honest limits:** Polygon zkEVM is partial (pre-certificate withdrawals rebuilt but not yet searchable in the app;
 certificate payouts need Polygon's list). Capacity was measured against simulated providers. TapeOut's admin upgrades

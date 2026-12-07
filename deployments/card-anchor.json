@@ -1,0 +1,15 @@
+{
+ "from": "0x9702796836EE10DB9906eEcee673D90C1E76A877",
+ "to": "0x9702796836EE10DB9906eEcee673D90C1E76A877",
+ "value": "0",
+ "cardBytes": 755,
+ "gas": "51592",
+ "maxFeePerGasGwei": 0.17832222,
+ "maxCostEth": 0.00000919999997424,
+ "balanceEth": 0.000283027651175207,
+ "seal": "0x335663164dadcf6fe79b1df78936d09bcbe3b48e",
+ "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+ "hash": "0xdebcf82da490056f71c17dcab395b4f983aaac3684030bd761f10935aaa5dd85",
+ "block": 26580654,
+ "status": "success"
+}
