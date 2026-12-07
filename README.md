@@ -6,7 +6,7 @@ Blast's L2 shut down on 4 November 2026. Its recovery contracts on Ethereum stil
 
 Afterlight preserves the complete, executable ability to recover those funds — the recovery app, all of Blast's records, the proof logic and a pinned manifest — on X Layer through TapeOut, so it keeps working after blast.io, Blast and Afterlight itself are gone.
 
-> Status (2026-12-06): **published on X Layer mainnet** under Afterlight's own processor #494 and verified byte for byte through two operators (manifest `0xa6571c29…2c65a170`, block 77,833,603; Lifeboat head `0xba8276b6df7f8cbf7ce65c81c07cc3f3e1d60b2c`). **Not sealed yet**: until the seal, the publisher can still change files (the app says so). Items marked *(after seal)* are filled in then.
+> Status (2026-12-07): **published on X Layer mainnet** under Afterlight's own processor #494 and verified byte for byte through two operators (manifest `0x9fa286db…3d947bcf0`, 88 files, block 77,870,844; Lifeboat head `0x7a6416b7f003bdcec686e9ebafd68b19946db4e0`). **Not sealed yet**: until the seal, the publisher can still change files (the app says so). Items marked *(after seal)* are filled in then.
 
 ## Try it
 
@@ -14,7 +14,7 @@ Afterlight preserves the complete, executable ability to recover those funds —
 |---|---|
 | Recovery app on TapeOut | `tape://1.2.494.tape` · gateway [https://1-2-494.tapekit.org/](https://1-2-494.tapekit.org/) · processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` · container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` |
 | Check any address without a wallet | open the app, paste the address that held funds on Blast (several at once, separated by spaces) |
-| Old phone, slow link, or want to audit | `recover.html` in the same package: the emergency page, same checks, no framework (122 KB) |
+| Old phone, slow link, or want to audit | `recover.html` in the same package: the emergency page, same checks, no framework (123 KB). Through TapeKit's gateway, open the site first and follow "lightweight version" (the gateway installs its verifying service worker from the site's root) |
 | Before signing | `node afterlight.mjs check-tx tx.json --from 0xYou`: refuses any change to destination, value, chain, function, amounts, redeemers or proof; both pages run the same check before your wallet sees the transaction |
 | Public nodes busy or blocked | `?xrpc=URL1,URL2&erpc=URL&mirror=URL` (or "Use your own nodes"): your own nodes and any copy of the package folder; everything is still checked |
 | Verify the whole archive yourself | `node afterlight.mjs verify --container 0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` (no install; downloaded from the package) |
