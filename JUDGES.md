@@ -1,20 +1,32 @@
 # For judges: X Layer TapeOut Accelerate
 
+Open **https://1-2-494.tapekit.org/** and press *Try it with a real Blast account*, then *Check our claims* → *Run all
+live checks*. Every result is labelled live on mainnet, simulated in your browser, or recorded.
+
 | Criterion | What Afterlight brings | See it |
 |---|---|---|
-| **User value and commercial potential** | Blast's recovery contracts hold 9,261 ETH and 8.85M DAI for 2.2M accounts; 14,653 accounts worth $100 or more (96%) have not claimed, and the data to claim lived only on blast.io (support ends Nov 2027). Afterlight keeps their claims executable after blast.io, Blast and Afterlight are gone. Free for users; teams retiring a chain pay for a sealed recovery package before they shut down | [README](README.md) · [ADOPTION](docs/ADOPTION.md) |
-| **Innovation** | A new TapeOut use case: an executable, self-verifying recovery package. App, data, proof logic and manifest live in one sealed container; a seal contract makes the package permanent and pins its manifest hash. The **Lifeboat** pins an index of the immutable chunk contracts TapeOut's store created, so the original package is recoverable with `eth_getCode` alone even if the store, container logic, names or gateways change. **Personal capsules** (~2 KB) survive even X Layer for one account. A second protocol (Polygon zkEVM) runs through the same SDK | [UPGRADEABILITY](docs/UPGRADEABILITY.md) · [ADAPTERS](docs/ADAPTERS.md) · [FORMAT](docs/FORMAT.md) |
-| **Ecosystem integration** | Afterlight's own processor (supply cap 1, so circuit #1 is the only circuit it can ever have); DeWEB container and SiteRegistry hold the whole package; TapeKit serves and verifies it (its kernel is also used by our tooling); DomainBinding names it; the seal holds the circuit NFT. We did not add a circuit where it would decide nothing; the one circuit is a carrier | [README: How TapeOut is used](README.md#how-tapeout-is-used) · [SECURITY](SECURITY.md) |
-| **Product readiness and UX** | Check any address without a wallet; entitlement, claimed and remaining; proof rebuilt on the device in ~1–2 s; claim simulated on Ethereum; unsigned transaction or one-click claim from your own wallet; smart-wallet owners; forged-claim demo; full in-browser verification; standalone CLI shipped inside the package | [WALKAWAY](docs/WALKAWAY.md) · [BENCHMARKS](docs/BENCHMARKS.md) |
-| **Demo video** | The Walkaway Test: blast.io blocked, recover a real claim from TapeOut, verify it against Ethereum, watch forged claims fail | *(link after recording)* |
+| **User value and commercial potential** | Blast's recovery contracts still hold about 9,250 ETH and 8.8M DAI, payable only with proofs from 2.2M records blast.io served; Afterlight keeps them recoverable without blast.io. Users pay nothing. Proposed model: protocols and ecosystems pay to have their recovery path preserved (or fund it through grants); wallets integrate the free SDK. No commercial traction or recovered funds are claimed: we demonstrate entitlements and Ethereum's simulation of real claims | Home, Recover; [OUTREACH](docs/OUTREACH.md) on who is unclaimed and why |
+| **Innovation** | Recovery that outlives the app: data, proof logic and the app itself in one TapeOut package; the **Lifeboat** rebuilds any TapeOut site from its immutable chunk contracts without the registry or gateway; a seal nobody controls | Lifeboat page (live on mainnet, incl. COIN-OP); Check our claims |
+| **Ecosystem integration** | Afterlight's own processor (#494, supply cap 1), DeWEB container, SiteRegistry chunk storage, TapeKit delivery, DomainBinding name, AfterlightSeal; Lifeboat is a reusable TapeOut developer tool | README "Why TapeOut is central"; Lifeboat page |
+| **Product readiness and UX** | Live on X Layer mainnet; recovery in four plain steps with no wallet needed to check; a 123 KB emergency page (`/?lite`); SDK on npm (`afterlight-sdk`); CLI and 11 KB reader in the package and the GitHub Release; docs inside the app | Recover, Developers, Docs |
+| **Demo video** | Human-narrated: a real Blast claim recovered and verified, the Walkaway Test, forged claims rejected by Ethereum, the Lifeboat, the SDK | *(link)* |
 
-**Independently verifiable:**
-- 65/65 roots, checked five ways plus a clean-room verifier written only from the spec;
-- 12/12 real claims simulated;
-- 8/8 negative controls rejected;
-- 14/14 fork tests (own processor, seal, Lifeboat premise);
-- 15 emulated implementation defects: the independent verifier catches 12, ours catches 15;
-- Blast and Polygon zkEVM recovered through one SDK, read-only against Ethereum;
-- every number is reproducible from [`docs/results/`](docs/results).
+**Independently verifiable** (raw results in [`docs/results/`](docs/results)):
+- all 65 Blast trees rebuilt five ways and accepted by Blast's contract on Ethereum;
+- the release on X Layer read back byte for byte through two operators; a stranger rebuilt it from two card values
+  with the 11 KB reader and Ethereum accepted all 65 roots (observed, mainnet);
+- a fresh browser with blast.io and every Afterlight host blocked recovered a real claim through TapeOut (observed);
+- several failures at once (registry gone, lying and dead nodes, throttled honest node): reader, CLI and both pages
+  recover; impossible cases refuse (fork-based fault injection);
+- 1,000 simulated users under combined failures: 0% (original) → 97.1% → 100% with a verified mirror (simulated providers);
+- an archive copy recovers with X Layer blocked, and a corrupted copy is refused (local experiment);
+- an independent MerkleDistributor adapter built from the spec alone: 27/27; all 62,258 Polygon zkEVM pre-certificate
+  withdrawals rebuilt from public logs, root identical to Ethereum's (observed).
 
-**On X Layer** *(after publication)*: processor `<address>` (Afterlight, #<n>) · circuit `#1` · container `<address>` · name `1.2.<n>.tape` · seal `<address>` · Lifeboat `<address>`.
+**On X Layer:** processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` (Afterlight, #494) · circuit `#1` ·
+container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42` · name `1.2.494.tape` · release and seal: see the README.
+
+**Honest limits:** Polygon zkEVM is partial (pre-certificate withdrawals rebuilt but not yet searchable in the app;
+certificate payouts need Polygon's list). Capacity was measured against simulated providers. TapeOut's admin upgrades
+are detected and recoverable through the Lifeboat, not prevented. The package lives on X Layer; capsules and copies
+cover X Layer being unavailable.

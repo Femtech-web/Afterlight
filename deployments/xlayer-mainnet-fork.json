@@ -17,47 +17,47 @@
  "paidUntil": 2105042745,
  "publish": {
   "files": 114,
-  "skipped": 83,
+  "skipped": 107,
   "resumed": 0,
-  "txs": 77,
-  "gasUsed": "308338861",
-  "feeWei": "6166777528338861",
-  "seconds": 464.362,
+  "txs": 36,
+  "gasUsed": "167514172",
+  "feeWei": "3350283607514172",
+  "seconds": 262.7,
   "replans": 0,
-  "manifestSha256": "0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec",
-  "at": "2026-12-07T13:32:53.700Z"
+  "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+  "at": "2026-12-07T19:18:49.082Z"
  },
  "verified": {
-  "manifestSha256": "0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec",
-  "block": 77881340,
+  "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+  "block": 77902095,
   "operators": [
    "https://rpc.xlayer.tech",
    "https://xlayer.drpc.org"
   ],
   "files": 114,
   "holder": "0x9702796836EE10DB9906eEcee673D90C1E76A877",
-  "at": "2026-12-07T13:37:59.948Z"
+  "at": "2026-12-07T19:26:09.943Z"
  },
  "lifeboat": {
-  "indexSha256": "0xc1ddb768c6cc5691ee63586b1bdb36d42192034f33696dbfb137137fe00452cd",
+  "indexSha256": "0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75",
   "indexBytes": 60247,
   "chunks": 2632,
   "parts": [
-   "0x4166e3dca8727259df9a278abc84e59ee6e3a69c",
-   "0x294715c940bc2d1e217573dcdc00a2602863f814",
-   "0x3cb48b11df80be612f18bf4c0f4650e9269d6cd5"
+   "0x61d8ca5ec08af15959083a77fb3d88ed9ca180ba",
+   "0x5dd8747ffc6422f4cdf4f1c28d11a341fdba2059",
+   "0x20d1a07bb550a374860ef9956e2a1f5fc5ac30fa"
   ],
-  "head": "0xadf6d6d4842b30ca1e61fed3ded4422d6bae90b7",
-  "deployGas": "13251322",
-  "readBackSeconds": 73.728,
+  "head": "0x183196be172dc4dd36e62d337d5a947654a0fcc5",
+  "deployGas": "13251274",
+  "readBackSeconds": 77.33,
   "verified": {
-   "manifestSha256": "0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec",
-   "block": 77881644,
+   "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+   "block": 77902535,
    "files": 114,
-   "at": "2026-12-07T13:40:59.602Z"
+   "at": "2026-12-07T19:29:12.159Z"
   }
  },
- "seal": "0xb73ac964bccee98134f6c8bf59ccd6dc88cd2d1e",
- "sealDeployTx": "0x03b8295fb8153df550d8b2fc517dfe6013120c25a7ffcdff704890aafc9856ed",
- "sealTransferTx": "0x47060f70e0b32495074ab373b392b8e25232c2121f320bcf4458ebb27a61e12f"
+ "seal": "0x335663164dadcf6fe79b1df78936d09bcbe3b48e",
+ "sealDeployTx": "0x6759f34d184d744c735f69c5d836e6e645600e1bb75582a04f2380bd3a1e7541",
+ "sealTransferTx": "0xddb34aa6bb61d0d0ac8cfaa405a13f80b2ba648638f5c224a37fa9809d0d9454"
 }

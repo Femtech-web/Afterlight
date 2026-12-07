@@ -13,17 +13,17 @@ forever, but every claim needs a Merkle proof built from 2,212,140 records that 
 preserved every record, checked all 65 trees against the roots Blast's contract accepts, and published them on X Layer
 mainnet with the app, an emergency page, a CLI, an SDK and these docs.
 
-> **Release 1.0.0 on X Layer mainnet:** `tape://1.2.494.tape` · [https://1-2-494.tapekit.org/](https://1-2-494.tapekit.org/)
+> **Release 1.0.1 on X Layer mainnet:** `tape://1.2.494.tape` · [https://1-2-494.tapekit.org/](https://1-2-494.tapekit.org/)
 > (lightweight page: `/?lite`). Processor `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` (Afterlight's own, #494),
-> container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42`. Manifest `0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec`
-> (114 files, verified through two operators at block 77,881,340). The live page always says whether it is sealed.
+> container `0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42`. Manifest `0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9`
+> (114 files, verified through two operators at block 77,902,095). The live page always says whether it is sealed.
 
 ## Use it
 
 | You are | Start here |
 |---|---|
 | **Someone with funds on Blast** | Open the app → *Recover* → paste your address. You see what you can claim, a proof rebuilt on your device, Ethereum's own simulation and the exact transaction in plain words; save a 2 KB recovery capsule; claim from your own wallet. No seed phrase, no fee, no Afterlight server. *Try it with a real Blast account (read-only)* needs no wallet at all. |
-| **A wallet or app developer** | The app's *Developers* page runs the SDK live. Install: `afterlight-sdk` (npm, pending publication) or `sdk/afterlight-sdk.mjs` from the package on X Layer; runnable example `examples/wallet-integration.mjs`. [SDK guide](docs/SDK.md) |
+| **A wallet or app developer** | The app's *Developers* page runs the SDK live. Install: `npm install afterlight-sdk` or `sdk/afterlight-sdk.mjs` from the package on X Layer; runnable example `examples/wallet-integration.mjs`. [SDK guide](docs/SDK.md) |
 | **A protocol or ecosystem team** | [Protocol onboarding](docs/PROTOCOLS.md): data → adapter → package → validation against your contract → TapeOut → Lifeboat, seal, card. An adapter for a protocol we never saw was built independently from the spec alone (27/27 checks). |
 | **A TapeOut developer** | The app's *Lifeboat* page inspects any TapeOut site live (COIN-OP pre-filled) and rebuilds its files from their chunk contracts. [Lifeboat guide](docs/LIFEBOAT.md) |
 | **A reviewer or judge** | The app's *Check our claims* page runs the Walkaway Test in your browser, each check labelled live, simulated-in-browser or recorded. [Guarantees and evidence](docs/GUARANTEES.md) |
@@ -83,12 +83,12 @@ Arweave is a good second copy ([PRESERVATION](docs/PRESERVATION.md)).
 
 | | |
 |---|---|
-| Version | 1.0.0 (app, emergency page, CLI `afterlight --version`, SDK `afterlight-sdk@1.0.0`) |
-| Manifest SHA-256 | `0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec` (114 files; every file identical through rpc.xlayer.tech and dRPC at X Layer block 77,881,340) |
-| Lifeboat | head `0xadf6d6d4842b30ca1e61fed3ded4422d6bae90b7`, index SHA-256 `0xc1ddb768c6cc5691ee63586b1bdb36d42192034f33696dbfb137137fe00452cd` (2,632 chunk contracts) |
+| Version | package release 1.0.1 (app, emergency page, docs); CLI `afterlight --version` 1.0.0 and SDK `afterlight-sdk@1.0.0` unchanged (the bundle in the package is byte-identical to npm) |
+| Manifest SHA-256 | `0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9` (114 files; every file identical through rpc.xlayer.tech and dRPC at X Layer block 77,902,095). 1.0.0 was `0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec`; 1.0.1 corrects statements that went stale when npm was published |
+| Lifeboat | head `0x183196be172dc4dd36e62d337d5a947654a0fcc5`, index SHA-256 `0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75` (2,632 chunk contracts) |
 | Seal | not yet; once sealed, the seal address and the recovery card are added here and anchored on Ethereum |
-| Checked against this exact release | stranger's cold start (77 s rebuild, 65/65 roots on Ethereum); mainnet walkaway (20.7 s, forged claims rejected); combined failures 8/8; `/?lite` first visit; phone; wallet handoff; SDK example from the rebuilt package and from the npm tarball |
-| GitHub Release assets | `scripts/release/build.mjs` builds them with `SHA256SUMS`: app, emergency page, CLI, reader, manifest, SDK bundle and tarball |
+| Checked against 1.0.1 | mainnet walkaway (20.0 s, forged claims rejected); `/?lite` first visit (22 s); stranger's cold start and combined failures (see `docs/results/lifeboat/`). Against 1.0.0 (same code): phone, wallet hand-off, SDK example from npm, from the GitHub Release and from the rebuilt package, archive copy with X Layer blocked |
+| Public artifacts | npm [`afterlight-sdk`](https://www.npmjs.com/package/afterlight-sdk) 1.0.0; GitHub Releases [v1.0.0](https://github.com/Femtech-web/Afterlight/releases/tag/v1.0.0) and v1.0.1 (`scripts/release/build.mjs`, with `SHA256SUMS`) |
 
 ## Reproduce
 

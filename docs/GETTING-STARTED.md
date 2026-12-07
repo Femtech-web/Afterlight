@@ -27,7 +27,7 @@ is still unclaimed, a simulation of the claim on Ethereum and the exact transact
 recovery capsule, then claim from your own wallet. Old phone or slow link: `/?lite` opens the 123 KB emergency page.
 Afterlight never asks for a seed phrase or private key, never holds funds and charges nothing.
 
-**Integrate recovery into a wallet.** The SDK is in the package as `sdk/afterlight-sdk.mjs`, with a working example:
+**Integrate recovery into a wallet.** `npm install afterlight-sdk`, or take `sdk/afterlight-sdk.mjs` from the package, with a working example:
 ```
 node examples/wallet-integration.mjs <package folder> 0x007fee34d1095c8b6be44a9030bf6305ea366848
 ```

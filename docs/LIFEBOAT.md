@@ -40,7 +40,7 @@ rebuild fail.
 5. Check the manifest against the card's hash and every file against the manifest.
 
 Readers: `packages/engine/src/lifeboat.ts` (used by the CLI and the app) and `tools/lifeboat.mjs` (standalone,
-10.2 KB, no dependencies).
+11.3 KB, no dependencies).
 
 ## Bootstrapping from nothing
 
@@ -122,8 +122,9 @@ The app's *Lifeboat* page does two things in your browser against X Layer mainne
 
 1. **Rebuild Afterlight from its own Lifeboat.** Once the package is sealed, the seal supplies the Lifeboat head and
    index hash; before that, paste them from the recovery card. The page reads the index from its data contracts,
-   rebuilds files from their chunk contracts with `eth_getCode` and checks each SHA-256. Measured: the index (88 files,
-   2,598 chunk contracts) and two files in about 5 s, without SiteRegistry, the container, the name or the gateway.
+   rebuilds files from their chunk contracts with `eth_getCode` and checks each SHA-256. Measured on release 1.0.0 through TapeOut's
+   gateway: the index (114 files, 2,632 chunk contracts) and two files in 4.0 s, confirming the same manifest the page
+   runs, without SiteRegistry, the container, the name or the gateway.
 2. **Inspect any TapeOut site** (COIN-OP pre-filled): list its files through SiteRegistry while it still answers,
    build the Lifeboat index the site would pin, show its SHA-256 and pinning cost, and rebuild any one file from its
    chunk contracts. For COIN-OP the browser computed index SHA-256

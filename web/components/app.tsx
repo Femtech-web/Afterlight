@@ -89,7 +89,7 @@ export function App() {
           : <Proof />}
       </main>
       <footer className="mx-auto mt-16 max-w-[1040px] border-t border-line px-4 pt-6 pb-10 text-sm text-muted">
-        <p>Afterlight is open source (MIT) and independent: not affiliated with Blast, Polygon, TapeOut or X Layer. It never asks for a seed phrase or private key, never holds funds and charges nothing; claims go straight to each protocol&apos;s own contract. <a className="underline" href="recover.html">Lightweight version</a> · <a className="underline" href={REPO} target="_blank" rel="noopener noreferrer">Source</a> · Release 1.0.0</p>
+        <p>Afterlight is open source (MIT) and independent: not affiliated with Blast, Polygon, TapeOut or X Layer. It never asks for a seed phrase or private key, never holds funds and charges nothing; claims go straight to each protocol&apos;s own contract. <a className="underline" href="recover.html">Lightweight version</a> · <a className="underline" href={REPO} target="_blank" rel="noopener noreferrer">Source</a> · Release 1.0.1</p>
       </footer>
     </LiveContext.Provider>
   );

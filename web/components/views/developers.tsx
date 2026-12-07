@@ -115,8 +115,8 @@ export function Developers() {
 
       <Section title="Install" kicker="No backend, no API key">
         <ul className="list-disc pl-6">
+          <li><b>npm:</b> <code>npm install afterlight-sdk</code> (version 1.0.0, no dependencies; the example is in <code>node_modules/afterlight-sdk/examples/</code>).</li>
           <li><b>From the package on X Layer</b> (no npm, no GitHub): the SDK is published with the data as <a className="underline" href="sdk/afterlight-sdk.mjs" download>sdk/afterlight-sdk.mjs</a>, one ES module for browsers and Node 22, plus a working example in <code>examples/</code>. Get the whole package with the 11 KB reader (<a className="underline" href="#/lifeboat">Lifeboat</a>) or <code>node afterlight.mjs fetch</code>.</li>
-          <li><b>npm:</b> <code>afterlight-sdk</code> is prepared but <b>not yet published</b>; until it is, use the file above or the source.</li>
           <li><b>Source:</b> <a className="underline" href={`${REPO}/tree/main/packages/sdk`} target="_blank" rel="noopener noreferrer">packages/sdk</a> (TypeScript, MIT).</li>
         </ul>
         <Code>{`# 1. Get the package from X Layer with the reader (see the Lifeboat page for the card values)

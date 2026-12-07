@@ -1,0 +1,22 @@
+{
+ "format": "afterlight-recovery-card/1",
+ "chain": "X Layer (chainId 196)",
+ "name": "1.2.494.tape",
+ "processor": "0xeb8fd696dB3659713FDfcd582D676ecFac688fc1",
+ "circuitId": "1",
+ "seal": "0x335663164dadcf6fe79b1df78936d09bcbe3b48e",
+ "container": "0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42",
+ "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+ "lifeboat": "0x183196be172dc4dd36e62d337d5a947654a0fcc5",
+ "lifeboatSha256": "0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75",
+ "reader": {
+  "dataContract": "0x1a873716755d6a6f56ea30d92989a6f46b3398bd",
+  "sha256": "0x8865b0cb1d6d1b0245802545e50dc3c6280b22ca4c3f0f67683f538a7570e550",
+  "bytes": 11347
+ },
+ "rpcs": [
+  "https://xlayerrpc.okx.com",
+  "https://rpc.xlayer.tech",
+  "https://xlayer.drpc.org"
+ ]
+}

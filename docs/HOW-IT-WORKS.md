@@ -193,7 +193,7 @@ catalogues them closes or changes its catalogue.
   every file matching SiteRegistry's recorded hash; its index would be 14.6 KB (read-only demonstration, nothing deployed).
 
 **New users with nothing (the bootstrap).** The *recovery card* is the root of trust: processor (or seal), manifest
-SHA-256, and the address and SHA-256 of the reader. The reader (`lifeboat.mjs`, 10.2 KB, no dependencies) is itself a
+SHA-256, and the address and SHA-256 of the reader. The reader (`lifeboat.mjs`, 11.3 KB, no dependencies) is itself a
 package file, so it lives on X Layer as one immutable chunk: one `curl` gets it, `shasum` checks it against the card,
 `node lifeboat.mjs --processor … --manifest …` rebuilds and serves the app. The manifest's identity comes from the card,
 not from any registry; every other file must match the manifest.

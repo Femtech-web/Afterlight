@@ -1,0 +1,174 @@
+{
+ "at": "2026-12-07T19:30:28.064Z",
+ "evidenceClass": "fork-based fault injection (X Layer mainnet state forked locally; the seal exists only on the fork); Ethereum mainnet reads are real",
+ "card": {
+  "seal": "0x335663164dadcf6fe79b1df78936d09bcbe3b48e",
+  "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+  "lifeboat": "0x183196be172dc4dd36e62d337d5a947654a0fcc5"
+ },
+ "conditions": [
+  "SiteRegistry code deleted",
+  "node order: liar, dead node, honest node",
+  "liar corrupts chunks, names a wrong seal holder, points the Lifeboat at a decoy",
+  "honest node: +600 ms per request, 6 requests/s then HTTP 429",
+  "browser: page opened from a saved file; blast.io, TapeOut's gateway, GitHub, afterlight.app and the public X Layer endpoints blocked"
+ ],
+ "reader": {
+  "label": "standalone reader",
+  "recovered": true,
+  "seconds": 101.16,
+  "detail": "Every file matches the manifest on your recovery card. Next: node /private/var/folders/rf/zyp5zd8s05zfk7m1vtjdx2_00000gn/T/afterlight-combined-tjBBO3/rebuilt/afterlight.mjs verify --dir /private/var/folders/rf/zyp5zd8s05zfk7m1vtjdx2_00000gn"
+ },
+ "cli": {
+  "label": "CLI: verify --seal --offline",
+  "recovered": true,
+  "seconds": 128.948,
+  "detail": "65 trees checked"
+ },
+ "app": {
+  "label": "app",
+  "page": "app.html",
+  "outcome": true,
+  "recoveredClaim": true,
+  "seconds": 13.702,
+  "results": "Blast balances (ETH, WETH, USDB) tree 0 · 35,853 accounts Entitlement 0.340328 ETH 0 DAI Status Unclaimed Remaining: 0.340328 ETH + 0 DAI Can be claimed by this account or by 0x0a65…f784, 0xaadc…a264, 0xf319…cead (approved in Blast's data; Blast may also have approved others on chain before giving up control). ETH and DAI go to whichever of them sends the claim. ✓ Data matches the package manifest",
+  "trust": "Package manifest SHA-256 0x32d0…31b9 · files recovered from X Layer through the seal's Lifeboat (immutable chunk contracts; the site store was not used because: TapeOut's site store has been upgraded to code this app does not recognise; refusing to read) Sealed: seal 0x3356…b48e pins this exact mani",
+  "hosts": [
+   "127.0.0.1:8791",
+   "127.0.0.1:9",
+   "xlayerrpc.okx.com",
+   "127.0.0.1:8795",
+   "rpc.xlayer.tech",
+   "xlayer.drpc.org",
+   "ethereum-rpc.publicnode.com",
+   "eth.drpc.org",
+   "1rpc.io"
+  ]
+ },
+ "emergency": {
+  "label": "emergency",
+  "page": "recover.html",
+  "outcome": true,
+  "recoveredClaim": true,
+  "seconds": 17.306,
+  "results": "Blast balances (ETH, WETH, USDB) 0.340328 ETH + 0 DAI Unclaimed Claimable by this account or 0x0a65…f784, 0xaadc…a264, 0xf319…cead; the sender receives the funds. ✓ Proof rebuilt on this device from the archive 0xfd54…aa7c ✓ Root accepted by Blast's contract on Ethereum ✓ Ethereum would pay 0.340328 ETH + 0 DAI eth_call from 0x007f…6848, nothing sent Claim with my wallet Show unsigned transaction ",
+  "trust": "Package manifest SHA-256 0x32d0…31b9 · files recovered from X Layer through the seal's Lifeboat (immutable chunk contracts; the site store was not used because: TapeOut's site store has been upgraded to code this app does not recognise; refusing to read) Sealed: seal 0x3356…b48e pins this exact mani",
+  "hosts": [
+   "127.0.0.1:8791",
+   "127.0.0.1:9",
+   "127.0.0.1:8795",
+   "xlayerrpc.okx.com",
+   "rpc.xlayer.tech",
+   "xlayer.drpc.org",
+   "ethereum-rpc.publicnode.com",
+   "eth.drpc.org",
+   "1rpc.io"
+  ]
+ },
+ "r1Reader": {
+  "label": "R1 reader: liar and dead node only",
+  "recovered": false,
+  "seconds": 1.057,
+  "detail": "lifeboat: no valid Lifeboat head at 0x1a873716755d6a6f56ea30d92989a6f46b3398bd (a node may have named the wrong one)"
+ },
+ "r1App": {
+  "label": "r1-app",
+  "page": "app.html",
+  "outcome": true,
+  "recoveredClaim": false,
+  "seconds": 3.191,
+  "results": "Could not load the recovery package: X Layer's site store could not be used (TapeOut's site store has been upgraded to code this app does not recognise; refusing to read), and no reachable X Layer node shows the circuit held by a genuine seal, so there is no Lifeboat to fall back on",
+  "trust": "",
+  "hosts": [
+   "127.0.0.1:8791",
+   "127.0.0.1:9",
+   "xlayerrpc.okx.com",
+   "rpc.xlayer.tech",
+   "xlayer.drpc.org"
+  ]
+ },
+ "r2": {
+  "deletedChunk": "0x96bf087ccf4182bcd712cd9aa958d2584d4de47a",
+  "ofFile": "data/blast/contract-1/t00.afs",
+  "otherTreeAddress": "0x040007a949fa726f50810f6c98b1b620b50793a2"
+ },
+ "r2Reader": {
+  "label": "R2 reader: one chunk deleted",
+  "recovered": false,
+  "seconds": 10.716,
+  "detail": "18/114 fileslifeboat: 0x96bf087ccf4182bcd712cd9aa958d2584d4de47a holds no data (no code: the chunk is missing)"
+ },
+ "r2App": {
+  "label": "r2-app",
+  "page": "app.html",
+  "outcome": true,
+  "recoveredClaim": false,
+  "seconds": 49.107,
+  "results": "data/blast/contract-1/t00.afs could not be retrieved",
+  "trust": "Package manifest SHA-256 0x32d0…31b9 · files recovered from X Layer through the seal's Lifeboat (immutable chunk contracts; the site store was not used because: TapeOut's site store has been upgraded to code this app does not recognise; refusing to read) Sealed: seal 0x3356…b48e pins this exact mani",
+  "hosts": [
+   "127.0.0.1:8795",
+   "xlayerrpc.okx.com",
+   "rpc.xlayer.tech",
+   "xlayer.drpc.org",
+   "ethereum-rpc.publicnode.com",
+   "eth.drpc.org"
+  ]
+ },
+ "r2AppOtherTree": {
+  "label": "r2-app-other",
+  "page": "app.html",
+  "outcome": true,
+  "recoveredClaim": true,
+  "seconds": 21.976,
+  "results": "Blast balances (ETH, WETH, USDB) tree 1 · 34,506 accounts Entitlement 0.00034 ETH 0 DAI Status Unclaimed Remaining: 0.00034 ETH + 0 DAI Can be claimed only by this account itself; ETH and DAI go to it. ✓ Data matches the package manifest (SHA-256) ✓ Proof rebuilt on this device from the archive 0xc171…4ecc ✓ Root accepted by Blast's contract on Ethereum roots(0xc171…4ecc) = true ✓ Ethereum would p",
+  "trust": "Package manifest SHA-256 0x32d0…31b9 · files recovered from X Layer through the seal's Lifeboat (immutable chunk contracts; the site store was not used because: TapeOut's site store has been upgraded to code this app does not recognise; refusing to read) Sealed: seal 0x3356…b48e pins this exact mani",
+  "hosts": [
+   "127.0.0.1:8795",
+   "xlayerrpc.okx.com",
+   "rpc.xlayer.tech",
+   "xlayer.drpc.org",
+   "ethereum-rpc.publicnode.com",
+   "eth.drpc.org",
+   "1rpc.io"
+  ]
+ },
+ "r3App": {
+  "label": "r3-app",
+  "page": "app.html",
+  "outcome": true,
+  "recoveredClaim": false,
+  "seconds": 18.519,
+  "results": "Blast balances (ETH, WETH, USDB) tree 1 · 34,506 accounts Entitlement 0.00034 ETH 0 DAI Checking Ethereum… Can be claimed only by this account itself; ETH and DAI go to it. ✓ Data matches the package manifest (SHA-256) ✓ Proof rebuilt on this device from the archive 0xc171…4ecc … Root accepted by Blast's contract on Ethereum … Ethereum simulation of this claim Claim with my wallet Show unsigned tr",
+  "trust": "Package manifest SHA-256 0x32d0…31b9 · files recovered from X Layer through the seal's Lifeboat (immutable chunk contracts; the site store was not used because: TapeOut's site store has been upgraded to code this app does not recognise; refusing to read) Sealed: seal 0x3356…b48e pins this exact mani",
+  "hosts": [
+   "127.0.0.1:8795",
+   "xlayerrpc.okx.com",
+   "rpc.xlayer.tech",
+   "xlayer.drpc.org",
+   "ethereum-rpc.publicnode.com",
+   "eth.drpc.org",
+   "1rpc.io",
+   "cloudflare-eth.com"
+  ]
+ },
+ "liesTold": {
+  "chunks": 6004,
+  "holder": 7,
+  "lifeboat": 4
+ },
+ "honestNodeThrottle": {
+  "served": 1008,
+  "refused": 202
+ },
+ "pass": {
+  "readerRecovers": true,
+  "cliRecovers": true,
+  "appRecovers": true,
+  "emergencyPageRecovers": true,
+  "r1Refused": true,
+  "r2Refused": true,
+  "r2OtherTreeStillWorks": true,
+  "r3NoClaimOffered": true
+ }
+}

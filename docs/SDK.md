@@ -9,7 +9,7 @@ Afterlight server; you choose where package files and Ethereum answers come from
 | Source | How |
 |---|---|
 | The package on X Layer (no npm, no GitHub) | `sdk/afterlight-sdk.mjs` in the published package: one ES module for browsers and Node 22. Get the package with the standalone reader (`node lifeboat.mjs --head … --index-sha … --out pkg`, values from the recovery card) or `node afterlight.mjs fetch --container 0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42 --out pkg` |
-| npm | `afterlight-sdk` is prepared but **not yet published** |
+| npm | `npm install afterlight-sdk` (1.0.0; one bundled module, no dependencies; example in `node_modules/afterlight-sdk/examples/`) |
 | Source | `packages/sdk` in the repository (TypeScript) |
 
 ## A complete integration in five calls

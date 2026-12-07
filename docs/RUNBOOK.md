@@ -35,11 +35,14 @@ publisher funded; **publication and sealing are separate approval decisions.**
 developer kit and the docs), 77 transactions, 0.00617 OKB; verified through rpc.xlayer.tech and dRPC at block
 77,881,340; Lifeboat head `0xadf6d6d4842b30ca1e61fed3ded4422d6bae90b7`, index `0xc1ddb768…0452cd`. Not sealed.
 
+**Release 1.0.1 (2026-12-07):** text-only corrections after npm publication; 36 transactions, 0.00335 OKB; manifest
+`0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9`, verified at block 77,902,095; Lifeboat head `0x183196be172dc4dd36e62d337d5a947654a0fcc5`, index `0xb8b1f09db0…`.
+
 **Provisional builds stay readable; only the seal and the card define the release.** Earlier Lifeboat indexes are
 immutable data contracts and remain on X Layer: heads `0x075a7250…19d03` (manifest `0x5dd14216…`) and
-`0xba8276b6…d1e60b2c` (manifest `0xa6571c29…`), `0x7a6416b7…946db4e0` (manifest `0x9fa286db…`). Each still rebuilds a genuine but superseded build, and readers verify
-each against its own hashes. The canonical package is the one the seal pins after sealing (`0xac0c2b5d…b8863cec`,
-release 1.0.0, unless it changes again), and the recovery card printed from that seal is the only identifier to share.
+`0xba8276b6…d1e60b2c` (manifest `0xa6571c29…`), `0x7a6416b7…946db4e0` (manifest `0x9fa286db…`), `0xadf6d6d4…6bae90b7` (manifest `0xac0c2b5d…`, release 1.0.0). Each still rebuilds a genuine but superseded build, and readers verify
+each against its own hashes. The canonical package is the one the seal pins after sealing (`0x32d018f3…b49131b9`,
+release 1.0.1, unless it changes again), and the recovery card printed from that seal is the only identifier to share.
 
 ## 2. Independent verification (anyone, after publication)
 

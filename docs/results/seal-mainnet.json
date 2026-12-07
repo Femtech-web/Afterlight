@@ -1,0 +1,56 @@
+{
+ "https://rpc.xlayer.tech": {
+  "sealDeployTx": {
+   "status": "success",
+   "block": 77903588,
+   "contract": "0x335663164dadcf6fe79b1df78936d09bcbe3b48e"
+  },
+  "sealTransferTx": {
+   "status": "success",
+   "block": 77903596
+  },
+  "circuitHolder": "0x335663164DAdcf6FE79b1Df78936D09bcBe3B48e",
+  "holderIsSeal": true,
+  "sealCodeIsAfterlightSeal": true,
+  "pins": {
+   "container": "0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42",
+   "processor": "0xeb8fd696dB3659713FDfcd582D676ecFac688fc1",
+   "circuitId": "1",
+   "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+   "lifeboat": "0x183196BE172dC4dD36e62D337D5a947654a0Fcc5",
+   "lifeboatSha256": "0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75"
+  },
+  "publisherRemoveIndexHtml": {
+   "atBlockBeforeSeal": "would succeed",
+   "now": "reverts (Execution reverted for an unknown reason.)"
+  },
+  "publisherTransferCircuitNow": "reverts (Execution reverted for an unknown reason.)"
+ },
+ "https://xlayer.drpc.org": {
+  "sealDeployTx": {
+   "status": "success",
+   "block": 77903588,
+   "contract": "0x335663164dadcf6fe79b1df78936d09bcbe3b48e"
+  },
+  "sealTransferTx": {
+   "status": "success",
+   "block": 77903596
+  },
+  "circuitHolder": "0x335663164DAdcf6FE79b1Df78936D09bcBe3B48e",
+  "holderIsSeal": true,
+  "sealCodeIsAfterlightSeal": true,
+  "pins": {
+   "container": "0xC3A96cdAc3DD79F8B7AC679A79FE5bA64e5D5a42",
+   "processor": "0xeb8fd696dB3659713FDfcd582D676ecFac688fc1",
+   "circuitId": "1",
+   "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+   "lifeboat": "0x183196BE172dC4dD36e62D337D5a947654a0Fcc5",
+   "lifeboatSha256": "0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75"
+  },
+  "publisherRemoveIndexHtml": {
+   "atBlockBeforeSeal": "would succeed",
+   "now": "reverts (Execution reverted for an unknown reason.)"
+  },
+  "publisherTransferCircuitNow": "reverts (Execution reverted for an unknown reason.)"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-07T19:37Z",
+ "release": "1.0.1",
+ "manifestSha256": "0x32d018f3bbc7d00e9092b13b6e79e04ba8ae6e78b649855c50ad0ea9b49131b9",
+ "sealed": false,
+ "change": "text-only corrections to the app and docs after npm publication; SDK bundle byte-identical to npm afterlight-sdk@1.0.0 (sha256 c0da575c…); CLI unchanged",
+ "publication": { "files": 114, "txs": 36, "feeWei": "3350283607514172", "verifiedAtBlock": 77902095, "operators": ["https://rpc.xlayer.tech", "https://xlayer.drpc.org"] },
+ "lifeboat": { "head": "0x183196be172dc4dd36e62d337d5a947654a0fcc5", "indexSha256": "0xb8b1f09db070bd597e1276ac6706490fa25182a1994b25a52f792d26a9d0af75", "chunks": 2632 },
+ "coldStart": { "evidence": "observed", "rebuildSeconds": 83, "manifestMatches": true, "rootsAcceptedOnEthereum": 65 },
+ "walkaway": { "evidence": "observed", "secondsToRecovery": 20.018, "allForgedRejected": true, "blockedHostsInLog": [] },
+ "liteFirstVisit": { "evidence": "observed", "seconds": 22, "landedOn": "/recover.html", "result": "Ethereum would pay 0.340328 ETH" },
+ "combinedFailure": { "evidence": "fork-based fault injection", "pass": "8/8" },
+ "public": { "npm": "afterlight-sdk@1.0.0 installed from the registry in an empty folder; example simulated the real claim", "githubReleaseV1_0_0": "9 assets, SHA256SUMS OK" }
+}

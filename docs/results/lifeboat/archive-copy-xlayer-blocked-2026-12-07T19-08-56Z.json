@@ -1,0 +1,7 @@
+{
+ "at": "2026-12-07T19:10Z",
+ "evidence": "local experiment: the exact release folder (manifest 0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec) served by a plain HTTP server, standing in for an Arweave path-manifest copy; every X Layer endpoint, TapeOut's gateway and blast.io blocked in the browser; Ethereum reads real",
+ "intactCopy": { "result": "Ethereum would pay 0.340328 ETH for 0x007f…6848", "trustLine": "manifest 0xac0c…3cec served by the copy; seal status could not be read from X Layer" },
+ "oneByteCorrupted": { "file": "data/blast/contract-1/t00.afs", "result": "refused: not retrievable from X Layer, and no Lifeboat reachable; no claim shown" },
+ "publicReleaseCleanFolder": { "npm": "afterlight-sdk@1.0.0 installed from the registry", "githubRelease": "v1.0.0, 9 assets, SHA256SUMS all OK", "readerFromRelease": "rebuilt the package from X Layer in 81 s, manifest 0xac0c…3cec", "npmExample": "simulation ok, checkBeforeSigning ok, capsule 1717 bytes", "cli": "afterlight 1.0.0" }
+}
