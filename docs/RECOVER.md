@@ -6,7 +6,7 @@ other than Blast's own BlastExit is involved.
 ## What you need
 - The address that held funds on Blast, or a wallet it approved as a redeemer (for example a Safe's owner).
 - Any Ethereum node or wallet, to send one transaction to Blast's contract on Ethereum mainnet.
-- This package: open `index.html` through TapeKit (or `recover.html`, the lightweight version with no framework, for
+- This package: open `index.html` through TapeKit (or `recover.html` / `/?lite` on a gateway, the lightweight version with no framework, for
   old or slow devices), or run `node afterlight.mjs` (Node 22, no install). Both pages also work opened from a saved
   file: they then read the package from X Layer and check it against the seal.
 
@@ -42,7 +42,7 @@ proof reaches Blast's root, and a sender Blast's contract accepts. Both pages ru
 transaction before your wallet sees it.
 
 ## If the public nodes are slow or blocked
-The pages accept your own nodes and mirrors (`?xrpc=URL1,URL2&erpc=URL&mirror=URL`, or the "Use your own nodes" form).
+The pages accept your own nodes and mirrors (`?xrpc=URL1,URL2&erpc=URL&mirror=URL`, or "Use your own nodes or a mirror" on the Recover page).
 A mirror is any copy of this package folder on any web server; its files are used only if they match the manifest.
 
 ## By hand, with any contract tool (Etherscan "Write contract", Foundry `cast`, a Safe transaction builder)

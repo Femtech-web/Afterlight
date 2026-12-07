@@ -113,6 +113,22 @@ What was built, what is proven, what is not, and what we decided against. Raw ev
   a slice; the full pass is modeled at ~2.9 h); certificate exits need the set of addresses holding value at sunset
   ([POLYGON-ZKEVM](POLYGON-ZKEVM.md)).
 
+## Product finalisation (12-07)
+
+- **One product, five audiences.** The single self-contained page now has views for recovery, developers,
+  protocols, Lifeboat, docs and verification, routed by the URL fragment so a saved copy, a gateway and the Lifeboat
+  all keep working (D31). Every demonstration says what it is: live on mainnet, simulated in the browser, or recorded.
+- **Working entry points, not descriptions.** Developers: the real SDK runs in the page (discover, assess, capsule,
+  check), and `examples/wallet-integration.mjs` runs from a copy of the package and from the npm tarball in an empty
+  folder. Lifeboat: Afterlight's own Lifeboat rebuilt in the browser from mainnet chunk contracts in about 5 s; any
+  TapeOut site inspected live (COIN-OP: 143 files, index built in the browser; its SHA-256 equals the one pinned in
+  the earlier fork experiment). Proof: seven checks run in the page.
+- **Found and fixed:** TapeKit's gateway sandboxes every non-root path on a first visit, so a direct link to the
+  emergency page never booted; `/?lite` and a download button (D33). The CLI printed unsigned transactions without the
+  pre-signing check (D34). The docs reader rendered no page-level heading (accessibility).
+- **Distribution without a server:** SDK bundle, example and all docs are files of the package (D32); npm and GitHub
+  Release artifacts are built reproducibly and wait for the maintainer's credentials.
+
 ## 7. Rejected
 
 ZK archive-validity proofs (save seconds once, help no claim, add trust), erasure coding within one chain, Ethereum

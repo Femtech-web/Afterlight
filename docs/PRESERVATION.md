@@ -50,14 +50,23 @@ mirror adds capacity in front of X Layer without being trusted. In the mass-reco
 corrupted 5% of its responses cut the median recovery time under combined failures from about 26 s to under 4 s at
 100 users ([BENCHMARKS](BENCHMARKS.md)).
 
+**Which Arweave upload serves which purpose.** A single archive file (one transaction) preserves the package and can be
+checked as a whole, but cannot serve files one by one. To act as a mirror for the pages and the SDK, the package folder
+must be uploaded file by file under an Arweave *path manifest* (as ArDrive and similar tools do), so that
+`https://arweave.net/<manifest id>/data/blast/contract-1/t00.afs` returns that file; `?mirror=https://arweave.net/<manifest id>`
+then works with no Afterlight code change. Same storage cost (about 0.72 AR for 61 MB, quoted 2026-12-06); recommended:
+upload the folder with a path manifest and also the deterministic archive. Not tested yet: it needs an Arweave wallet and
+your approval.
+
 ## Anchoring the recovery card on Ethereum (after sealing, with approval)
 
 The card is the root of trust, so it should exist somewhere that outlives every host, including X Layer. Plan:
 
 1. After the seal, `card` writes `deployments/xlayer-card.json`. Its canonical JSON (about 1 KB) is the anchor.
-2. One Ethereum transaction from the publisher to itself, value 0, with the card's bytes as calldata: about 21,000 +
-   16 × 1,000 ≈ 37,000 gas, ≈ 0.0000044 ETH at today's 0.12 gwei base fee (the publisher holds 0.000283 ETH on
-   Ethereum). Anyone can later read the card from that transaction with any Ethereum node and compare it with copies
+2. One Ethereum transaction from the publisher to itself, value 0, with the card's canonical JSON as calldata
+   (`scripts/deploy/anchor-card.ts`; it simulates and prices first, and sends only with `--i-approve-anchor`). Measured
+   on a rehearsal card (699 bytes): 49,348 gas, at most 0.0000135 ETH at 0.27 gwei; the publisher holds 0.000283 ETH on
+   Ethereum. Anyone can later read the card from that transaction with any Ethereum node and compare it with copies
    elsewhere.
 3. The transaction hash goes into the README and the submission; the Arweave copy (above) carries the same card.
 

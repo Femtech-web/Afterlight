@@ -150,3 +150,12 @@ export async function walletAccount(): Promise<Hex | null> {
   const accounts = (await w.request({ method: "eth_accounts" })) as Hex[];
   return accounts[0] ?? null;
 }
+
+// The SDK's EthReader over the same providers (and the user's own node, if set).
+export function ethReader(): { chainId(): Promise<number>; call(to: Hex, data: Hex, from?: Hex): Promise<Hex>; getCode(address: Hex): Promise<Hex> } {
+  return {
+    chainId: async () => Number(BigInt(await rpc<string>("eth_chainId", []))),
+    call: (to, data, from) => rpc<Hex>("eth_call", [{ to, data, ...(from ? { from } : {}) }, "latest"]),
+    getCode: (address) => rpc<Hex>("eth_getCode", [address, "latest"]),
+  };
+}

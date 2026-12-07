@@ -246,6 +246,7 @@ async function onEthereum(contract: Hex, account: Hex, eth: bigint, usd: bigint,
     remaining: claimed ? { ethWei: "0", daiWei: "0" } : { ethWei: eth.toString(), daiWei: usd.toString() },
     whoCanSend: [account, ...redeemers], root, rootAcceptedOnEthereum: await rootAccepted(contract, root), simulation,
     unsignedTransaction: { chainId: 1, to: contract, value: "0", data },
+    checkBeforeSigning: ((c) => (c.ok ? "ok: Ethereum, value 0, Blast's contract, canonical claim, proof reaches Blast's root, sender allowed" : c.problems))(checkClaimTx({ chainId: 1, to: contract, value: 0, data }, from)),
   };
 }
 
@@ -340,7 +341,8 @@ async function checkTx() {
 }
 
 const cmd = isMainThread ? process.argv[2] : "worker";
-const run = { verify, lookup, capsule, fetch: fetchPackage, "check-tx": checkTx, "zkevm-preserve": zkevmPreserve, "zkevm-claim": zkevmClaim }[cmd as "verify"];
+const version = async () => console.log("afterlight 1.0.0 (package format afterlight-package/1)");
+const run = { verify, lookup, capsule, fetch: fetchPackage, "check-tx": checkTx, "zkevm-preserve": zkevmPreserve, "zkevm-claim": zkevmClaim, version, "--version": version }[cmd as "verify"];
 if (isMainThread && !run) {
   console.log(`afterlight verify [--dir D | --container 0x… [--block 0x…]] [--pinned 0x…] [--offline]
 afterlight lookup <0xaddress> [--dir D | --container 0x…] [--from 0xSENDER] [--capsule FILE]

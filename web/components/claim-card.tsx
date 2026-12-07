@@ -12,10 +12,9 @@ const toneText = { wait: "text-muted", ok: "text-ok", bad: "text-bad" } as const
 
 export function Check({ label, tone, detail }: { label: ReactNode; tone: Tone; detail?: string }) {
   return (
-    <li className={`${tone} flex flex-wrap items-baseline gap-x-2.5`}>
-      <span className={`mark w-[18px] font-bold ${toneText[tone]}`} role="img" aria-label={tone === "ok" ? "Passed" : tone === "bad" ? "Failed" : "Checking"}>{tone === "ok" ? "✓" : tone === "bad" ? "✕" : "…"}</span>
-      <span>{label}</span>
-      {detail ? <small className="font-mono text-[13px] text-muted">{detail}</small> : null}
+    <li className={`${tone} grid grid-cols-[18px_1fr] items-baseline gap-x-2.5`}>
+      <span className={`mark font-bold ${toneText[tone]}`} role="img" aria-label={tone === "ok" ? "Passed" : tone === "bad" ? "Failed" : "Checking"}>{tone === "ok" ? "✓" : tone === "bad" ? "✕" : "…"}</span>
+      <span>{label}{detail ? <small className="block font-mono text-[13px] text-muted break-all">{detail}</small> : null}</span>
     </li>
   );
 }

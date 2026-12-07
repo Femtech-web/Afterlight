@@ -5,7 +5,7 @@ export default {
   images: { unoptimized: true },
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
-  transpilePackages: ["@afterlight/core", "@afterlight/blast", "@afterlight/engine"],
+  transpilePackages: ["@afterlight/core", "@afterlight/blast", "@afterlight/engine", "@afterlight/sdk"],
   typescript: { ignoreBuildErrors: true },
   env: { AFTERLIGHT_HOME: process.env.AFTERLIGHT_HOME ?? "null", AFTERLIGHT_SEAL_CODE: process.env.AFTERLIGHT_SEAL_CODE ?? "" },
 };

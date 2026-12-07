@@ -115,3 +115,17 @@ authenticates every file; Ethereum, not the package, decides every claim.
 
 It does not survive X Layer itself (see personal capsules and portable copies), and it does not stop anyone from
 upgrading TapeOut's contracts: it makes the original bytes recoverable after such an upgrade.
+
+## Try it in the app (live, read-only)
+
+The app's *Lifeboat* page does two things in your browser against X Layer mainnet, deploying nothing:
+
+1. **Rebuild Afterlight from its own Lifeboat.** Once the package is sealed, the seal supplies the Lifeboat head and
+   index hash; before that, paste them from the recovery card. The page reads the index from its data contracts,
+   rebuilds files from their chunk contracts with `eth_getCode` and checks each SHA-256. Measured: the index (88 files,
+   2,598 chunk contracts) and two files in about 5 s, without SiteRegistry, the container, the name or the gateway.
+2. **Inspect any TapeOut site** (COIN-OP pre-filled): list its files through SiteRegistry while it still answers,
+   build the Lifeboat index the site would pin, show its SHA-256 and pinning cost, and rebuild any one file from its
+   chunk contracts. For COIN-OP the browser computed index SHA-256
+   `0x7e866f461f234fb048d2d79fff0a98fecdc3742073a6e42657f1be49ed8228cf`, the same value pinned in the earlier fork
+   experiment, where the whole site (143 files) was rebuilt from that card alone.

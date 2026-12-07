@@ -6,8 +6,8 @@ names or gateways, GitHub, or any Afterlight server.
 | | |
 |---|---|
 | Processor (circuit 1) | `0xeb8fd696dB3659713FDfcd582D676ecFac688fc1` |
-| Seal | `0x9a7cb04e3b9fbbcfd145a14ab25daae7a1aa3692` |
-| Manifest SHA-256 | `0x9fa286dbbab12541a88303608d8c25e4a9940b0465de21a0bf6500e3d947bcf0` |
+| Seal | `0xb73ac964bccee98134f6c8bf59ccd6dc88cd2d1e` |
+| Manifest SHA-256 | `0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec` |
 | Reader data contract | `0x1a873716755d6a6f56ea30d92989a6f46b3398bd` |
 | Reader SHA-256 | `0x8865b0cb1d6d1b0245802545e50dc3c6280b22ca4c3f0f67683f538a7570e550` |
 
@@ -18,6 +18,6 @@ names or gateways, GitHub, or any Afterlight server.
    ```
 2. Rebuild and check every file against the manifest above, then serve the app locally:
    ```
-   node lifeboat.mjs --processor 0xeb8fd696dB3659713FDfcd582D676ecFac688fc1 --manifest 0x9fa286dbbab12541a88303608d8c25e4a9940b0465de21a0bf6500e3d947bcf0 --rpc http://127.0.0.1:8548 --out afterlight --serve
+   node lifeboat.mjs --processor 0xeb8fd696dB3659713FDfcd582D676ecFac688fc1 --manifest 0xac0c2b5de973c4f5d8c1749bf8f2c8cf8d9f9b265abb77c077d2fa87b8863cec --rpc http://127.0.0.1:8548 --out afterlight --serve
    ```
 3. Check the archive against Ethereum: `node afterlight/afterlight.mjs verify --dir afterlight`

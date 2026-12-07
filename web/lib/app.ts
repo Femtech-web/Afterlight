@@ -222,3 +222,12 @@ export function serial<T>(fn: () => Promise<T>): Promise<T> {
   queue = run.catch(() => {});
   return run;
 }
+
+export const xlayerRpcs = (): string[] => HOME?.rpcs ?? [];
+export const homeInfo = () => HOME && { container: HOME.container, processor: HOME.processor, circuitId: HOME.circuitId, registry: HOME.registry, name: HOME.name };
+
+// The Lifeboat a genuine seal pins for this manifest (null until the package is sealed).
+export async function sealedLifeboat(manifestSha256: string): Promise<{ seal: string; head: string; indexSha256: `0x${string}` } | null> {
+  for await (const p of sealCandidates()) if (p.manifest === manifestSha256.toLowerCase()) return { seal: p.seal, head: p.lifeboat, indexSha256: p.lifeboatSha256 };
+  return null;
+}

@@ -6,7 +6,9 @@
     ".": "./src/index.ts",
     "./lifeboat": "./src/lifeboat.ts",
     "./rpc": "./src/rpc.ts",
-    "./mirror": "./src/mirror.ts"
+    "./mirror": "./src/mirror.ts",
+    "./xlayer": "./src/xlayer.ts",
+    "./read": "./src/read.ts"
   },
   "dependencies": {
     "@afterlight/core": "0.1.0",
